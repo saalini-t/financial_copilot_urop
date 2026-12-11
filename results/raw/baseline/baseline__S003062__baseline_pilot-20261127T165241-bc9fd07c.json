@@ -1,0 +1,50 @@
+{
+  "experiment_id": "baseline__S003062__baseline_pilot-20261127T165241-bc9fd07c",
+  "configuration": "baseline",
+  "scenario_id": "S003062",
+  "user_id": "U000613",
+  "decision": "pay-off-loans",
+  "abstention": false,
+  "abstention_reason": null,
+  "explanation": "Given the information provided, it is advisable to focus on paying off the loans before investing, as high interest rates can lead to significant financial strain if not managed properly.",
+  "evidence": [],
+  "confidence": {
+    "available": false,
+    "value": null,
+    "method": "not_applicable",
+    "reason": "BASELINE has no deterministic scoring mechanism to compute a calibrated confidence from"
+  },
+  "artifacts": [
+    {
+      "artifact_type": "llm_inference",
+      "source": "src.agents.baseline",
+      "input": {
+        "question": "I have loans totaling \u20b9264,488 with rates up to 9.1%. Should I focus on paying these off before investing?"
+      },
+      "output": {
+        "raw_response": "{\n  \"abstain\": false,\n  \"abstention_reason\": null,\n  \"decision\": \"pay-off-loans\",\n  \"explanation\": \"Given the information provided, it is advisable to focus on paying off the loans before investing, as high interest rates can lead to significant financial strain if not managed properly.\"\n}"
+      },
+      "execution_id": "baseline__S003062__baseline_pilot-20261127T165241-bc9fd07c",
+      "provenance": {
+        "scenario_id": "S003062",
+        "user_id": "U000613",
+        "model": "qwen2.5:3b"
+      }
+    }
+  ],
+  "execution_metadata": {
+    "configuration": "baseline",
+    "model_identifier": "qwen2.5:3b",
+    "prompt_version": "baseline-v1",
+    "dataset_version": "v1.0",
+    "scenario_dataset_version": "v1.0",
+    "ground_truth_version": "1.0.0",
+    "experiment_seed": 42,
+    "retrieval_configuration": {
+      "enabled": false
+    },
+    "tool_configuration": {
+      "enabled": false
+    }
+  }
+}

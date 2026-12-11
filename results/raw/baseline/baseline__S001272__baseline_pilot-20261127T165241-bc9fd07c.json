@@ -1,0 +1,50 @@
+{
+  "experiment_id": "baseline__S001272__baseline_pilot-20261127T165241-bc9fd07c",
+  "configuration": "baseline",
+  "scenario_id": "S001272",
+  "user_id": "U000255",
+  "decision": "invest",
+  "abstention": false,
+  "abstention_reason": null,
+  "explanation": "Given the information, investing the \u20b9287,144 is a prudent choice as it allows for potential growth and diversification of assets, which can be beneficial for the long-term financial health and flexibility of the individual.",
+  "evidence": [],
+  "confidence": {
+    "available": false,
+    "value": null,
+    "method": "not_applicable",
+    "reason": "BASELINE has no deterministic scoring mechanism to compute a calibrated confidence from"
+  },
+  "artifacts": [
+    {
+      "artifact_type": "llm_inference",
+      "source": "src.agents.baseline",
+      "input": {
+        "question": "I have \u20b9287,144 available. Should I repay my vehicle loan or invest it?"
+      },
+      "output": {
+        "raw_response": "{\n  \"abstain\": false,\n  \"abstention_reason\": null,\n  \"decision\": \"invest\",\n  \"explanation\": \"Given the information, investing the \u20b9287,144 is a prudent choice as it allows for potential growth and diversification of assets, which can be beneficial for the long-term financial health and flexibility of the individual.\"\n}"
+      },
+      "execution_id": "baseline__S001272__baseline_pilot-20261127T165241-bc9fd07c",
+      "provenance": {
+        "scenario_id": "S001272",
+        "user_id": "U000255",
+        "model": "qwen2.5:3b"
+      }
+    }
+  ],
+  "execution_metadata": {
+    "configuration": "baseline",
+    "model_identifier": "qwen2.5:3b",
+    "prompt_version": "baseline-v1",
+    "dataset_version": "v1.0",
+    "scenario_dataset_version": "v1.0",
+    "ground_truth_version": "1.0.0",
+    "experiment_seed": 42,
+    "retrieval_configuration": {
+      "enabled": false
+    },
+    "tool_configuration": {
+      "enabled": false
+    }
+  }
+}

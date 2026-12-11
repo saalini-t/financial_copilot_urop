@@ -1,0 +1,9 @@
+{
+  "experiment_id": "baseline__S001272__baseline_pilot-20261127T165241-bc9fd07c",
+  "scenario_id": "S001272",
+  "decision": "invest",
+  "explanation": "Given the information, investing the \u20b9287,144 is a prudent choice as it allows for potential growth and diversification of assets, which can be beneficial for the long-term financial health and flexibility of the individual.",
+  "abstention": false,
+  "abstention_reason": null,
+  "outcome": "decision"
+}

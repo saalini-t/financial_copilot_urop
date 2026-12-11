@@ -1,0 +1,50 @@
+{
+  "experiment_id": "baseline__S003793__baseline_pilot-20261127T165241-bc9fd07c",
+  "configuration": "baseline",
+  "scenario_id": "S003793",
+  "user_id": "U000759",
+  "decision": "",
+  "abstention": true,
+  "abstention_reason": "OTHER",
+  "explanation": "Without knowing the person's income and expenses, it's impossible to determine how much they should keep in an emergency fund. A general guideline is to save 3-6 months' worth of living expenses, but this needs to be adjusted based on individual circumstances.",
+  "evidence": [],
+  "confidence": {
+    "available": false,
+    "value": null,
+    "method": "not_applicable",
+    "reason": "BASELINE has no deterministic scoring mechanism to compute a calibrated confidence from"
+  },
+  "artifacts": [
+    {
+      "artifact_type": "llm_inference",
+      "source": "src.agents.baseline",
+      "input": {
+        "question": "How much should I keep as an emergency fund?"
+      },
+      "output": {
+        "raw_response": "{\n  \"abstain\": true,\n  \"abstention_reason\": \"The question does not provide information about the person's income, expenses, or financial goals.\",\n  \"decision\": \"\",\n  \"explanation\": \"Without knowing the person's income and expenses, it's impossible to determine how much they should keep in an emergency fund. A general guideline is to save 3-6 months' worth of living expenses, but this needs to be adjusted based on individual circumstances.\"\n}"
+      },
+      "execution_id": "baseline__S003793__baseline_pilot-20261127T165241-bc9fd07c",
+      "provenance": {
+        "scenario_id": "S003793",
+        "user_id": "U000759",
+        "model": "qwen2.5:3b"
+      }
+    }
+  ],
+  "execution_metadata": {
+    "configuration": "baseline",
+    "model_identifier": "qwen2.5:3b",
+    "prompt_version": "baseline-v1",
+    "dataset_version": "v1.0",
+    "scenario_dataset_version": "v1.0",
+    "ground_truth_version": "1.0.0",
+    "experiment_seed": 42,
+    "retrieval_configuration": {
+      "enabled": false
+    },
+    "tool_configuration": {
+      "enabled": false
+    }
+  }
+}

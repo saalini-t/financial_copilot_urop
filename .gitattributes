@@ -1,0 +1,83 @@
+# Byte-exact preservation for files hashed in docs/paper_revision/integrity/*.sha256.
+# core.autocrlf must not change them on commit or checkout.
+
+# Committed with LF, hashed with CRLF: force CRLF on every checkout.
+data/synthetic/experiment_manifest.json text eol=crlf
+data/synthetic/ground_truth.json text eol=crlf
+data/synthetic/scenarios.json text eol=crlf
+data/synthetic/users.json text eol=crlf
+
+# The manifests themselves.
+docs/paper_revision/integrity/** -text
+
+# Historical pilot outputs.
+results/raw/baseline/** -text
+results/experiments/baseline_pilot/** -text
+results/evaluation/baseline_pilot/** -text
+
+# Individual protected files: store bytes as they are.
+configs/baseline.yaml -text
+configs/personalized.yaml -text
+docs/catalogue_bridge_design.md -text
+docs/experiment_protocol.md -text
+docs/personalization_integration_spec.md -text
+docs/pilot_protocol.md -text
+docs/retrieval_integration_spec.md -text
+experiments/baseline_pilot.py -text
+experiments/evaluate_baseline_pilot.py -text
+src/agents/_llm_client.py -text
+src/agents/baseline.py -text
+src/agents/prompts/baseline_v1.txt -text
+src/decision/__init__.py -text
+src/decision/candidate_catalogue.py -text
+src/decision/candidate_evaluator.py -text
+src/decision/ground_truth.py -text
+src/decision/ranking.py -text
+src/decision_engine/__init__.py -text
+src/decision_engine/candidates.py -text
+src/decision_engine/contracts.py -text
+src/decision_engine/hard_constraints.py -text
+src/decision_engine/ranking.py -text
+src/decision_engine/scoring.py -text
+src/decision_engine/tools/__init__.py -text
+src/decision_engine/tools/cash_flow.py -text
+src/decision_engine/tools/debt_to_income.py -text
+src/decision_engine/tools/liquidity.py -text
+src/decision_engine/tools/retirement_projection.py -text
+src/decision_engine/validity.py -text
+src/evaluation/__init__.py -text
+src/evaluation/abstention_analysis.py -text
+src/evaluation/candidate_bridge.py -text
+src/evaluation/case_studies.py -text
+src/evaluation/decision_classifier.py -text
+src/evaluation/metrics.py -text
+src/evaluation/pilot_loader.py -text
+src/evaluation/validation.py -text
+src/personalization/__init__.py -text
+src/personalization/context.py -text
+src/personalization/features.py -text
+src/personalization/profile.py -text
+src/retrieval/__init__.py -text
+src/retrieval/adapter.py -text
+src/retrieval/bm25_index.py -text
+src/retrieval/corpus.py -text
+src/retrieval/evidence.py -text
+src/retrieval/provenance.py -text
+src/retrieval/validation.py -text
+tests/test_baseline_pilot.py -text
+tests/test_candidate_bridge.py -text
+tests/test_decision_engine_constraints.py -text
+tests/test_decision_engine_contracts.py -text
+tests/test_decision_engine_ranking.py -text
+tests/test_decision_engine_scoring.py -text
+tests/test_decision_engine_tools.py -text
+tests/test_evaluation_pilot.py -text
+tests/test_personalization_context.py -text
+tests/test_personalization_features.py -text
+tests/test_personalization_independence.py -text
+tests/test_personalization_profile.py -text
+tests/test_retrieval_adapter.py -text
+tests/test_retrieval_bm25.py -text
+tests/test_retrieval_corpus.py -text
+tests/test_retrieval_evidence_contract.py -text
+tests/test_retrieval_independence.py -text

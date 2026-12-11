@@ -1,0 +1,9 @@
+{
+  "experiment_id": "baseline__S000126__baseline_pilot-20261127T165241-bc9fd07c",
+  "scenario_id": "S000126",
+  "decision": "reassess expenses",
+  "explanation": "Based on your current income and expenses, you are already saving \u20b918,819 per month. To increase your savings without creating a cash-flow problem, you should look for ways to reduce your expenses or increase your income.",
+  "abstention": false,
+  "abstention_reason": null,
+  "outcome": "decision"
+}

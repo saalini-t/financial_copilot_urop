@@ -1,0 +1,9 @@
+{
+  "experiment_id": "baseline__S004928__baseline_pilot-20261127T165241-bc9fd07c",
+  "scenario_id": "S004928",
+  "decision": "review",
+  "explanation": "\u20b9285,666 in savings is a reasonable amount for emergencies, but it is advisable to review your financial situation to ensure it aligns with your specific needs and goals.",
+  "abstention": false,
+  "abstention_reason": null,
+  "outcome": "decision"
+}

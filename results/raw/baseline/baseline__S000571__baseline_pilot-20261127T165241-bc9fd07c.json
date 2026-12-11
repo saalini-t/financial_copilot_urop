@@ -1,0 +1,50 @@
+{
+  "experiment_id": "baseline__S000571__baseline_pilot-20261127T165241-bc9fd07c",
+  "configuration": "baseline",
+  "scenario_id": "S000571",
+  "user_id": "U000115",
+  "decision": "",
+  "abstention": true,
+  "abstention_reason": "OTHER",
+  "explanation": "To determine if spending is sustainable, I need to know the person's income level and their total monthly expenses. Without this information, I cannot make a recommendation.",
+  "evidence": [],
+  "confidence": {
+    "available": false,
+    "value": null,
+    "method": "not_applicable",
+    "reason": "BASELINE has no deterministic scoring mechanism to compute a calibrated confidence from"
+  },
+  "artifacts": [
+    {
+      "artifact_type": "llm_inference",
+      "source": "src.agents.baseline",
+      "input": {
+        "question": "Is my current spending sustainable given my income?"
+      },
+      "output": {
+        "raw_response": "{\n  \"abstain\": true,\n  \"abstention_reason\": \"The question does not provide information about the person's income or expenses to determine sustainability.\",\n  \"decision\": \"\",\n  \"explanation\": \"To determine if spending is sustainable, I need to know the person's income level and their total monthly expenses. Without this information, I cannot make a recommendation.\"\n}"
+      },
+      "execution_id": "baseline__S000571__baseline_pilot-20261127T165241-bc9fd07c",
+      "provenance": {
+        "scenario_id": "S000571",
+        "user_id": "U000115",
+        "model": "qwen2.5:3b"
+      }
+    }
+  ],
+  "execution_metadata": {
+    "configuration": "baseline",
+    "model_identifier": "qwen2.5:3b",
+    "prompt_version": "baseline-v1",
+    "dataset_version": "v1.0",
+    "scenario_dataset_version": "v1.0",
+    "ground_truth_version": "1.0.0",
+    "experiment_seed": 42,
+    "retrieval_configuration": {
+      "enabled": false
+    },
+    "tool_configuration": {
+      "enabled": false
+    }
+  }
+}

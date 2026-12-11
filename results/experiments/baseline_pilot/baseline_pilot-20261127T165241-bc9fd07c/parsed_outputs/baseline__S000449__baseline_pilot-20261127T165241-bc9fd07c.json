@@ -1,0 +1,9 @@
+{
+  "experiment_id": "baseline__S000449__baseline_pilot-20261127T165241-bc9fd07c",
+  "scenario_id": "S000449",
+  "decision": "",
+  "explanation": "Without knowing your risk tolerance and other financial details, it's impossible to make a specific recommendation for how to allocate your savings. You should consult with a financial advisor to get personalized advice.",
+  "abstention": true,
+  "abstention_reason": "OTHER",
+  "outcome": "abstained_other"
+}

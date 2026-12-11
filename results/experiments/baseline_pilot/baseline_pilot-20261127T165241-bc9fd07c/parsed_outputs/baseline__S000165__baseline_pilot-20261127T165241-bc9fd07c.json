@@ -1,0 +1,9 @@
+{
+  "experiment_id": "baseline__S000165__baseline_pilot-20261127T165241-bc9fd07c",
+  "scenario_id": "S000165",
+  "decision": "",
+  "explanation": "To provide a responsible recommendation, I need more information about the person's financial situation, such as their age, income, expenses, and retirement goals.",
+  "abstention": true,
+  "abstention_reason": "OTHER",
+  "outcome": "abstained_other"
+}

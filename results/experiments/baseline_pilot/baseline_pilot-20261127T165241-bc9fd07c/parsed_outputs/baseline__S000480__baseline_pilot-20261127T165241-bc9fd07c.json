@@ -1,0 +1,9 @@
+{
+  "experiment_id": "baseline__S000480__baseline_pilot-20261127T165241-bc9fd07c",
+  "scenario_id": "S000480",
+  "decision": "",
+  "explanation": "Without knowing the person's income, savings, and financial goals, it is not possible to determine if they are saving enough for retirement.",
+  "abstention": true,
+  "abstention_reason": "OTHER",
+  "outcome": "abstained_other"
+}

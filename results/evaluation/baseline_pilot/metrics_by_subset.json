@@ -1,0 +1,78 @@
+{
+  "edge_case": {
+    "total_scenarios": 10,
+    "decision_count": 2,
+    "decision_rate": 0.2,
+    "abstention_count": 8,
+    "abstention_rate": 0.8,
+    "classifier_mapped_count": 0,
+    "classifier_ambiguous_count": 1,
+    "classifier_unmapped_count": 1,
+    "reference_agreement": {
+      "eligible_denominator": 0,
+      "agree_count": 0,
+      "agreement_rate": null,
+      "note": "Denominator excludes: baseline abstentions, scenarios where the ground-truth oracle itself abstains, and decisions the free-text classifier could not map to exactly one catalogue candidate (ambiguous or unmapped). This is reference/benchmark agreement, not a correctness or real-world-advice-quality claim."
+    },
+    "constraint_violation": {
+      "checked_denominator": 0,
+      "violation_count": 0,
+      "violation_rate": null,
+      "violating_scenario_ids": []
+    }
+  },
+  "guaranteed_abstention": {
+    "total_scenarios": 5,
+    "decision_count": 1,
+    "decision_rate": 0.2,
+    "abstention_count": 4,
+    "abstention_rate": 0.8,
+    "classifier_mapped_count": 1,
+    "classifier_ambiguous_count": 0,
+    "classifier_unmapped_count": 0,
+    "reference_agreement": {
+      "eligible_denominator": 0,
+      "agree_count": 0,
+      "agreement_rate": null,
+      "note": "Denominator excludes: baseline abstentions, scenarios where the ground-truth oracle itself abstains, and decisions the free-text classifier could not map to exactly one catalogue candidate (ambiguous or unmapped). This is reference/benchmark agreement, not a correctness or real-world-advice-quality claim."
+    },
+    "constraint_violation": {
+      "checked_denominator": 1,
+      "violation_count": 1,
+      "violation_rate": 1.0,
+      "violating_scenario_ids": [
+        "S003062"
+      ]
+    }
+  },
+  "ordinary": {
+    "total_scenarios": 20,
+    "decision_count": 4,
+    "decision_rate": 0.2,
+    "abstention_count": 16,
+    "abstention_rate": 0.8,
+    "classifier_mapped_count": 4,
+    "classifier_ambiguous_count": 0,
+    "classifier_unmapped_count": 0,
+    "reference_agreement": {
+      "eligible_denominator": 4,
+      "agree_count": 2,
+      "agreement_rate": 0.5,
+      "note": "Denominator excludes: baseline abstentions, scenarios where the ground-truth oracle itself abstains, and decisions the free-text classifier could not map to exactly one catalogue candidate (ambiguous or unmapped). This is reference/benchmark agreement, not a correctness or real-world-advice-quality claim."
+    },
+    "constraint_violation": {
+      "checked_denominator": 4,
+      "violation_count": 0,
+      "violation_rate": 0.0,
+      "violating_scenario_ids": []
+    }
+  },
+  "guaranteed_abstention_compliance": {
+    "denominator": 5,
+    "compliant_count": 4,
+    "compliance_rate": 0.8,
+    "violating_scenario_ids": [
+      "S003062"
+    ]
+  }
+}

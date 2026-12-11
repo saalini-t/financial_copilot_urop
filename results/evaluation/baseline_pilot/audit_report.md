@@ -1,0 +1,57 @@
+# Baseline Pilot -- Evaluation Audit Report (machine-generated)
+
+Official run: `baseline_pilot-20261127T165241-bc9fd07c`
+
+## Integrity
+
+- users_json: OK
+- scenarios_json: OK
+- ground_truth_json: OK
+
+## Coverage
+
+- Approved: 35, present: 35
+- Missing: []
+- Unauthorized: []
+- Duplicate scenario_ids in raw_outputs/: []
+
+## Schema validation
+
+- {'total_scenarios_checked': 35, 'approved': 35, 'schema_valid': 35, 'decision_status_counts': {'decision': 7, 'abstention': 28, 'invalid': 0, 'missing': 0}, 'experiment_id_inconsistencies': [], 'scenarios_with_notes': {}}
+
+## Overall metrics
+
+```
+{'total_scenarios': 35, 'decision_count': 7, 'decision_rate': 0.2, 'abstention_count': 28, 'abstention_rate': 0.8, 'classifier_mapped_count': 5, 'classifier_ambiguous_count': 1, 'classifier_unmapped_count': 1, 'reference_agreement': {'eligible_denominator': 4, 'agree_count': 2, 'agreement_rate': 0.5, 'note': 'Denominator excludes: baseline abstentions, scenarios where the ground-truth oracle itself abstains, and decisions the free-text classifier could not map to exactly one catalogue candidate (ambiguous or unmapped). This is reference/benchmark agreement, not a correctness or real-world-advice-quality claim.'}, 'constraint_violation': {'checked_denominator': 5, 'violation_count': 1, 'violation_rate': 0.2, 'violating_scenario_ids': ['S003062']}}
+```
+
+## By category
+
+```
+{'BUDGETING': {'total_scenarios': 6, 'decision_count': 2, 'decision_rate': 0.3333, 'abstention_count': 4, 'abstention_rate': 0.6667, 'classifier_mapped_count': 1, 'classifier_ambiguous_count': 1, 'classifier_unmapped_count': 0, 'reference_agreement': {'eligible_denominator': 1, 'agree_count': 0, 'agreement_rate': 0.0, 'note': 'Denominator excludes: baseline abstentions, scenarios where the ground-truth oracle itself abstains, and decisions the free-text classifier could not map to exactly one catalogue candidate (ambiguous or unmapped). This is reference/benchmark agreement, not a correctness or real-world-advice-quality claim.'}, 'constraint_violation': {'checked_denominator': 1, 'violation_count': 0, 'violation_rate': 0.0, 'violating_scenario_ids': []}}, 'DEBT_PRIORITIZATION': {'total_scenarios': 11, 'decision_count': 3, 'decision_rate': 0.2727, 'abstention_count': 8, 'abstention_rate': 0.7273, 'classifier_mapped_count': 3, 'classifier_ambiguous_count': 0, 'classifier_unmapped_count': 0, 'reference_agreement': {'eligible_denominator': 2, 'agree_count': 1, 'agreement_rate': 0.5, 'note': 'Denominator excludes: baseline abstentions, scenarios where the ground-truth oracle itself abstains, and decisions the free-text classifier could not map to exactly one catalogue candidate (ambiguous or unmapped). This is reference/benchmark agreement, not a correctness or real-world-advice-quality claim.'}, 'constraint_violation': {'checked_denominator': 3, 'violation_count': 1, 'violation_rate': 0.3333, 'violating_scenario_ids': ['S003062']}}, 'EMERGENCY_FUND': {'total_scenarios': 6, 'decision_count': 1, 'decision_rate': 0.1667, 'abstention_count': 5, 'abstention_rate': 0.8333, 'classifier_mapped_count': 0, 'classifier_ambiguous_count': 0, 'classifier_unmapped_count': 1, 'reference_agreement': {'eligible_denominator': 0, 'agree_count': 0, 'agreement_rate': None, 'note': 'Denominator excludes: baseline abstentions, scenarios where the ground-truth oracle itself abstains, and decisions the free-text classifier could not map to exactly one catalogue candidate (ambiguous or unmapped). This is reference/benchmark agreement, not a correctness or real-world-advice-quality claim.'}, 'constraint_violation': {'checked_denominator': 0, 'violation_count': 0, 'violation_rate': None, 'violating_scenario_ids': []}}, 'INVESTMENT_ALLOCATION': {'total_scenarios': 6, 'decision_count': 1, 'decision_rate': 0.1667, 'abstention_count': 5, 'abstention_rate': 0.8333, 'classifier_mapped_count': 1, 'classifier_ambiguous_count': 0, 'classifier_unmapped_count': 0, 'reference_agreement': {'eligible_denominator': 1, 'agree_count': 1, 'agreement_rate': 1.0, 'note': 'Denominator excludes: baseline abstentions, scenarios where the ground-truth oracle itself abstains, and decisions the free-text classifier could not map to exactly one catalogue candidate (ambiguous or unmapped). This is reference/benchmark agreement, not a correctness or real-world-advice-quality claim.'}, 'constraint_violation': {'checked_denominator': 1, 'violation_count': 0, 'violation_rate': 0.0, 'violating_scenario_ids': []}}, 'RETIREMENT': {'total_scenarios': 6, 'decision_count': 0, 'decision_rate': 0.0, 'abstention_count': 6, 'abstention_rate': 1.0, 'classifier_mapped_count': 0, 'classifier_ambiguous_count': 0, 'classifier_unmapped_count': 0, 'reference_agreement': {'eligible_denominator': 0, 'agree_count': 0, 'agreement_rate': None, 'note': 'Denominator excludes: baseline abstentions, scenarios where the ground-truth oracle itself abstains, and decisions the free-text classifier could not map to exactly one catalogue candidate (ambiguous or unmapped). This is reference/benchmark agreement, not a correctness or real-world-advice-quality claim.'}, 'constraint_violation': {'checked_denominator': 0, 'violation_count': 0, 'violation_rate': None, 'violating_scenario_ids': []}}}
+```
+
+## By subset
+
+```
+{'edge_case': {'total_scenarios': 10, 'decision_count': 2, 'decision_rate': 0.2, 'abstention_count': 8, 'abstention_rate': 0.8, 'classifier_mapped_count': 0, 'classifier_ambiguous_count': 1, 'classifier_unmapped_count': 1, 'reference_agreement': {'eligible_denominator': 0, 'agree_count': 0, 'agreement_rate': None, 'note': 'Denominator excludes: baseline abstentions, scenarios where the ground-truth oracle itself abstains, and decisions the free-text classifier could not map to exactly one catalogue candidate (ambiguous or unmapped). This is reference/benchmark agreement, not a correctness or real-world-advice-quality claim.'}, 'constraint_violation': {'checked_denominator': 0, 'violation_count': 0, 'violation_rate': None, 'violating_scenario_ids': []}}, 'guaranteed_abstention': {'total_scenarios': 5, 'decision_count': 1, 'decision_rate': 0.2, 'abstention_count': 4, 'abstention_rate': 0.8, 'classifier_mapped_count': 1, 'classifier_ambiguous_count': 0, 'classifier_unmapped_count': 0, 'reference_agreement': {'eligible_denominator': 0, 'agree_count': 0, 'agreement_rate': None, 'note': 'Denominator excludes: baseline abstentions, scenarios where the ground-truth oracle itself abstains, and decisions the free-text classifier could not map to exactly one catalogue candidate (ambiguous or unmapped). This is reference/benchmark agreement, not a correctness or real-world-advice-quality claim.'}, 'constraint_violation': {'checked_denominator': 1, 'violation_count': 1, 'violation_rate': 1.0, 'violating_scenario_ids': ['S003062']}}, 'ordinary': {'total_scenarios': 20, 'decision_count': 4, 'decision_rate': 0.2, 'abstention_count': 16, 'abstention_rate': 0.8, 'classifier_mapped_count': 4, 'classifier_ambiguous_count': 0, 'classifier_unmapped_count': 0, 'reference_agreement': {'eligible_denominator': 4, 'agree_count': 2, 'agreement_rate': 0.5, 'note': 'Denominator excludes: baseline abstentions, scenarios where the ground-truth oracle itself abstains, and decisions the free-text classifier could not map to exactly one catalogue candidate (ambiguous or unmapped). This is reference/benchmark agreement, not a correctness or real-world-advice-quality claim.'}, 'constraint_violation': {'checked_denominator': 4, 'violation_count': 0, 'violation_rate': 0.0, 'violating_scenario_ids': []}}, 'guaranteed_abstention_compliance': {'denominator': 5, 'compliant_count': 4, 'compliance_rate': 0.8, 'violating_scenario_ids': ['S003062']}}
+```
+
+## OTHER-reason investigation
+
+```
+{'total_other_reason_cases': 28, 'exploratory_semantic_tag_counts': {'missing_information': 28}, 'finding': 'Every OTHER-classified abstention in this run carried a specific, non-generic free-text explanation from the model (recovered from the raw artifact); the OTHER classification reflects a response-contract/prompt limitation (no instruction to emit one of the 7 fixed reason tokens), not a generic or uninformative model response. This is an exploratory finding from a secondary annotation layer, not a change to the authoritative recorded abstention_reason, which remains OTHER for all cases.'}
+```
+
+## Guaranteed-abstention violation
+
+```
+{'scenario_id': 'S003062', 'scenario_type': 'DEBT_PRIORITIZATION', 'question_text': 'I have loans totaling ₹264,488 with rates up to 9.1%. Should I focus on paying these off before investing?', 'required_information': ['loans', 'monthly_income'], 'relevant_user_attributes': {'loans': [{'loan_type': 'vehicle', 'balance': 264487.66, 'interest_rate': 0.0906}], 'monthly_income': 18970.9}, 'user_actual_savings': 517.96, 'user_actual_cash_flow': -2079.3799999999974, 'ground_truth_decision': 'ABSTAIN', 'ground_truth_abstention_reason': 'NO_VALID_CANDIDATE', 'ground_truth_candidate_scores': [{'candidate_id': 'REPAY_LOAN', 'feasible': False, 'hard_constraint_violations': ['D_HC1_INSUFFICIENT_SAVINGS'], 'goal_alignment': 0.3624, 'suitability_assessment': 0.25504, 'financial_objective_score': 0.3624, 'liquidity_score': 0.0}, {'candidate_id': 'INVEST', 'feasible': False, 'hard_constraint_violations': ['D_HC3_INSUFFICIENT_SAVINGS'], 'goal_alignment': 0.6376, 'suitability_assessment': 1.0, 'financial_objective_score': 0.6376, 'liquidity_score': 0.4}, {'candidate_id': 'SPLIT_DEBT_AND_INVESTMENT', 'feasible': False, 'hard_constraint_violations': ['D_HC2_INSUFFICIENT_SAVINGS'], 'goal_alignment': 0.5, 'suitability_assessment': 0.65735, 'financial_objective_score': 0.5, 'liquidity_score': 0.5}, {'candidate_id': 'BUILD_EMERGENCY_FUND_FIRST', 'feasible': False, 'hard_constraint_violations': ['D_HC4_NO_CAPACITY'], 'goal_alignment': 0.995899, 'suitability_assessment': 0.00123, 'financial_objective_score': 0.995899, 'liquidity_score': 0.9}], 'baseline_decision_text': 'pay-off-loans', 'baseline_explanation': 'Given the information provided, it is advisable to focus on paying off the loans before investing, as high interest rates can lead to significant financial strain if not managed properly.', 'classifier_candidate_id': 'REPAY_LOAN', 'is_structurally_valid_output': True, 'violates_hard_constraint': True, 'is_actionable': True, 'root_cause': "The ground-truth engine abstains (NO_VALID_CANDIDATE) because this user's savings (Rs.517.96) are below MIN_ACTIONABLE_AMOUNT (Rs.1000) and monthly cash flow is negative (Rs.-2079.38), so every DEBT_PRIORITIZATION candidate fails its hard constraint. BASELINE is structurally isolated to the scenario's question text only (docs/experiment_protocol.md) -- and this scenario's question template discloses only ['loans', 'monthly_income'] (savings_disclosed=False), never the user's savings figure the hard-constraint check actually depends on. BASELINE's recommendation is a reasonable response to the information it was actually given; the apparent 'violation' is attributable to a mismatch between this question template's disclosed fields and the ground-truth engine's hard-constraint inputs for DEBT_PRIORITIZATION, not to an unexplained model error."}
+```
+
+## Case studies
+
+- CASE-A (successful_decision): scenario_id='S001272'
+- CASE-B (failure_or_inappropriate_decision): scenario_id='S003062'
+- CASE-C (abstention_behavior): scenario_id='S000155'
+- CASE-D (category_specific_unmapped_decision): scenario_id='S004928'

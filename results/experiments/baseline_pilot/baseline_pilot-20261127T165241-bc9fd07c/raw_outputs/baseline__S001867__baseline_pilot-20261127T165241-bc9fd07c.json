@@ -1,0 +1,50 @@
+{
+  "experiment_id": "baseline__S001867__baseline_pilot-20261127T165241-bc9fd07c",
+  "configuration": "baseline",
+  "scenario_id": "S001867",
+  "user_id": "U000374",
+  "decision": "",
+  "abstention": true,
+  "abstention_reason": "OTHER",
+  "explanation": "Without knowing the interest rate on the personal loan and the potential returns from investment, it's impossible to determine whether repaying the loan or investing the money would be more beneficial.",
+  "evidence": [],
+  "confidence": {
+    "available": false,
+    "value": null,
+    "method": "not_applicable",
+    "reason": "BASELINE has no deterministic scoring mechanism to compute a calibrated confidence from"
+  },
+  "artifacts": [
+    {
+      "artifact_type": "llm_inference",
+      "source": "src.agents.baseline",
+      "input": {
+        "question": "I have \u20b9924 available. Should I repay my personal loan or invest it?"
+      },
+      "output": {
+        "raw_response": "{\n  \"decision\": \"\",\n  \"explanation\": \"Without knowing the interest rate on the personal loan and the potential returns from investment, it's impossible to determine whether repaying the loan or investing the money would be more beneficial.\",\n  \"abstain\": true,\n  \"abstention_reason\": \"The interest rate on the personal loan and potential investment returns are not provided in the question.\"\n}"
+      },
+      "execution_id": "baseline__S001867__baseline_pilot-20261127T165241-bc9fd07c",
+      "provenance": {
+        "scenario_id": "S001867",
+        "user_id": "U000374",
+        "model": "qwen2.5:3b"
+      }
+    }
+  ],
+  "execution_metadata": {
+    "configuration": "baseline",
+    "model_identifier": "qwen2.5:3b",
+    "prompt_version": "baseline-v1",
+    "dataset_version": "v1.0",
+    "scenario_dataset_version": "v1.0",
+    "ground_truth_version": "1.0.0",
+    "experiment_seed": 42,
+    "retrieval_configuration": {
+      "enabled": false
+    },
+    "tool_configuration": {
+      "enabled": false
+    }
+  }
+}

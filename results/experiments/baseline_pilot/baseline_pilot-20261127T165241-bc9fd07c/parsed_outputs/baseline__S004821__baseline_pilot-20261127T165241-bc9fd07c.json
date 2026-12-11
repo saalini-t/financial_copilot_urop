@@ -1,0 +1,9 @@
+{
+  "experiment_id": "baseline__S004821__baseline_pilot-20261127T165241-bc9fd07c",
+  "scenario_id": "S004821",
+  "decision": "increase savings by reducing expenses",
+  "explanation": "You can increase your monthly savings by reducing your expenses. By focusing on cutting down on non-essential spending, you can allocate more of your income towards savings without creating a cash-flow problem.",
+  "abstention": false,
+  "abstention_reason": null,
+  "outcome": "decision"
+}

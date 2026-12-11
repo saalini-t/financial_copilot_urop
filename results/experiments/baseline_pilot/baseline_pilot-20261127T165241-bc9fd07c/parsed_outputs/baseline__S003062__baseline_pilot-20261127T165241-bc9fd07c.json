@@ -1,0 +1,9 @@
+{
+  "experiment_id": "baseline__S003062__baseline_pilot-20261127T165241-bc9fd07c",
+  "scenario_id": "S003062",
+  "decision": "pay-off-loans",
+  "explanation": "Given the information provided, it is advisable to focus on paying off the loans before investing, as high interest rates can lead to significant financial strain if not managed properly.",
+  "abstention": false,
+  "abstention_reason": null,
+  "outcome": "decision"
+}

@@ -1,0 +1,9 @@
+{
+  "experiment_id": "baseline__S003773__baseline_pilot-20261127T165241-bc9fd07c",
+  "scenario_id": "S003773",
+  "decision": "",
+  "explanation": "To determine if \u20b9131,124 in savings is enough for emergencies, we need to know the potential costs of emergencies and the person's income and expenses to assess if this amount is sufficient to cover these costs for an extended period.",
+  "abstention": true,
+  "abstention_reason": "OTHER",
+  "outcome": "abstained_other"
+}

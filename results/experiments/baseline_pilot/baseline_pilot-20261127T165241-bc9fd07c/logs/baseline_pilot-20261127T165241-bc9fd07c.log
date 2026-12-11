@@ -1,0 +1,38 @@
+2026-11-27 22:22:41,624 INFO Starting baseline pilot run_id=baseline_pilot-20261127T165241-bc9fd07c, 35 scenario(s)
+2026-11-27 22:22:44,182 INFO Model qwen2.5:3b digest: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+2026-11-27 22:22:49,005 INFO scenario=S000126 experiment_id=baseline__S000126__baseline_pilot-20261127T165241-bc9fd07c outcome=decision
+2026-11-27 22:22:54,085 INFO scenario=S000155 experiment_id=baseline__S000155__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:22:58,269 INFO scenario=S000165 experiment_id=baseline__S000165__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:23:02,111 INFO scenario=S000449 experiment_id=baseline__S000449__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:23:05,897 INFO scenario=S000480 experiment_id=baseline__S000480__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:23:09,391 INFO scenario=S000523 experiment_id=baseline__S000523__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:23:12,900 INFO scenario=S000571 experiment_id=baseline__S000571__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:23:16,535 INFO scenario=S000732 experiment_id=baseline__S000732__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:23:20,109 INFO scenario=S001162 experiment_id=baseline__S001162__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:23:23,643 INFO scenario=S001272 experiment_id=baseline__S001272__baseline_pilot-20261127T165241-bc9fd07c outcome=decision
+2026-11-27 22:23:27,055 INFO scenario=S001432 experiment_id=baseline__S001432__baseline_pilot-20261127T165241-bc9fd07c outcome=decision
+2026-11-27 22:23:30,594 INFO scenario=S001867 experiment_id=baseline__S001867__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:23:33,843 INFO scenario=S002165 experiment_id=baseline__S002165__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:23:37,203 INFO scenario=S002794 experiment_id=baseline__S002794__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:23:40,751 INFO scenario=S002872 experiment_id=baseline__S002872__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:23:44,405 INFO scenario=S003024 experiment_id=baseline__S003024__baseline_pilot-20261127T165241-bc9fd07c outcome=decision
+2026-11-27 22:23:47,769 INFO scenario=S003062 experiment_id=baseline__S003062__baseline_pilot-20261127T165241-bc9fd07c outcome=decision
+2026-11-27 22:23:50,890 INFO scenario=S003271 experiment_id=baseline__S003271__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:23:54,714 INFO scenario=S003463 experiment_id=baseline__S003463__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:23:58,256 INFO scenario=S003682 experiment_id=baseline__S003682__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:24:01,854 INFO scenario=S003687 experiment_id=baseline__S003687__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:24:05,632 INFO scenario=S003773 experiment_id=baseline__S003773__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:24:09,404 INFO scenario=S003793 experiment_id=baseline__S003793__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:24:12,489 INFO scenario=S003796 experiment_id=baseline__S003796__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:24:15,855 INFO scenario=S004569 experiment_id=baseline__S004569__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:24:19,310 INFO scenario=S004758 experiment_id=baseline__S004758__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:24:22,700 INFO scenario=S004814 experiment_id=baseline__S004814__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:24:25,853 INFO scenario=S004816 experiment_id=baseline__S004816__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:24:29,380 INFO scenario=S004821 experiment_id=baseline__S004821__baseline_pilot-20261127T165241-bc9fd07c outcome=decision
+2026-11-27 22:24:32,934 INFO scenario=S004912 experiment_id=baseline__S004912__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:24:36,367 INFO scenario=S004928 experiment_id=baseline__S004928__baseline_pilot-20261127T165241-bc9fd07c outcome=decision
+2026-11-27 22:24:39,816 INFO scenario=S004942 experiment_id=baseline__S004942__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:24:43,173 INFO scenario=S004960 experiment_id=baseline__S004960__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:24:46,342 INFO scenario=S004975 experiment_id=baseline__S004975__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:24:49,689 INFO scenario=S004979 experiment_id=baseline__S004979__baseline_pilot-20261127T165241-bc9fd07c outcome=abstained_other
+2026-11-27 22:24:49,701 INFO Pilot run complete: attempted=35 completed=35 failed=0 outcome_counts={'decision': 7, 'abstained_other': 28}

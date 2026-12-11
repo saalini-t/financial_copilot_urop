@@ -1,0 +1,9 @@
+{
+  "experiment_id": "baseline__S001432__baseline_pilot-20261127T165241-bc9fd07c",
+  "scenario_id": "S001432",
+  "decision": "pay-off-loans",
+  "explanation": "Given the high interest rates on your loans, it is generally recommended to focus on paying them off before investing, as the interest you are paying is quite high and could potentially eat into your investment returns.",
+  "abstention": false,
+  "abstention_reason": null,
+  "outcome": "decision"
+}

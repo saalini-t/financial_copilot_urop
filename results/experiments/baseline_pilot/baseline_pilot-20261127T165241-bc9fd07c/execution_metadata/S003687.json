@@ -1,0 +1,16 @@
+{
+  "scenario_id": "S003687",
+  "experiment_id": "baseline__S003687__baseline_pilot-20261127T165241-bc9fd07c",
+  "configuration": "baseline",
+  "model_identifier": "qwen2.5:3b",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "prompt_version": "baseline-v1",
+  "started_at": "2026-11-27T16:53:58.259656+00:00",
+  "finished_at": "2026-11-27T16:54:01.854954+00:00",
+  "duration_seconds": 3.594,
+  "status": "success",
+  "outcome": "abstained_other",
+  "retry_count": 0,
+  "error_type": null,
+  "error_message": null
+}

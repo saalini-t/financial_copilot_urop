@@ -1,0 +1,50 @@
+{
+  "experiment_id": "baseline__S000165__baseline_pilot-20261127T165241-bc9fd07c",
+  "configuration": "baseline",
+  "scenario_id": "S000165",
+  "user_id": "U000033",
+  "decision": "",
+  "abstention": true,
+  "abstention_reason": "OTHER",
+  "explanation": "To provide a responsible recommendation, I need more information about the person's financial situation, such as their age, income, expenses, and retirement goals.",
+  "evidence": [],
+  "confidence": {
+    "available": false,
+    "value": null,
+    "method": "not_applicable",
+    "reason": "BASELINE has no deterministic scoring mechanism to compute a calibrated confidence from"
+  },
+  "artifacts": [
+    {
+      "artifact_type": "llm_inference",
+      "source": "src.agents.baseline",
+      "input": {
+        "question": "How much do I need to save monthly to retire comfortably?"
+      },
+      "output": {
+        "raw_response": "{\n  \"abstain\": true,\n  \"abstention_reason\": \"The question does not provide information about the person's current age, retirement age, current income, expenses, retirement goals, or expected rate of return on savings.\",\n  \"decision\": \"\",\n  \"explanation\": \"To provide a responsible recommendation, I need more information about the person's financial situation, such as their age, income, expenses, and retirement goals.\"\n}"
+      },
+      "execution_id": "baseline__S000165__baseline_pilot-20261127T165241-bc9fd07c",
+      "provenance": {
+        "scenario_id": "S000165",
+        "user_id": "U000033",
+        "model": "qwen2.5:3b"
+      }
+    }
+  ],
+  "execution_metadata": {
+    "configuration": "baseline",
+    "model_identifier": "qwen2.5:3b",
+    "prompt_version": "baseline-v1",
+    "dataset_version": "v1.0",
+    "scenario_dataset_version": "v1.0",
+    "ground_truth_version": "1.0.0",
+    "experiment_seed": 42,
+    "retrieval_configuration": {
+      "enabled": false
+    },
+    "tool_configuration": {
+      "enabled": false
+    }
+  }
+}

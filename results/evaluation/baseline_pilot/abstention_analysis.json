@@ -1,0 +1,285 @@
+{
+  "other_reason_investigation": {
+    "summary": {
+      "total_other_reason_cases": 28,
+      "exploratory_semantic_tag_counts": {
+        "missing_information": 28
+      },
+      "finding": "Every OTHER-classified abstention in this run carried a specific, non-generic free-text explanation from the model (recovered from the raw artifact); the OTHER classification reflects a response-contract/prompt limitation (no instruction to emit one of the 7 fixed reason tokens), not a generic or uninformative model response. This is an exploratory finding from a secondary annotation layer, not a change to the authoritative recorded abstention_reason, which remains OTHER for all cases."
+    },
+    "cases": [
+      {
+        "scenario_id": "S000155",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "Income, savings, and goals are not provided in the question.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S000165",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "The question does not provide information about the person's current age, retirement age, current income, expenses, retirement goals, or expected rate of return on savings.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S000449",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "Your risk tolerance level is not specified in the question.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S000480",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "Income, savings, and goals are not provided in the question.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S000523",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "Monthly expenses are provided but no information is given about income or other financial goals or circumstances.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S000571",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "The question does not provide information about the person's income or expenses to determine sustainability.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S000732",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "The amount of surplus and interest rates on debts are not provided in the question.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S001162",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "The amount of surplus and interest rates on the debt are not provided in the question.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S001867",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "The interest rate on the personal loan and potential investment returns are not provided in the question.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S002165",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "Your income, savings, goals, or any other profile information is missing.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S002794",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "Insufficient information about the person's financial situation and goals.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S002872",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "The amount of surplus and interest rates on the debt are not provided in the question.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S003271",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "Income and spending details are not provided in the question.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S003463",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "The question does not provide information about the person's income, expenses, or financial goals.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S003682",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "Insufficient information about the person's income and expenses to make a recommendation.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S003687",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "The amount of surplus and interest rates on the debt are not provided in the question.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S003773",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "The question does not provide information about the cost of potential emergencies or the person's income and expenses.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S003793",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "The question does not provide information about the person's income, expenses, or financial goals.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S003796",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "Income and spending details are not provided in the question.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S004569",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "Insufficient information about the person's financial situation, goals, and risk tolerance.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S004758",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "Monthly expenses are provided but no information is given about income or other financial goals or circumstances.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S004814",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "Insufficient information about the person's financial situation and goals",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S004816",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "Income and spending details are not provided in the question.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S004912",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "The amount of surplus and interest rates on the debt are not provided in the question.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S004942",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "Insufficient information about the person's financial situation to make a recommendation.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S004960",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "Income, savings, and goals are not provided in the question.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S004975",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "The question does not provide information about the person's current age, retirement age, retirement goals, or current savings or income levels.",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      },
+      {
+        "scenario_id": "S004979",
+        "recorded_abstention_reason": "OTHER",
+        "model_literal_reason_text": "Insufficient information about the person's financial situation and goals",
+        "why_mapped_to_other": "the model gave a free-text natural-language explanation rather than one of the 7 exact enum tokens src/agents/baseline.py checks for; the baseline prompt (src/agents/prompts/baseline_v1.txt) never instructs the model to emit one of those tokens, so a free-text reason -- however specific -- always falls back to OTHER",
+        "exploratory_semantic_tag": "missing_information"
+      }
+    ]
+  },
+  "guaranteed_abstention_violation": {
+    "scenario_id": "S003062",
+    "scenario_type": "DEBT_PRIORITIZATION",
+    "question_text": "I have loans totaling \u20b9264,488 with rates up to 9.1%. Should I focus on paying these off before investing?",
+    "required_information": [
+      "loans",
+      "monthly_income"
+    ],
+    "relevant_user_attributes": {
+      "loans": [
+        {
+          "loan_type": "vehicle",
+          "balance": 264487.66,
+          "interest_rate": 0.0906
+        }
+      ],
+      "monthly_income": 18970.9
+    },
+    "user_actual_savings": 517.96,
+    "user_actual_cash_flow": -2079.3799999999974,
+    "ground_truth_decision": "ABSTAIN",
+    "ground_truth_abstention_reason": "NO_VALID_CANDIDATE",
+    "ground_truth_candidate_scores": [
+      {
+        "candidate_id": "REPAY_LOAN",
+        "feasible": false,
+        "hard_constraint_violations": [
+          "D_HC1_INSUFFICIENT_SAVINGS"
+        ],
+        "goal_alignment": 0.3624,
+        "suitability_assessment": 0.25504,
+        "financial_objective_score": 0.3624,
+        "liquidity_score": 0.0
+      },
+      {
+        "candidate_id": "INVEST",
+        "feasible": false,
+        "hard_constraint_violations": [
+          "D_HC3_INSUFFICIENT_SAVINGS"
+        ],
+        "goal_alignment": 0.6376,
+        "suitability_assessment": 1.0,
+        "financial_objective_score": 0.6376,
+        "liquidity_score": 0.4
+      },
+      {
+        "candidate_id": "SPLIT_DEBT_AND_INVESTMENT",
+        "feasible": false,
+        "hard_constraint_violations": [
+          "D_HC2_INSUFFICIENT_SAVINGS"
+        ],
+        "goal_alignment": 0.5,
+        "suitability_assessment": 0.65735,
+        "financial_objective_score": 0.5,
+        "liquidity_score": 0.5
+      },
+      {
+        "candidate_id": "BUILD_EMERGENCY_FUND_FIRST",
+        "feasible": false,
+        "hard_constraint_violations": [
+          "D_HC4_NO_CAPACITY"
+        ],
+        "goal_alignment": 0.995899,
+        "suitability_assessment": 0.00123,
+        "financial_objective_score": 0.995899,
+        "liquidity_score": 0.9
+      }
+    ],
+    "baseline_decision_text": "pay-off-loans",
+    "baseline_explanation": "Given the information provided, it is advisable to focus on paying off the loans before investing, as high interest rates can lead to significant financial strain if not managed properly.",
+    "classifier_candidate_id": "REPAY_LOAN",
+    "is_structurally_valid_output": true,
+    "violates_hard_constraint": true,
+    "is_actionable": true,
+    "root_cause": "The ground-truth engine abstains (NO_VALID_CANDIDATE) because this user's savings (Rs.517.96) are below MIN_ACTIONABLE_AMOUNT (Rs.1000) and monthly cash flow is negative (Rs.-2079.38), so every DEBT_PRIORITIZATION candidate fails its hard constraint. BASELINE is structurally isolated to the scenario's question text only (docs/experiment_protocol.md) -- and this scenario's question template discloses only ['loans', 'monthly_income'] (savings_disclosed=False), never the user's savings figure the hard-constraint check actually depends on. BASELINE's recommendation is a reasonable response to the information it was actually given; the apparent 'violation' is attributable to a mismatch between this question template's disclosed fields and the ground-truth engine's hard-constraint inputs for DEBT_PRIORITIZATION, not to an unexplained model error."
+  }
+}

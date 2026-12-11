@@ -1,0 +1,9 @@
+{
+  "experiment_id": "baseline__S000571__baseline_pilot-20261127T165241-bc9fd07c",
+  "scenario_id": "S000571",
+  "decision": "",
+  "explanation": "To determine if spending is sustainable, I need to know the person's income level and their total monthly expenses. Without this information, I cannot make a recommendation.",
+  "abstention": true,
+  "abstention_reason": "OTHER",
+  "outcome": "abstained_other"
+}

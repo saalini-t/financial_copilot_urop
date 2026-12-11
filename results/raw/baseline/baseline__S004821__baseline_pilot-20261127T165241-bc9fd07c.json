@@ -1,0 +1,50 @@
+{
+  "experiment_id": "baseline__S004821__baseline_pilot-20261127T165241-bc9fd07c",
+  "configuration": "baseline",
+  "scenario_id": "S004821",
+  "user_id": "U000965",
+  "decision": "increase savings by reducing expenses",
+  "abstention": false,
+  "abstention_reason": null,
+  "explanation": "You can increase your monthly savings by reducing your expenses. By focusing on cutting down on non-essential spending, you can allocate more of your income towards savings without creating a cash-flow problem.",
+  "evidence": [],
+  "confidence": {
+    "available": false,
+    "value": null,
+    "method": "not_applicable",
+    "reason": "BASELINE has no deterministic scoring mechanism to compute a calibrated confidence from"
+  },
+  "artifacts": [
+    {
+      "artifact_type": "llm_inference",
+      "source": "src.agents.baseline",
+      "input": {
+        "question": "My monthly income is \u20b933,190 and my expenses are about \u20b926,236. Can I increase my monthly savings without creating a cash-flow problem?"
+      },
+      "output": {
+        "raw_response": "{\n  \"abstain\": false,\n  \"abstention_reason\": null,\n  \"decision\": \"increase savings by reducing expenses\",\n  \"explanation\": \"You can increase your monthly savings by reducing your expenses. By focusing on cutting down on non-essential spending, you can allocate more of your income towards savings without creating a cash-flow problem.\"\n}"
+      },
+      "execution_id": "baseline__S004821__baseline_pilot-20261127T165241-bc9fd07c",
+      "provenance": {
+        "scenario_id": "S004821",
+        "user_id": "U000965",
+        "model": "qwen2.5:3b"
+      }
+    }
+  ],
+  "execution_metadata": {
+    "configuration": "baseline",
+    "model_identifier": "qwen2.5:3b",
+    "prompt_version": "baseline-v1",
+    "dataset_version": "v1.0",
+    "scenario_dataset_version": "v1.0",
+    "ground_truth_version": "1.0.0",
+    "experiment_seed": 42,
+    "retrieval_configuration": {
+      "enabled": false
+    },
+    "tool_configuration": {
+      "enabled": false
+    }
+  }
+}

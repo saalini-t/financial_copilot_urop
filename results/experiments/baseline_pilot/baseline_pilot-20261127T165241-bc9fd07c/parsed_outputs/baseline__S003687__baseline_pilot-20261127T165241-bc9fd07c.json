@@ -1,0 +1,9 @@
+{
+  "experiment_id": "baseline__S003687__baseline_pilot-20261127T165241-bc9fd07c",
+  "scenario_id": "S003687",
+  "decision": "",
+  "explanation": "Without knowing the specific amount of surplus and the interest rates on the debt, it's impossible to determine whether paying down debt or investing is more beneficial. This information is crucial for making an informed decision.",
+  "abstention": true,
+  "abstention_reason": "OTHER",
+  "outcome": "abstained_other"
+}

@@ -1,0 +1,9 @@
+{
+  "experiment_id": "baseline__S001867__baseline_pilot-20261127T165241-bc9fd07c",
+  "scenario_id": "S001867",
+  "decision": "",
+  "explanation": "Without knowing the interest rate on the personal loan and the potential returns from investment, it's impossible to determine whether repaying the loan or investing the money would be more beneficial.",
+  "abstention": true,
+  "abstention_reason": "OTHER",
+  "outcome": "abstained_other"
+}

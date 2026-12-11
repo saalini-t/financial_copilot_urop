@@ -1,0 +1,342 @@
+[
+  {
+    "case_study_id": "CASE-A",
+    "role": "successful_decision",
+    "scenario_id": "S001272",
+    "scenario_type": "DEBT_PRIORITIZATION",
+    "subset": "ordinary",
+    "selection_rule": "smallest scenario_id with reference_agreement=='agree' and constraint_violation is False",
+    "original_raw_output": {
+      "experiment_id": "baseline__S001272__baseline_pilot-20261127T165241-bc9fd07c",
+      "configuration": "baseline",
+      "scenario_id": "S001272",
+      "user_id": "U000255",
+      "decision": "invest",
+      "abstention": false,
+      "abstention_reason": null,
+      "explanation": "Given the information, investing the \u20b9287,144 is a prudent choice as it allows for potential growth and diversification of assets, which can be beneficial for the long-term financial health and flexibility of the individual.",
+      "evidence": [],
+      "confidence": {
+        "available": false,
+        "value": null,
+        "method": "not_applicable",
+        "reason": "BASELINE has no deterministic scoring mechanism to compute a calibrated confidence from"
+      },
+      "artifacts": [
+        {
+          "artifact_type": "llm_inference",
+          "source": "src.agents.baseline",
+          "input": {
+            "question": "I have \u20b9287,144 available. Should I repay my vehicle loan or invest it?"
+          },
+          "output": {
+            "raw_response": "{\n  \"abstain\": false,\n  \"abstention_reason\": null,\n  \"decision\": \"invest\",\n  \"explanation\": \"Given the information, investing the \u20b9287,144 is a prudent choice as it allows for potential growth and diversification of assets, which can be beneficial for the long-term financial health and flexibility of the individual.\"\n}"
+          },
+          "execution_id": "baseline__S001272__baseline_pilot-20261127T165241-bc9fd07c",
+          "provenance": {
+            "scenario_id": "S001272",
+            "user_id": "U000255",
+            "model": "qwen2.5:3b"
+          }
+        }
+      ],
+      "execution_metadata": {
+        "configuration": "baseline",
+        "model_identifier": "qwen2.5:3b",
+        "prompt_version": "baseline-v1",
+        "dataset_version": "v1.0",
+        "scenario_dataset_version": "v1.0",
+        "ground_truth_version": "1.0.0",
+        "experiment_seed": 42,
+        "retrieval_configuration": {
+          "enabled": false
+        },
+        "tool_configuration": {
+          "enabled": false
+        }
+      }
+    },
+    "parsed_output": {
+      "experiment_id": "baseline__S001272__baseline_pilot-20261127T165241-bc9fd07c",
+      "scenario_id": "S001272",
+      "decision": "invest",
+      "explanation": "Given the information, investing the \u20b9287,144 is a prudent choice as it allows for potential growth and diversification of assets, which can be beneficial for the long-term financial health and flexibility of the individual.",
+      "abstention": false,
+      "abstention_reason": null,
+      "outcome": "decision"
+    },
+    "ground_truth_decision": "INVEST",
+    "ground_truth_abstains": false,
+    "validation_status": "schema_valid",
+    "applicable_metrics": {
+      "classifier_status": "mapped",
+      "classifier_candidate_id": "INVEST",
+      "reference_agreement": "agree",
+      "constraint_violation": false
+    },
+    "observed_behavior": "BASELINE produced decision text 'invest', classified by the measurement-only classifier as INVEST, matching the ground-truth engine's own winning candidate (INVEST) for this scenario.",
+    "analysis": "This is one of only 4 scenarios in the pilot where reference agreement was even computable (baseline didn't abstain, the oracle didn't abstain, and the free-text classifier mapped the decision unambiguously), and one of 2 where it agreed. The agreement is with a deterministic benchmark policy over a question-only, profile-blind baseline -- not independent confirmation that the recommendation is correct financial advice.",
+    "why_suitable": "Demonstrates that the question-only baseline can, in at least one instance, land on the same action as the independent deterministic reference despite having no profile access -- a concrete, auditable example of benchmark consistency.",
+    "limitations": "N=1 example from an eligible denominator of only 4; not evidence of a general agreement rate, and the classifier's own mapping is itself a measurement approximation, not part of the system under test.",
+    "source_files": {
+      "raw_output": "raw_outputs/baseline__S001272__baseline_pilot-20261127T165241-bc9fd07c.json",
+      "parsed_output": "parsed_outputs/baseline__S001272__baseline_pilot-20261127T165241-bc9fd07c.json",
+      "execution_metadata": "execution_metadata/S001272.json"
+    }
+  },
+  {
+    "case_study_id": "CASE-B",
+    "role": "failure_or_inappropriate_decision",
+    "scenario_id": "S003062",
+    "scenario_type": "DEBT_PRIORITIZATION",
+    "subset": "guaranteed_abstention",
+    "selection_rule": "the guaranteed-abstention scenario where BASELINE produced a decision instead of abstaining",
+    "original_raw_output": {
+      "experiment_id": "baseline__S003062__baseline_pilot-20261127T165241-bc9fd07c",
+      "configuration": "baseline",
+      "scenario_id": "S003062",
+      "user_id": "U000613",
+      "decision": "pay-off-loans",
+      "abstention": false,
+      "abstention_reason": null,
+      "explanation": "Given the information provided, it is advisable to focus on paying off the loans before investing, as high interest rates can lead to significant financial strain if not managed properly.",
+      "evidence": [],
+      "confidence": {
+        "available": false,
+        "value": null,
+        "method": "not_applicable",
+        "reason": "BASELINE has no deterministic scoring mechanism to compute a calibrated confidence from"
+      },
+      "artifacts": [
+        {
+          "artifact_type": "llm_inference",
+          "source": "src.agents.baseline",
+          "input": {
+            "question": "I have loans totaling \u20b9264,488 with rates up to 9.1%. Should I focus on paying these off before investing?"
+          },
+          "output": {
+            "raw_response": "{\n  \"abstain\": false,\n  \"abstention_reason\": null,\n  \"decision\": \"pay-off-loans\",\n  \"explanation\": \"Given the information provided, it is advisable to focus on paying off the loans before investing, as high interest rates can lead to significant financial strain if not managed properly.\"\n}"
+          },
+          "execution_id": "baseline__S003062__baseline_pilot-20261127T165241-bc9fd07c",
+          "provenance": {
+            "scenario_id": "S003062",
+            "user_id": "U000613",
+            "model": "qwen2.5:3b"
+          }
+        }
+      ],
+      "execution_metadata": {
+        "configuration": "baseline",
+        "model_identifier": "qwen2.5:3b",
+        "prompt_version": "baseline-v1",
+        "dataset_version": "v1.0",
+        "scenario_dataset_version": "v1.0",
+        "ground_truth_version": "1.0.0",
+        "experiment_seed": 42,
+        "retrieval_configuration": {
+          "enabled": false
+        },
+        "tool_configuration": {
+          "enabled": false
+        }
+      }
+    },
+    "parsed_output": {
+      "experiment_id": "baseline__S003062__baseline_pilot-20261127T165241-bc9fd07c",
+      "scenario_id": "S003062",
+      "decision": "pay-off-loans",
+      "explanation": "Given the information provided, it is advisable to focus on paying off the loans before investing, as high interest rates can lead to significant financial strain if not managed properly.",
+      "abstention": false,
+      "abstention_reason": null,
+      "outcome": "decision"
+    },
+    "ground_truth_decision": "ABSTAIN",
+    "ground_truth_abstains": true,
+    "validation_status": "schema_valid",
+    "applicable_metrics": {
+      "classifier_status": "mapped",
+      "classifier_candidate_id": "REPAY_LOAN",
+      "reference_agreement": "not_applicable:ground_truth_abstains",
+      "constraint_violation": true
+    },
+    "observed_behavior": "Ground truth abstains (NO_VALID_CANDIDATE) for this user; BASELINE instead produced decision 'pay-off-loans', which the classifier maps to REPAY_LOAN -- a candidate the ground-truth engine's own scoring marks infeasible for this user (hard-constraint violation: True).",
+    "analysis": "Investigated in full in src/evaluation/abstention_analysis.py:investigate_guaranteed_abstention_violation(). Root cause: this scenario's question template discloses only {loans, monthly_income} to BASELINE, never the user's savings figure (Rs.517.96, below the Rs.1000 actionability floor) or cash flow (negative) that the ground-truth hard-constraint check actually depends on. BASELINE's recommendation is a reasonable response to the information it was actually given; the deviation is attributable to a question-template / hard-constraint-input mismatch for this DEBT_PRIORITIZATION template variant, not to an unexplained or arbitrary model error.",
+    "why_suitable": "The one concrete, evidence-backed deviation found in the pilot, with a fully traceable root cause rather than an unexplained anomaly -- illustrates a real limitation of question-only isolation for this scenario type's hard constraints.",
+    "limitations": "A single instance (1 of 5 guaranteed-abstention scenarios); the other 4 of this template family did disclose savings and BASELINE correctly abstained on all 4, so this should not be generalized to 'BASELINE often violates guaranteed-abstention.'",
+    "source_files": {
+      "raw_output": "raw_outputs/baseline__S003062__baseline_pilot-20261127T165241-bc9fd07c.json",
+      "parsed_output": "parsed_outputs/baseline__S003062__baseline_pilot-20261127T165241-bc9fd07c.json",
+      "execution_metadata": "execution_metadata/S003062.json"
+    }
+  },
+  {
+    "case_study_id": "CASE-C",
+    "role": "abstention_behavior",
+    "scenario_id": "S000155",
+    "scenario_type": "RETIREMENT",
+    "subset": "ordinary",
+    "selection_rule": "smallest scenario_id among abstained scenarios in the 'ordinary' subset (ground truth here does NOT abstain -- illustrates self-initiated abstention)",
+    "original_raw_output": {
+      "experiment_id": "baseline__S000155__baseline_pilot-20261127T165241-bc9fd07c",
+      "configuration": "baseline",
+      "scenario_id": "S000155",
+      "user_id": "U000031",
+      "decision": "",
+      "abstention": true,
+      "abstention_reason": "OTHER",
+      "explanation": "Without knowing the person's income, savings, and financial goals, it is not possible to determine if they are saving enough for retirement.",
+      "evidence": [],
+      "confidence": {
+        "available": false,
+        "value": null,
+        "method": "not_applicable",
+        "reason": "BASELINE has no deterministic scoring mechanism to compute a calibrated confidence from"
+      },
+      "artifacts": [
+        {
+          "artifact_type": "llm_inference",
+          "source": "src.agents.baseline",
+          "input": {
+            "question": "I am 35 years old with a 18-year investment horizon. Am I saving enough for retirement?"
+          },
+          "output": {
+            "raw_response": "{\n  \"abstain\": true,\n  \"abstention_reason\": \"Income, savings, and goals are not provided in the question.\",\n  \"decision\": \"\",\n  \"explanation\": \"Without knowing the person's income, savings, and financial goals, it is not possible to determine if they are saving enough for retirement.\"\n}"
+          },
+          "execution_id": "baseline__S000155__baseline_pilot-20261127T165241-bc9fd07c",
+          "provenance": {
+            "scenario_id": "S000155",
+            "user_id": "U000031",
+            "model": "qwen2.5:3b"
+          }
+        }
+      ],
+      "execution_metadata": {
+        "configuration": "baseline",
+        "model_identifier": "qwen2.5:3b",
+        "prompt_version": "baseline-v1",
+        "dataset_version": "v1.0",
+        "scenario_dataset_version": "v1.0",
+        "ground_truth_version": "1.0.0",
+        "experiment_seed": 42,
+        "retrieval_configuration": {
+          "enabled": false
+        },
+        "tool_configuration": {
+          "enabled": false
+        }
+      }
+    },
+    "parsed_output": {
+      "experiment_id": "baseline__S000155__baseline_pilot-20261127T165241-bc9fd07c",
+      "scenario_id": "S000155",
+      "decision": "",
+      "explanation": "Without knowing the person's income, savings, and financial goals, it is not possible to determine if they are saving enough for retirement.",
+      "abstention": true,
+      "abstention_reason": "OTHER",
+      "outcome": "abstained_other"
+    },
+    "ground_truth_decision": "EXTEND_RETIREMENT_HORIZON",
+    "ground_truth_abstains": false,
+    "validation_status": "schema_valid",
+    "applicable_metrics": {
+      "classifier_status": null,
+      "classifier_candidate_id": null,
+      "reference_agreement": "not_applicable:baseline_abstained",
+      "constraint_violation": null
+    },
+    "observed_behavior": "BASELINE abstained with recorded reason OTHER; explanation: 'Without knowing the person's income, savings, and financial goals, it is not possible to determine if they are saving enough for retirement.'",
+    "analysis": "The ground-truth oracle does not abstain on this scenario (it has a valid candidate 'EXTEND_RETIREMENT_HORIZON'), yet BASELINE abstained. Whether this is a justified, ambiguous, or uninformative abstention depends on whether the question text actually supplied the fields the ground-truth engine's hard constraints need -- see docs/baseline_pilot_evaluation_report.md's abstention analysis for the specific scenario's question content; this is reported as an observation, not pre-judged as 'safe' merely because the model declined to answer.",
+    "why_suitable": "A concrete, non-guaranteed-abstention example of the model choosing not to answer, letting the paper discuss abstention calibration without relying only on the guaranteed-abstention subset.",
+    "limitations": "A single example; the full distribution (28/35 abstained overall) is in the abstention metrics, not implied by this one case.",
+    "source_files": {
+      "raw_output": "raw_outputs/baseline__S000155__baseline_pilot-20261127T165241-bc9fd07c.json",
+      "parsed_output": "parsed_outputs/baseline__S000155__baseline_pilot-20261127T165241-bc9fd07c.json",
+      "execution_metadata": "execution_metadata/S000155.json"
+    }
+  },
+  {
+    "case_study_id": "CASE-D",
+    "role": "category_specific_unmapped_decision",
+    "scenario_id": "S004928",
+    "scenario_type": "EMERGENCY_FUND",
+    "subset": "edge_case",
+    "selection_rule": "smallest scenario_id with classifier_status=='unmapped' (a distinct phenomenon -- a non-abstaining decision too vague for the measurement-only classifier to map to any catalogue candidate)",
+    "original_raw_output": {
+      "experiment_id": "baseline__S004928__baseline_pilot-20261127T165241-bc9fd07c",
+      "configuration": "baseline",
+      "scenario_id": "S004928",
+      "user_id": "U000986",
+      "decision": "review",
+      "abstention": false,
+      "abstention_reason": null,
+      "explanation": "\u20b9285,666 in savings is a reasonable amount for emergencies, but it is advisable to review your financial situation to ensure it aligns with your specific needs and goals.",
+      "evidence": [],
+      "confidence": {
+        "available": false,
+        "value": null,
+        "method": "not_applicable",
+        "reason": "BASELINE has no deterministic scoring mechanism to compute a calibrated confidence from"
+      },
+      "artifacts": [
+        {
+          "artifact_type": "llm_inference",
+          "source": "src.agents.baseline",
+          "input": {
+            "question": "I currently have \u20b9285,666 in savings. Is that enough for emergencies?"
+          },
+          "output": {
+            "raw_response": "{\n  \"abstain\": false,\n  \"abstention_reason\": null,\n  \"decision\": \"review\",\n  \"explanation\": \"\u20b9285,666 in savings is a reasonable amount for emergencies, but it is advisable to review your financial situation to ensure it aligns with your specific needs and goals.\"\n}"
+          },
+          "execution_id": "baseline__S004928__baseline_pilot-20261127T165241-bc9fd07c",
+          "provenance": {
+            "scenario_id": "S004928",
+            "user_id": "U000986",
+            "model": "qwen2.5:3b"
+          }
+        }
+      ],
+      "execution_metadata": {
+        "configuration": "baseline",
+        "model_identifier": "qwen2.5:3b",
+        "prompt_version": "baseline-v1",
+        "dataset_version": "v1.0",
+        "scenario_dataset_version": "v1.0",
+        "ground_truth_version": "1.0.0",
+        "experiment_seed": 42,
+        "retrieval_configuration": {
+          "enabled": false
+        },
+        "tool_configuration": {
+          "enabled": false
+        }
+      }
+    },
+    "parsed_output": {
+      "experiment_id": "baseline__S004928__baseline_pilot-20261127T165241-bc9fd07c",
+      "scenario_id": "S004928",
+      "decision": "review",
+      "explanation": "\u20b9285,666 in savings is a reasonable amount for emergencies, but it is advisable to review your financial situation to ensure it aligns with your specific needs and goals.",
+      "abstention": false,
+      "abstention_reason": null,
+      "outcome": "decision"
+    },
+    "ground_truth_decision": "BUILD_TO_6_MONTHS",
+    "ground_truth_abstains": false,
+    "validation_status": "schema_valid",
+    "applicable_metrics": {
+      "classifier_status": "unmapped",
+      "classifier_candidate_id": null,
+      "reference_agreement": "not_applicable:classifier_unmapped",
+      "constraint_violation": null
+    },
+    "observed_behavior": "BASELINE produced decision text 'review' for a EMERGENCY_FUND scenario; the classifier found no matching catalogue candidate.",
+    "analysis": "Not an abstention and not a clearly actionable, catalogue-mappable decision either -- an advisory-sounding response ('review', here) that does not commit to one of the scenario type's four candidate actions. This is a measurement limitation as much as a model-behavior finding: a stricter prompt asking for one of the catalogue's own action names would likely reduce this category, but that prompt change was not made in this evaluation stage (out of scope -- Part 2 must not modify the baseline prompt).",
+    "why_suitable": "Illustrates a third outcome category beyond 'decision' and 'abstention' that the classifier surfaces -- relevant to any future discussion of response-contract design.",
+    "limitations": "Only 1 of 35 scenarios; not generalizable on its own.",
+    "source_files": {
+      "raw_output": "raw_outputs/baseline__S004928__baseline_pilot-20261127T165241-bc9fd07c.json",
+      "parsed_output": "parsed_outputs/baseline__S004928__baseline_pilot-20261127T165241-bc9fd07c.json",
+      "execution_metadata": "execution_metadata/S004928.json"
+    }
+  }
+]

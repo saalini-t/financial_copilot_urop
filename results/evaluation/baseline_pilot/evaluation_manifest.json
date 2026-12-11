@@ -1,0 +1,76 @@
+{
+  "evaluator_version": "1.0.0",
+  "evaluation_timestamp": "2026-11-27T17:10:34.519613+00:00",
+  "evaluation_duration_seconds": 0.1974,
+  "official_run_id": "baseline_pilot-20261127T165241-bc9fd07c",
+  "official_run_dir": "results\\experiments\\baseline_pilot\\baseline_pilot-20261127T165241-bc9fd07c",
+  "pilot_scenario_count": 35,
+  "dataset_checksums_verified": {
+    "users_json": true,
+    "scenarios_json": true,
+    "ground_truth_json": true
+  },
+  "dataset_checksums_source": "data\\synthetic\\experiment_manifest.json",
+  "dataset_manifest_sha256": "3fb76d4914471ead5e9a6a6d908591a9f4120f6f21adef8ff6a6bb0fa0fd78e0",
+  "protocol_file": "docs/pilot_protocol.md",
+  "protocol_sha256": "74be476afc5f3bebc08e21763c9540dc0b189573a9252703445b4a71307affef",
+  "model_identifier": "qwen2.5:3b",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "prompt_version": "baseline-v1",
+  "prompt_file": "src/agents/prompts/baseline_v1.txt",
+  "prompt_sha256": "680e38ef937d2356bdf98026c43e3263ef58562801a9c95a67c86c4817dd99cd",
+  "python_version": "3.12.4",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "metric_definitions_file": "src/evaluation/metrics.py",
+  "coverage": {
+    "approved_count": 35,
+    "present_count": 35,
+    "missing_scenario_ids": [],
+    "unauthorized_scenario_ids": [],
+    "duplicate_scenario_ids": [],
+    "all_covered": true
+  },
+  "duplicate_scenario_ids": [],
+  "scenario_validation_summary": {
+    "total_scenarios_checked": 35,
+    "approved": 35,
+    "schema_valid": 35,
+    "decision_status_counts": {
+      "decision": 7,
+      "abstention": 28,
+      "invalid": 0,
+      "missing": 0
+    },
+    "experiment_id_inconsistencies": [],
+    "scenarios_with_notes": {}
+  },
+  "evaluation_files": {
+    "validated_dataset.json": {
+      "sha256": "55b1ba7e6de84cb7058684a6abe8541725c51f987015f18d55fc1821231928fa"
+    },
+    "scenario_validation.json": {
+      "sha256": "ba74a9f114a52e2da2263b71b858f29f3b5dab2d10fbf34743ce2e5bad3d4d34"
+    },
+    "metrics_overall.json": {
+      "sha256": "ae0d98df08486ce693ef51139158f8740dd650b54d27d440cde07b69c971038a"
+    },
+    "metrics_by_category.json": {
+      "sha256": "2275568a0ece2cf4b78d4dbbcbc31483e2cd33e2fec11ce64e7f1595ec42fd0f"
+    },
+    "metrics_by_subset.json": {
+      "sha256": "d68421736c59363b458b2e96f22dba3ae3a405dd9d708f5518e1ee8b9a08b174"
+    },
+    "abstention_analysis.json": {
+      "sha256": "de725dcd565bb83d04ff93f19ae1e7f7ea1798c0a122ca70e4e0074d4ddd8cd5"
+    },
+    "constraint_analysis.json": {
+      "sha256": "b212042b33bdf113155d6574f30930bad82486fed39a2f2188cd2899b6c497cd"
+    },
+    "case_study_candidates.json": {
+      "sha256": "9556335d74f7b79c721c99d64ecdc81bded916d53374f819aadc97514085c600"
+    },
+    "audit_report.md": {
+      "sha256": "c88784b6de2b5d4c79e43e5810457641095c7b8d369afdf2922f325be800e69c"
+    }
+  }
+}

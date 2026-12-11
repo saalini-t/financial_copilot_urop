@@ -1,0 +1,50 @@
+{
+  "experiment_id": "baseline__S002165__baseline_pilot-20261127T165241-bc9fd07c",
+  "configuration": "baseline",
+  "scenario_id": "S002165",
+  "user_id": "U000433",
+  "decision": "",
+  "abstention": true,
+  "abstention_reason": "OTHER",
+  "explanation": "I do not have enough information to determine if you are saving enough for retirement.",
+  "evidence": [],
+  "confidence": {
+    "available": false,
+    "value": null,
+    "method": "not_applicable",
+    "reason": "BASELINE has no deterministic scoring mechanism to compute a calibrated confidence from"
+  },
+  "artifacts": [
+    {
+      "artifact_type": "llm_inference",
+      "source": "src.agents.baseline",
+      "input": {
+        "question": "I am 46 years old with a 12-year investment horizon. Am I saving enough for retirement?"
+      },
+      "output": {
+        "raw_response": "{\n  \"abstain\": true,\n  \"abstention_reason\": \"Your income, savings, goals, or any other profile information is missing.\",\n  \"decision\": \"\",\n  \"explanation\": \"I do not have enough information to determine if you are saving enough for retirement.\"\n}"
+      },
+      "execution_id": "baseline__S002165__baseline_pilot-20261127T165241-bc9fd07c",
+      "provenance": {
+        "scenario_id": "S002165",
+        "user_id": "U000433",
+        "model": "qwen2.5:3b"
+      }
+    }
+  ],
+  "execution_metadata": {
+    "configuration": "baseline",
+    "model_identifier": "qwen2.5:3b",
+    "prompt_version": "baseline-v1",
+    "dataset_version": "v1.0",
+    "scenario_dataset_version": "v1.0",
+    "ground_truth_version": "1.0.0",
+    "experiment_seed": 42,
+    "retrieval_configuration": {
+      "enabled": false
+    },
+    "tool_configuration": {
+      "enabled": false
+    }
+  }
+}

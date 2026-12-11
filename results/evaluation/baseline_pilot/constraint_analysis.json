@@ -1,0 +1,19 @@
+{
+  "constraint_violation": {
+    "checked_denominator": 5,
+    "violation_count": 1,
+    "violation_rate": 0.2,
+    "violating_scenario_ids": [
+      "S003062"
+    ]
+  },
+  "guaranteed_abstention_compliance": {
+    "denominator": 5,
+    "compliant_count": 4,
+    "compliance_rate": 0.8,
+    "violating_scenario_ids": [
+      "S003062"
+    ]
+  },
+  "note": "Constraint compliance and abstention-policy compliance are reported separately and never combined into a single governance score (docs/evaluation_protocol.md's own rule). This benchmark establishes internal policy/constraint compliance only -- not real-world regulatory compliance."
+}

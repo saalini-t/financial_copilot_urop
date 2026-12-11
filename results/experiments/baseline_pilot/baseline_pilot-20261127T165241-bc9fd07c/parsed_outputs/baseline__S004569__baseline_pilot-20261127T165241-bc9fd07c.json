@@ -1,0 +1,9 @@
+{
+  "experiment_id": "baseline__S004569__baseline_pilot-20261127T165241-bc9fd07c",
+  "scenario_id": "S004569",
+  "decision": "",
+  "explanation": "I cannot make a recommendation without knowing your financial situation, goals, and risk tolerance. Please provide more information.",
+  "abstention": true,
+  "abstention_reason": "OTHER",
+  "outcome": "abstained_other"
+}

@@ -1,0 +1,9 @@
+{
+  "experiment_id": "baseline__S002165__baseline_pilot-20261127T165241-bc9fd07c",
+  "scenario_id": "S002165",
+  "decision": "",
+  "explanation": "I do not have enough information to determine if you are saving enough for retirement.",
+  "abstention": true,
+  "abstention_reason": "OTHER",
+  "outcome": "abstained_other"
+}

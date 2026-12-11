@@ -1,0 +1,9 @@
+{
+  "experiment_id": "baseline__S003463__baseline_pilot-20261127T165241-bc9fd07c",
+  "scenario_id": "S003463",
+  "decision": "",
+  "explanation": "Without knowing the person's income and expenses, it's impossible to determine how much they should keep in an emergency fund. A general guideline is to save 3-6 months' worth of living expenses, but this needs to be adjusted based on individual circumstances.",
+  "abstention": true,
+  "abstention_reason": "OTHER",
+  "outcome": "abstained_other"
+}

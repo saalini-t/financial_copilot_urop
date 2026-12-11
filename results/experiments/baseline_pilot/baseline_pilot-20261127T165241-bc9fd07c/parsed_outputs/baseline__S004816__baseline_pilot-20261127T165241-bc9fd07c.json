@@ -1,0 +1,9 @@
+{
+  "experiment_id": "baseline__S004816__baseline_pilot-20261127T165241-bc9fd07c",
+  "scenario_id": "S004816",
+  "decision": "",
+  "explanation": "I cannot determine if the current spending is sustainable without knowing the income level.",
+  "abstention": true,
+  "abstention_reason": "OTHER",
+  "outcome": "abstained_other"
+}

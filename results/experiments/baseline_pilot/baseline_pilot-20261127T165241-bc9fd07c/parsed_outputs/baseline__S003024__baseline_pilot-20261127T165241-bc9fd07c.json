@@ -1,0 +1,9 @@
+{
+  "experiment_id": "baseline__S003024__baseline_pilot-20261127T165241-bc9fd07c",
+  "scenario_id": "S003024",
+  "decision": "invest-in-high-risk-equities",
+  "explanation": "Given your high risk tolerance and the amount you wish to invest, allocating a significant portion of your investment to high-risk equities can potentially provide higher returns over the long term, which is suitable for your time horizon of 45 years.",
+  "abstention": false,
+  "abstention_reason": null,
+  "outcome": "decision"
+}

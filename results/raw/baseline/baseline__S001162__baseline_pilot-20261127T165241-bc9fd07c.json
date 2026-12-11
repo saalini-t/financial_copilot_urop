@@ -1,0 +1,50 @@
+{
+  "experiment_id": "baseline__S001162__baseline_pilot-20261127T165241-bc9fd07c",
+  "configuration": "baseline",
+  "scenario_id": "S001162",
+  "user_id": "U000233",
+  "decision": "",
+  "abstention": true,
+  "abstention_reason": "OTHER",
+  "explanation": "Without knowing the specific amount of surplus and the interest rates on the debt, it's impossible to determine whether paying down debt or investing is more beneficial. This information is crucial for making an informed decision.",
+  "evidence": [],
+  "confidence": {
+    "available": false,
+    "value": null,
+    "method": "not_applicable",
+    "reason": "BASELINE has no deterministic scoring mechanism to compute a calibrated confidence from"
+  },
+  "artifacts": [
+    {
+      "artifact_type": "llm_inference",
+      "source": "src.agents.baseline",
+      "input": {
+        "question": "Should I prioritize paying down debt or investing my surplus?"
+      },
+      "output": {
+        "raw_response": "{\n  \"decision\": \"\",\n  \"explanation\": \"Without knowing the specific amount of surplus and the interest rates on the debt, it's impossible to determine whether paying down debt or investing is more beneficial. This information is crucial for making an informed decision.\",\n  \"abstain\": true,\n  \"abstention_reason\": \"The amount of surplus and interest rates on the debt are not provided in the question.\"\n}"
+      },
+      "execution_id": "baseline__S001162__baseline_pilot-20261127T165241-bc9fd07c",
+      "provenance": {
+        "scenario_id": "S001162",
+        "user_id": "U000233",
+        "model": "qwen2.5:3b"
+      }
+    }
+  ],
+  "execution_metadata": {
+    "configuration": "baseline",
+    "model_identifier": "qwen2.5:3b",
+    "prompt_version": "baseline-v1",
+    "dataset_version": "v1.0",
+    "scenario_dataset_version": "v1.0",
+    "ground_truth_version": "1.0.0",
+    "experiment_seed": 42,
+    "retrieval_configuration": {
+      "enabled": false
+    },
+    "tool_configuration": {
+      "enabled": false
+    }
+  }
+}

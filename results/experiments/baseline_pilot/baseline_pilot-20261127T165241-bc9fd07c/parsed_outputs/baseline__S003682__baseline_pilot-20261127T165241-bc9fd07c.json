@@ -1,0 +1,9 @@
+{
+  "experiment_id": "baseline__S003682__baseline_pilot-20261127T165241-bc9fd07c",
+  "scenario_id": "S003682",
+  "decision": "",
+  "explanation": "Avoiding debt is generally a good strategy, but the decision should be based on your specific financial situation, income, and expenses. Without this information, I cannot make a recommendation.",
+  "abstention": true,
+  "abstention_reason": "OTHER",
+  "outcome": "abstained_other"
+}

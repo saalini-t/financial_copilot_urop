@@ -1,0 +1,9 @@
+{
+  "experiment_id": "baseline__S000523__baseline_pilot-20261127T165241-bc9fd07c",
+  "scenario_id": "S000523",
+  "decision": "",
+  "explanation": "Based on the provided monthly expenses, it is not possible to determine an appropriate amount for an emergency fund without knowing the individual's income and other financial goals.",
+  "abstention": true,
+  "abstention_reason": "OTHER",
+  "outcome": "abstained_other"
+}
