@@ -1,0 +1,60 @@
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+This paper presented a research framework -- a five-layer architecture, a
+reproducible synthetic household-finance benchmark with an independent
+deterministic reference policy, a provenance-audited evidence corpus with a
+tested retrieval index, a frozen cross-configuration experimental contract,
+and a five-dimension evaluation protocol -- together with the first
+completed experiment run on it: an exploratory, independently validated and
+evaluated 35-scenario pilot of the \textsc{baseline} configuration.
+\textbf{We do not claim that the entire copilot architecture has been
+experimentally validated, that grounding or personalization improves on a
+conventional baseline, or that this system's decisions are safe, correct,
+or regulatorily compliant in any real-world sense.} Only one of five
+configurations has been run, on 0.7\% of the full benchmark, once. What
+this paper does establish, concretely and reproducibly, is: a verified
+implementation and documentation status for every architectural component
+(Section~\ref{sec:architecture}); a benchmark and reference policy that
+produce byte-reproducible artifacts from a fixed seed
+(Section~\ref{sec:benchmark}); a measurement-only decision classifier built
+specifically to make D1 scoring possible without claiming it is part of the
+system under test (Section~\ref{sec:d1-classifier}); and four
+evidence-grounded case studies, including one genuine, root-caused
+constraint violation that neither over-blames the model nor dismisses the
+finding (Section~\ref{sec:case-studies}).
+
+The pilot's contributions are, specifically: a decision rate of 20\% and an
+abstention rate of 80\% for a question-only baseline, uniform across all
+three sampling strata; a D1 reference-agreement rate of 50\% on a small,
+honestly-reported eligible denominator of 4; direct evidence that a
+response-contract limitation, not model vagueness, explains why all 28
+abstentions were recorded under a single generic reason category; and a
+traced, falsifiable root cause for the pilot's one constraint violation,
+pointing to a specific gap between a question template's disclosed fields
+and the reference policy's hard-constraint inputs.
+
+\textbf{Evidence status.} Table~\ref{tab:evidence-status} separates what is shown from what is only built or planned.
+
+\begin{table}[H]
+\centering
+\caption{Status of each claim area at the time of writing.}
+\label{tab:evidence-status}
+\small
+\begin{tabular}{@{}p{4.2cm}p{3.4cm}p{6.4cm}@{}}
+\toprule
+Area & Level & Evidence \
+\midrule
+Five-layer architecture & Implemented, software-tested & Rule-based path runs end to end and writes an audit record \
+Five configurations & Implemented, software-tested & Only \textsc{baseline} run on benchmark scenarios (35) \
+Explanation and verifier & Mechanism checked & Seeded-error check only; no human study \
+Reference policy & Specified, sensitivity run & Post hoc, deterministic; no expert review \
+Synthetic benchmark & Profiled & Not validated against Indian statistics \
+Retrieval & Implemented, weak gate & No relevance judgements, no IR metrics \
+Five-configuration comparison & \textbf{Not done} & Open \
+Expert validation & \textbf{Not done} & Open \
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Future work}, in dependency order: (1) review the prompt revision and run it as a development round, then freeze it; (2) run the comparative study on a pre-declared scenario set under the analysis plan in Section~\ref{sec:statistics}, covering all five configurations and the three intended comparisons; (3) expand and verify the corpus, build relevance judgements and report retrieval metrics (Section~\ref{sec:retrieval-plan}); (4) audit whether other question templates share the disclosure gap behind \texttt{S003062}; (5) validate the synthetic profiles against published Indian household statistics and test the generator's parameters for sensitivity; (6) obtain expert review of the reference policy and a user study of the explanations (Section~\ref{sec:validation}); and (7) only then run the full 5{,}000-scenario benchmark.

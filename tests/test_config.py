@@ -8,7 +8,7 @@ from src.config import ExperimentConfig, load_config
 
 CONFIGS_DIR = Path(__file__).resolve().parent.parent / "configs"
 
-LADDER_CONFIGS = ["baseline.yaml", "rag.yaml", "personalized.yaml", "full_copilot.yaml"]
+LADDER_CONFIGS = ["baseline.yaml", "rag.yaml", "personalized_lite.yaml", "personalized.yaml", "full_copilot.yaml"]
 
 
 @pytest.mark.parametrize("filename", LADDER_CONFIGS)

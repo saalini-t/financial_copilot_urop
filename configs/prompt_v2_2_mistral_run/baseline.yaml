@@ -1,0 +1,29 @@
+# Prompt v2.2 variant of configs/baseline.yaml. Differs only in prompt_version
+# and model_id from configs/prompt_v2_2_run/baseline.yaml.
+# Configuration 1 -- Baseline LLM.
+# query -> LLM -> recommendation -> free-form explanation.
+
+config_name: "baseline"
+description: >
+  Configuration 1: no retrieval, no deterministic tools, no personalization engine,
+  no constraint engine, no artifact-based explanation.
+
+modules:
+  use_rag: false
+  use_tools: false
+  use_personalization: false
+  use_constraints: false
+  use_candidate_catalogue: false
+
+explanation_type: "free_form"
+prompt_version: "baseline-v2-2"
+
+# TASK 9 alternative-model evaluation: same v2.2 prompts, exact approved
+# quantized Mistral tag in place of qwen2.5:7b-instruct.
+model_id: "mistral:7b-instruct-v0.3-q4_K_M"
+
+retrieval:
+  enabled: false
+
+tool_config:
+  enabled: false

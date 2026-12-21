@@ -1,0 +1,36 @@
+\section{Response to Reviewer Comments}
+\label{sec:reviewer-response}
+
+Table~\ref{tab:reviewer-matrix} maps each comment to the change made and its status. \textbf{Addressed} means the text, analysis or figure now exists. \textbf{Partly} means the part that needs no new benchmark experiment is done. \textbf{Open} means it needs new experiments or outside parties and has not been done. Where we could not do what was asked, we changed the claim instead. The title and abstract now describe a research framework with a preliminary single-configuration pilot.
+
+\begin{table}[H]
+\centering
+\caption{Reviewer comment matrix.}
+\label{tab:reviewer-matrix}
+\small
+\begin{tabular}{@{}p{1.3cm}p{4.2cm}p{6.6cm}p{1.6cm}@{}}
+\toprule
+Comment & Request & Change (section) & Status \
+\midrule
+1 & Novelty, gap, comparison table & Gap analysis and comparison table; recent literature added; contributions stated as design and measurement (\ref{sec:related-work}, \ref{sec:research-gaps}) & Addressed \
+2 & Implement and validate five layers, end-to-end example & All layers implemented and software-tested; end-to-end trace (\ref{sec:architecture}, \ref{sec:worked-example}); claims reduced to match evidence & Partly \
+3 & Justify synthetic data & Generation parameters, profile and distributions (\ref{sec:benchmark}); limits stated & Partly: no external validation \
+4 & Reference policy maths, constraints, sensitivity, 0.07 adjustment & Formulation, constraint table, sensitivity, bias check, circularity (\ref{sec:reference-formulation}); confidence claim withdrawn & Partly: no expert review \
+5 & Evaluate all five configurations & Not possible under the study's standing rules; matrix completed and status stated (\ref{sec:methodology}) & Open \
+6 & Explanation mechanism and faithfulness & Typed claims, verifier, omission check, example (\ref{sec:explanation}) & Addressed (mechanism only) \
+7 & Abstention and constraint evaluation & Precision, recall and F1 over all 35 scenarios, post hoc (\ref{sec:posthoc-abstention}) & Partly: baseline only \
+8 & Retrieval and corpus & Provenance corrected; plan and metrics defined (\ref{sec:retrieval}, \ref{sec:retrieval-plan}) & Open: corpus not expanded \
+9 & Statistics & Plan and post hoc intervals (\ref{sec:statistics}) & Partly: no tests \
+10 & Expert validation, Indian context, safeguards & Protocol, context, safeguards, advice boundary (\ref{sec:validation}) & Open: no experts consulted \
+Sections & Section-wise comments & Each section revised as above; Abstract, Introduction, Conclusion and Limitations rewritten & Addressed \
+Figures 1, 2, 3, 5, 6, 8 & Fonts, axes, legends, data flow, completed matrix & Figures regenerated from existing data (\ref{sec:architecture}, \ref{sec:methodology}, \ref{sec:results}); comparative charts wait on new results & Partly \
+Tables 8, 12 & Split across pages & Rows kept together and headers repeated in the document builder & Addressed \
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What was run for this revision}
+Only deterministic analyses with no model call were run: post hoc intervals for the historical pilot, the reference-policy sensitivity analysis, the literacy checks, a dataset profile, and three software traces (a decision, an abstention, a hypothetical reviewer case). All are labelled post hoc or illustrative. No benchmark scenario was run for any configuration other than \textsc{baseline}, and the results of the historical pilot are unchanged.
+
+\subsection{What remains open}
+The five-configuration comparison, expert validation, corpus expansion with retrieval metrics, validation against Indian statistics, generator sensitivity, and full-benchmark statistics remain open. They need new experiments or outside parties, and they are listed as future work (Section~\ref{sec:conclusion}).

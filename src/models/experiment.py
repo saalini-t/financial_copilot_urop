@@ -1,7 +1,7 @@
 """The common experimental interface -- Phase 6A.
 
 ExperimentInput is built once from a frozen Scenario record and is identical,
-field for field, across all four configurations for a given scenario -- that
+field for field, across all five configurations for a given scenario -- that
 identity is the fairness guarantee requirement 5 of the Phase 6A brief asks
 for. No configuration receives a rephrased question or an enriched snapshot
 another configuration doesn't also see; `build_experiment_input` is the one
@@ -9,7 +9,7 @@ place an ExperimentInput is ever constructed, so there is no second code path
 that could quietly diverge.
 
 Synthetic user *profile* access (the full `User` record) is a separate,
-explicit parameter on PERSONALIZED and FULL_COPILOT's `run()` functions in
+explicit parameter on PERSONALIZED_LITE, PERSONALIZED and FULL_COPILOT's `run()` functions in
 src/agents/ -- never a field on ExperimentInput. BASELINE and RAG's `run()`
 functions have no such parameter in their signatures at all, so there is no
 way to pass one even by mistake; see tests/test_experiment_contracts.py for
@@ -28,12 +28,13 @@ from src.models.scenario import Scenario, ScenarioType
 class ConfigurationName(str, Enum):
     BASELINE = "baseline"
     RAG = "rag"
+    PERSONALIZED_LITE = "personalized_lite"
     PERSONALIZED = "personalized"
     FULL_COPILOT = "full_copilot"
 
 
 class ExperimentInput(BaseModel):
-    """Common to all four configurations -- see module docstring."""
+    """Common to all five configurations -- see module docstring."""
 
     user_id: str
     scenario_id: str

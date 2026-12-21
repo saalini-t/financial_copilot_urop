@@ -1,6 +1,4 @@
-"""Explanation engine -- placeholder.
-
-Not implemented in Phase 1 (data models and project skeleton only). This package
-exists so 'src.explanation' imports cleanly for later phases; it intentionally
-contains no logic and must not be mistaken for a working component.
+"""Stage F2: deterministic explanations built from a copilot audit record
+(docs/explanation_faithfulness_spec.md). `claims` defines the contract,
+`generate.explain` produces it; `src.evaluation.faithfulness` checks it.
 """

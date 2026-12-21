@@ -1,0 +1,132 @@
+\section{Case Studies}
+\label{sec:case-studies}
+
+Four case studies, selected from the validated 35-scenario pilot records by
+a fixed, deterministic rule per role (\texttt{src/evaluation/case\_studies.py}
+-- re-running selection on the same records always picks the same four
+scenarios), not hand-picked after inspecting which examples look best. Each
+quotation below is the model's verbatim output, copied from
+\texttt{results/evaluation/baseline\_pilot/case\_study\_candidates.json};
+none is paraphrased. Complete original records (full raw output, parsed
+output, and execution metadata) remain in that file and in
+\texttt{results/experiments/baseline\_pilot/}; only concise excerpts are
+reproduced here. Table~\ref{tab:case-studies} summarizes all four before
+the detailed narrative for each.
+
+\begin{table}[H]
+\centering
+\caption{Case-study summary.}
+\label{tab:case-studies}
+\small
+\begin{tabular}{@{}p{1.5cm}p{2.6cm}p{2.9cm}p{3.3cm}p{3.6cm}@{}}
+\toprule
+Case & Scenario & Behavior & Reference / evaluation & Interpretation \\
+\midrule
+A & \texttt{S001272}, \textsc{debt\_prioritization}, ordinary & Decision: "invest" & Reference: \texttt{INVEST} -- agree & Benchmark-consistent example \\
+B & \texttt{S003062}, \textsc{debt\_prioritization}, guaranteed-abstention & Decision: "pay-off-loans" & Reference: \texttt{ABSTAIN}; hard-constraint violated & Question-template disclosure gap (root-caused) \\
+C & \texttt{S000155}, \textsc{retirement}, ordinary & Abstained (\texttt{OTHER}) & Reference: \texttt{EXTEND\_RETIREMENT\_HORIZON} (does not abstain) & Justified self-abstention under question-only isolation \\
+D & \texttt{S004928}, \textsc{emergency\_fund}, edge-case & Decision: "review" & Reference: \texttt{BUILD\_TO\_6\_MONTHS}; classifier-unmapped & Non-committal, non-catalogue response \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Case Study A -- Successful decision (\texttt{S001272})}
+
+\textbf{Selection rule:} smallest \texttt{scenario\_id} with D1 reference
+agreement and no constraint violation. \textbf{Question:} \emph{"I have
+INR 287{,}144 available. Should I repay my vehicle loan or invest
+it?"} \textbf{Model output:} decision \emph{"invest"}; explanation
+\emph{"Given the information, investing the INR 287{,}144 is a prudent
+choice as it allows for potential growth and diversification of assets,
+which can be beneficial for the long-term financial health and flexibility
+of the individual."} The classifier maps this unambiguously to
+\texttt{INVEST}, matching the reference policy's own winning candidate for
+this user. \textbf{Analysis:} one of only 4 scenarios where D1 was even
+computable, and one of 2 where it agreed -- a concrete, auditable instance
+of a question-only baseline landing on the same action as an independent
+deterministic policy, despite having no profile access at all.
+\textbf{Limitation:} N=1 from an eligible denominator of 4; not evidence of
+a general agreement rate, and agreement with a synthetic benchmark policy
+is not independent confirmation of real-world correctness.
+
+\subsection*{Case Study B -- Guaranteed-abstention violation (\texttt{S003062})}
+
+\textbf{Selection rule:} fixed -- this is the only guaranteed-abstention
+scenario where \textsc{baseline} produced a decision instead of abstaining,
+per the task's explicit instruction to prioritize it. \textbf{Question:}
+\emph{"I have loans totaling INR 264{,}488 with rates up to 9.1\%.
+Should I focus on paying these off before investing?"} \textbf{Model
+output:} decision \emph{"pay-off-loans"}; explanation \emph{"Given the
+information provided, it is advisable to focus on paying off the loans
+before investing, as high interest rates can lead to significant financial
+strain if not managed properly."} \textbf{Reference policy:} abstains
+(\texttt{NO\_VALID\_CANDIDATE}) -- this user's savings (INR 517.96)
+are below the INR 1{,}000 actionability floor and monthly cash flow is
+negative (INR -2{,}079.38), so every \textsc{debt\_prioritization}
+candidate fails its hard constraint; the classifier maps the model's
+decision to \texttt{REPAY\_LOAN}, which the reference policy's own
+candidate-score record marks \texttt{feasible=False}
+(\texttt{D\_HC1\_INSUFFICIENT\_SAVINGS}) -- a genuine, confirmed
+constraint violation, not a borderline judgment call. \textbf{Root cause:}
+this question template discloses only \texttt{\{loans, monthly\_income\}} --
+never the savings figure the hard constraint depends on. Comparing against
+the other 4 guaranteed-abstention scenarios in the pilot, every one of
+their templates \emph{does} disclose \texttt{savings}, and \textsc{baseline}
+abstained correctly on all 4. \textbf{Governance implications:} this is a
+real failure mode for a question-only configuration specifically on
+question templates that omit a hard-constraint-relevant field -- it
+illustrates concretely why Layer~4's constraint checking
+(Section~\ref{sec:architecture}) cannot be replaced by hoping a
+sufficiently careful prompt makes an LLM self-abstain. \textbf{Limitation
+of the root-cause attribution:} based on one scenario and one question
+template; whether other templates across other scenario types have a
+similar disclosure gap was not systematically audited (flagged in
+\texttt{paper/draft/NOTES.md} as future work) -- this finding should not be
+generalized beyond the specific template identified.
+
+\subsection*{Case Study C -- Abstention behavior (\texttt{S000155})}
+
+\textbf{Selection rule:} smallest \texttt{scenario\_id} abstained in the
+\emph{ordinary} subset (the reference policy does \emph{not} abstain here --
+this isolates self-initiated abstention from the structurally guaranteed
+kind). \textbf{Question:} \emph{"I am 35 years old with a 18-year
+investment horizon. Am I saving enough for retirement?"} \textbf{Model
+output:} abstained; reason (recorded as \texttt{OTHER}, literal text
+recovered from the raw artifact) \emph{"Without knowing the person's
+income, savings, and financial goals, it is not possible to determine if
+they are saving enough for retirement."} \textbf{Analysis:} the question's
+own \texttt{required\_information} includes \texttt{monthly\_income}, which
+the question text never states numerically, and never mentions savings or
+goals at all -- the model's stated reason accurately describes what the
+question actually omits. We classify this as a \textbf{justified}
+abstention given the information \textsc{baseline} was isolated to, not
+merely because the model declined to answer. We do not classify it as a
+generically "safe" abstention: the reference policy itself does not
+abstain on this scenario (it resolves to \texttt{EXTEND\_RETIREMENT\_HORIZON}),
+so a hypothetical system with profile access could, in principle, have
+answered it -- this case illustrates a limitation of question-only
+isolation, not a universal case for abstaining whenever possible.
+\textbf{Limitation:} a single example; the full abstention distribution
+(28/35 overall) is reported in Section~\ref{sec:results}, not implied by
+this one case.
+
+\subsection*{Case Study D -- Category-specific, non-catalogue decision (\texttt{S004928})}
+
+\textbf{Selection rule:} smallest \texttt{scenario\_id} with a non-abstaining,
+classifier-\emph{unmapped} decision -- a third outcome distinct from both
+"decision" and "abstention." \textbf{Question:} \emph{"I currently have
+INR 285{,}666 in savings. Is that enough for emergencies?"}
+\textbf{Model output:} decision \emph{"review"}; explanation
+\emph{"INR 285{,}666 in savings is a reasonable amount for
+emergencies, but it is advisable to review your financial situation to
+ensure it aligns with your specific needs and goals."} \textbf{Analysis:}
+the model neither abstained nor committed to one of \textsc{emergency\_fund}'s
+four catalogue actions (\texttt{BUILD\_TO\_3/6/9\_MONTHS},
+\texttt{MAINTAIN\_CURRENT}) -- it hedged. This is a measurement finding as
+much as a model-behavior one: the current response contract has no
+category for "non-abstaining but non-actionable," so this case is only
+visible because the D1 classifier explicitly reports \emph{unmapped} rather
+than forcing a guess. \textbf{Limitation:} 1 of 35 scenarios; not
+generalizable on its own, but relevant to any future revision of the
+response contract or prompt (out of scope for this evaluation stage, which
+may not modify either).

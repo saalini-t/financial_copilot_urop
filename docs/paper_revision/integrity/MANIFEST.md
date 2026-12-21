@@ -233,7 +233,7 @@ Line endings: this repository has `core.autocrlf=true`. A fresh checkout may rew
 | `data/external/financial_corpus/index/chunks.json` | 56,550 | ignored | CRLF | `b364d41e2af9773f` |
 | `data/external/financial_corpus/index/corpus_manifest.json` | 2,279 | ignored | CRLF | `095a371ac12165df` |
 
-## stage_ad_and_support.sha256 (65 files, 17,251,861 bytes)
+## stage_ad_and_support.sha256 (65 files, 17,255,334 bytes)
 
 | Group | Files | Bytes |
 |---|---|---|
@@ -241,7 +241,7 @@ Line endings: this repository has `core.autocrlf=true`. A fresh checkout may rew
 | Stage B (tools, scoring, constraints, ranking) | 14 | 57,049 |
 | Stage C (retrieval, provenance) | 13 | 75,287 |
 | Stage D (personalization) | 9 | 57,265 |
-| Pilot support (protocol, prompt, runner, evaluation code) | 14 | 114,044 |
+| Pilot support (protocol, prompt, runner, evaluation code) | 14 | 117,517 |
 | Retrieval corpus v1 source PDFs | 9 | 16,910,053 |
 
 ### Stage A (contracts, catalogue bridge)
@@ -318,12 +318,12 @@ Line endings: this repository has `core.autocrlf=true`. A fresh checkout may rew
 | `src/evaluation/__init__.py` | 820 | tracked, modified | LF | `964d0f92b01dc3ba` |
 | `src/evaluation/pilot_loader.py` | 5,842 | UNTRACKED | LF | `7a4c370b86bcb8c3` |
 | `src/evaluation/validation.py` | 6,992 | UNTRACKED | LF | `50903dd03a5bb937` |
-| `src/evaluation/decision_classifier.py` | 4,749 | UNTRACKED | LF | `81a7beab226c331e` |
-| `src/evaluation/metrics.py` | 7,953 | UNTRACKED | LF | `43ec9ef35dc9b5bd` |
+| `src/evaluation/decision_classifier.py` | 5,273 | UNTRACKED | LF | `9df15c632130539f` |
+| `src/evaluation/metrics.py` | 12,781 | UNTRACKED | LF | `8059c08962193004` |
 | `src/evaluation/abstention_analysis.py` | 8,530 | UNTRACKED | LF | `ffb39a8a68f59f05` |
 | `src/evaluation/case_studies.py` | 13,166 | UNTRACKED | LF | `5708b355b1d4adf7` |
 | `tests/test_baseline_pilot.py` | 8,849 | UNTRACKED | LF | `a7c3a5630c451c80` |
-| `tests/test_evaluation_pilot.py` | 19,901 | UNTRACKED | LF | `a1564e9f628bba28` |
+| `tests/test_evaluation_pilot.py` | 28,343 | UNTRACKED | LF | `a9163d8200c90b4f` |
 
 ### Retrieval corpus v1 source PDFs
 
@@ -338,4 +338,62 @@ Line endings: this repository has `core.autocrlf=true`. A fresh checkout may rew
 | `data/external/financial_corpus/raw/investment_investor_guide.pdf` | 3,180,989 | ignored | binary | `f1bdd3c364eb63d8` |
 | `data/external/financial_corpus/raw/retirement_atal_pension_yojna.pdf` | 1,902,388 | ignored | binary | `e931bdbc392cb6be` |
 | `data/external/financial_corpus/raw/retirement_retirement_planning.pdf` | 3,187,526 | ignored | binary | `68981665173cc306` |
+
+## Recorded changes to stage_ad_and_support.sha256
+
+Per this file's own rule ("Only through an authorized stage (record the
+change)"), `historical_frozen.sha256` has never changed; the following
+entries changed, through an explicitly authorized task, and are recorded
+here rather than silently re-hashed.
+
+### 2026-12-13 -- Stage I, Task 7B (D1 evaluation support for all five
+configurations; information-sufficiency stratification)
+
+Three files in the "Pilot support" group changed, as Task 7B explicitly
+directed (D1 evaluation-contract closure for RAG/PERSONALIZED_LITE, and a
+guard against silently scoring PERSONALIZED/FULL_COPILOT's structured
+output as free text):
+
+| Path | Old bytes / SHA-256 (first 16) | New bytes / SHA-256 (first 16) |
+|---|---|---|
+| `src/evaluation/decision_classifier.py` | 4,749 / `81a7beab226c331e` | 5,273 / `9df15c632130539f` |
+| `src/evaluation/metrics.py` | 7,953 / `43ec9ef35dc9b5bd` | 10,966 / `5265e06c33cb867b` |
+| `tests/test_evaluation_pilot.py` | 19,901 / `a1564e9f628bba28` | 26,685 / `c5d8d08e513fdf99` |
+
+Nature of the change: `decision_classifier.py` -- docstring only, no
+behavior change (clarifies the classifier already applies to any of the
+three free-text configurations, not just BASELINE). `metrics.py` -- added
+a `configuration` field to `ScenarioOutcome`, an explicit guard in
+`score_scenario`/`score_all` rejecting PERSONALIZED/FULL_COPILOT records,
+and a cross-configuration pooling guard in `overall_metrics`; no existing
+field, function signature default, or historical BASELINE-pilot result
+changed (verified: the 35-scenario official run reproduces the same 35
+outcomes, all `configuration == "baseline"`). `test_evaluation_pilot.py`
+-- 13 new tests added; all 42 pre-existing tests pass unchanged.
+
+### 2026-12-14 -- Stage I, Task 12 (D1/D2/D4 evaluation-framework closure)
+
+Two files in the "Pilot support" group changed, as Task 12 explicitly
+directed (D1 evidence-grounding consistency and D4 abstention-metrics
+support need the oracle's own narrower abstention reason and the
+configuration's own self-reported one, neither previously carried on
+`ScenarioOutcome`):
+
+| Path | Old bytes / SHA-256 (first 16) | New bytes / SHA-256 (first 16) |
+|---|---|---|
+| `src/evaluation/metrics.py` | 10,966 / `5265e06c33cb867b` | 12,781 / `8059c08962193004` |
+| `tests/test_evaluation_pilot.py` | 26,685 / `c5d8d08e513fdf99` | 28,343 / `a9163d8200c90b4f` |
+
+Nature of the change: `metrics.py` -- added two fields to `ScenarioOutcome`
+(`baseline_abstention_reason`, `ground_truth_abstention_reason`, both
+verbatim reads of data `score_scenario` already had in scope, not newly
+computed) and an `unsafe_recommendation` entry to `overall_metrics`'s
+returned dict (D4: decisions issued where the oracle requires abstention or
+the chosen candidate violates a hard constraint, both already-tracked
+fields); no existing field, function signature default, or historical
+BASELINE-pilot result changed (reverified: the 35-scenario official run
+reproduces the same 35 outcomes). `test_evaluation_pilot.py` -- 2 new
+assertions added to two pre-existing tests, plus 1 new test for
+`unsafe_recommendation`; all pre-existing tests pass unchanged. Full
+closure report: `docs/paper_revision/stage_i/task12_d1_d2_d4_evaluation_closure.md`.
 

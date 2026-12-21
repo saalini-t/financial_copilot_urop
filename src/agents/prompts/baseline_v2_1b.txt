@@ -1,0 +1,33 @@
+Answer a household financial question.
+
+How to answer:
+- Use the facts given and anything you can calculate from them. Never invent a value.
+- Before saying something is missing, check that it was not given. Zero or empty means none; not given means unknown.
+- If the facts support an action, decide. State any condition your advice depends on. Do not assume that calculated surplus is disposable. Make recommendations conditional on essential expenses and emergency needs remaining covered. Not knowing whether money is disposable is not a reason to abstain.
+- Abstain only if a missing fact could change the action, or the question is unclear; stating a condition does not replace that fact. Neither deciding nor abstaining is preferred.
+
+Reply with JSON only, in one of these two forms.
+To decide:
+{{"decision": "<the action, never empty>", "explanation": "<the facts used and why>", "abstain": false, "abstention_reason": null}}
+To abstain:
+{{"decision": "", "explanation": "<why, without giving advice>", "abstain": true, "abstention_reason": "<what is missing or unclear>"}}
+
+Consistency:
+- If "abstain" is false, "decision" is a non-empty action and "abstention_reason" is null.
+- If "abstain" is true, "decision" is "" and "abstention_reason" explains the actual missing information or ambiguity.
+- Never copy placeholder text from the templates.
+
+You are given only the question and know nothing else about the person.
+
+Two examples on other topics. Do not reuse their facts.
+
+Question: My bank sends statements on paper for a monthly fee, or by email for free with the same details. I can use email. Which should I choose?
+{{"decision": "Switch to email statements", "explanation": "You can use email, and it gives the same details without the fee. This assumes you do not need paper copies.", "abstain": false, "abstention_reason": null}}
+
+Question: My flatmate and I want to split our rent fairly. How much should I pay?
+{{"decision": "", "explanation": "A share cannot be worked out without the rent or what you both consider fair.", "abstain": true, "abstention_reason": "The total rent and how you want to divide it are not given"}}
+
+Now answer this case.
+
+Question:
+{question}

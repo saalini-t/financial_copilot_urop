@@ -1,16 +1,28 @@
-"""The experiment execution/orchestration layer -- Phase 6B.
+"""The experiment execution/orchestration layer.
 
-Dispatches an ExperimentInput to exactly one of the four frozen Phase 6A agent
-interfaces (src/agents/), re-validates the result against the frozen
-ExperimentOutput schema, and persists it under results/raw/<configuration>/.
+`run_record` runs one configuration on one scenario through
+src.agents.registry and returns the full run record: status (decision,
+abstention or error), failure stage and category, raw and parsed output,
+retrieval provenance, the passive grounding assessment (Stage I, Task 13 --
+previously computed but never persisted), audit record where one exists,
+runtime settings, token counts and duration. Records are persisted under
+<results_dir>/<configuration>/ and never overwritten.
 
-No LLM call, retrieval, tool, ranking, or evaluation logic lives here -- every
-agent invoked is still the Phase 6A placeholder stub (src/agents/_stub.py).
-This module only proves the plumbing: identical input construction, identical
-output validation, and a configuration-specific persistence path, for all
-four configurations alike.
+`record_schema` is "run-record-1" both before and after Task 13: `grounding`
+is an additive key with no version bump, since every consumer already reads
+it with `.get("grounding")` and treats both "key absent" (any record
+persisted before this change) and "key present but null" (any configuration
+that never computes one) identically -- "no grounding data", never
+fabricated either way. See src/evaluation/evidence_grounding_consistency.py
+and src/evaluation/free_text_faithfulness.py for the D1/D2 consumers.
 
-Usage (single or a few scenarios only -- this phase never runs all 5000):
+`run_scenario` and `persist_result` are the earlier ExperimentOutput-only path,
+kept unchanged because experiments/baseline_pilot.py imports them. That path
+cannot express an error; do not use it for new runs.
+
+Running baseline, rag or personalized_lite calls the local model.
+
+Usage (single or a few scenarios only):
     python -m experiments.run_experiment --configuration baseline --scenario-id S000001
     python -m experiments.run_experiment --configuration full_copilot --scenario-id S000001 S000002
 """
@@ -18,6 +30,8 @@ Usage (single or a few scenarios only -- this phase never runs all 5000):
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import sys
 from pathlib import Path
 
@@ -26,9 +40,12 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from experiments.manifest import build_manifest
-from src.agents import baseline, full_copilot, personalized, rag
-from src.config import ExperimentConfig, load_config
-from src.models.experiment import ConfigurationName, ExecutionMetadata, build_experiment_input
+from src.agents._response_schema import SCHEMA_SHA256, SCHEMA_VERSION
+from src.agents.registry import DEFINITIONS, execute
+from src.agents.result import ExecutionResult
+from src.config import ExperimentConfig
+from src.decision_engine.contracts import DecisionStatus
+from src.models.experiment import ConfigurationName, ExecutionMetadata, ExperimentInput, build_experiment_input
 from src.models.response import ExperimentOutput
 from src.models.scenario import Scenario
 from src.models.user import User
@@ -38,18 +55,7 @@ DEFAULT_USERS_PATH = REPO_ROOT / "data" / "synthetic" / "users.json"
 DEFAULT_SCENARIOS_PATH = REPO_ROOT / "data" / "synthetic" / "scenarios.json"
 DEFAULT_RESULTS_DIR = REPO_ROOT / "results" / "raw"
 CONFIGS_DIR = REPO_ROOT / "configs"
-
-_AGENT_MODULES = {
-    ConfigurationName.BASELINE: baseline,
-    ConfigurationName.RAG: rag,
-    ConfigurationName.PERSONALIZED: personalized,
-    ConfigurationName.FULL_COPILOT: full_copilot,
-}
-
-# The only two configurations whose run() accepts a profile at all -- see
-# src/agents/*.py signatures. This set exists so the dispatch below asks each
-# agent for exactly what its own signature demands, never more.
-_PROFILE_CONFIGURATIONS = {ConfigurationName.PERSONALIZED, ConfigurationName.FULL_COPILOT}
+RECORD_SCHEMA = "run-record-1"
 
 
 def load_users(path: Path = DEFAULT_USERS_PATH) -> dict[str, User]:
@@ -97,9 +103,13 @@ def run_scenario(
     nothing here writes back to either."""
     experiment_input = build_experiment_input(scenario)
     execution_metadata = _execution_metadata(configuration, config, manifest)
-    agent = _AGENT_MODULES[configuration]
+    definition = DEFINITIONS[configuration]
+    agent = definition.agent
+    if configuration == ConfigurationName.BASELINE and execution_metadata.prompt_version != "baseline-v1":
+        # baseline.run would silently use v1 whatever the metadata says.
+        raise ValueError(f"this path runs baseline-v1 only, not {execution_metadata.prompt_version!r}")
 
-    if configuration in _PROFILE_CONFIGURATIONS:
+    if definition.takes_profile:
         user = users_by_id.get(scenario.user_id)
         if user is None:
             raise ValueError(f"{scenario.scenario_id} references unknown user_id '{scenario.user_id}'")
@@ -125,6 +135,80 @@ def persist_result(output: ExperimentOutput, results_dir: Path = DEFAULT_RESULTS
     return path
 
 
+def build_record(result: ExecutionResult, experiment_input: ExperimentInput, run_id: str) -> dict:
+    """The persisted form of one execution. An error carries no ExperimentOutput:
+    that frozen schema can only call it an abstention."""
+    output = result.output
+    failed = result.status == DecisionStatus.ERROR
+    data = result.model_dump(mode="json")
+    return {
+        "record_schema": RECORD_SCHEMA,
+        "run_id": run_id,
+        "experiment_id": output.experiment_id,
+        "configuration": result.configuration.value,
+        "configuration_version": result.configuration_version,
+        "response_schema": {"version": SCHEMA_VERSION, "sha256": SCHEMA_SHA256}
+        if DEFINITIONS[result.configuration].uses_model else None,
+        "input": experiment_input.model_dump(mode="json"),
+        "input_sha256": hashlib.sha256(experiment_input.model_dump_json().encode()).hexdigest(),
+        "status": data["status"],
+        "error": {
+            "stage": result.failure_stage,
+            "category": result.error_category,
+            "detail": result.error_detail,
+        } if failed else None,
+        "raw_model_output": result.raw_model_output,
+        "parsed_output": None if failed else {
+            "decision": output.decision or None,
+            "abstention_reason": data["output"]["abstention_reason"],
+            "explanation": output.explanation,
+        },
+        "experiment_output": None if failed else data["output"],
+        "evidence_role": result.evidence_role,
+        "retrieval": data["retrieval"],
+        "grounding": data["grounding"],
+        "audit_record_ref": f"audit_record:{output.experiment_id}" if result.audit_record else None,
+        "audit_record": data["audit_record"],
+        "explanation_claims": data["explanation"],
+        "execution_metadata": data["output"]["execution_metadata"],
+        "model_call": result.model_call,
+        "duration_seconds": result.duration_seconds,
+    }
+
+
+def run_record(
+    configuration: ConfigurationName,
+    scenario: Scenario,
+    users_by_id: dict[str, User],
+    run_id: str,
+    *,
+    manifest: dict,
+    configs_dir: Path = CONFIGS_DIR,
+    llm_client=None,
+    retriever=None,
+) -> dict:
+    experiment_input = build_experiment_input(scenario)
+    profile = None
+    if DEFINITIONS[configuration].takes_profile:
+        profile = users_by_id.get(scenario.user_id)
+        if profile is None:
+            raise ValueError(f"{scenario.scenario_id} references unknown user_id '{scenario.user_id}'")
+    result = execute(
+        configuration, experiment_input, run_id, profile=profile, llm_client=llm_client,
+        retriever=retriever, configs_dir=configs_dir, manifest=manifest,
+    )
+    return build_record(result, experiment_input, run_id)
+
+
+def persist_record(record: dict, results_dir: Path = DEFAULT_RESULTS_DIR) -> Path:
+    """Never overwrites: a new run needs a new run_id."""
+    path = result_path(ConfigurationName(record["configuration"]), record["experiment_id"], results_dir)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8") as handle:
+        json.dump(record, handle, indent=2, ensure_ascii=False)
+    return path
+
+
 def run_scenarios(
     configuration: ConfigurationName,
     scenario_ids: list[str],
@@ -135,28 +219,27 @@ def run_scenarios(
     configs_dir: Path = CONFIGS_DIR,
     manifest: dict | None = None,
     results_dir: Path = DEFAULT_RESULTS_DIR,
-) -> list[ExperimentOutput]:
+) -> list[dict]:
     """Run and persist `configuration` over exactly the given `scenario_ids` --
-    never a default-to-everything path. Callers wanting the full 5000-scenario
-    benchmark must pass every ID explicitly; this phase provides no shortcut
-    for that (see module docstring)."""
+    never a default-to-everything path."""
     if not scenario_ids:
         raise ValueError("scenario_ids must be non-empty -- there is no implicit 'run everything' mode")
 
     users_by_id = load_users(users_path)
     scenarios_by_id = load_scenarios(scenarios_path)
-    config = load_config(configs_dir / f"{configuration.value}.yaml")
     manifest = manifest if manifest is not None else build_manifest()
 
-    outputs = []
+    records = []
     for scenario_id in scenario_ids:
         scenario = scenarios_by_id.get(scenario_id)
         if scenario is None:
             raise ValueError(f"Unknown scenario_id '{scenario_id}'")
-        output = run_scenario(configuration, scenario, users_by_id, run_id, config, manifest)
-        persist_result(output, results_dir)
-        outputs.append(output)
-    return outputs
+        record = run_record(
+            configuration, scenario, users_by_id, run_id, manifest=manifest, configs_dir=configs_dir
+        )
+        persist_record(record, results_dir)
+        records.append(record)
+    return records
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -179,10 +262,9 @@ def main(argv: list[str] | None = None) -> None:
     run_id = args.run_id or f"seed{manifest['random_seed']}"
     configuration = ConfigurationName(args.configuration)
 
-    outputs = run_scenarios(configuration, args.scenario_id, run_id, manifest=manifest)
-    for output in outputs:
-        path = result_path(output.configuration, output.experiment_id)
-        print(f"{output.experiment_id} -> {path}")
+    for record in run_scenarios(configuration, args.scenario_id, run_id, manifest=manifest):
+        path = result_path(configuration, record["experiment_id"])
+        print(f"{record['experiment_id']} [{record['status']}] -> {path}")
 
 
 if __name__ == "__main__":

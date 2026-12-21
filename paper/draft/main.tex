@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Explainable Generative AI-Based Financial Copilot}
+\rhead{Draft -- Not for Distribution}
+\cfoot{\thepage}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+
+\title{
+\textbf{Explainable Generative AI-Based Financial Copilot}\\
+for Personalized and Automated Financial Decision Support:\\
+A Grounded, Constraint-Aware and Evaluatable Framework
+}
+
+\author{
+Saalini T\\
+Department of Computing Technologies\\
+SRM Institute of Science and Technology\\
+Kattankulathur, Tamil Nadu, India
+}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\textwidth}
+\textbf{Manuscript status.} This draft reports results from the first completed
+experiment: a 35-scenario pilot of the \textsc{baseline} configuration only
+(Sections~\ref{sec:results}--\ref{sec:case-studies}), independently validated and
+evaluated (\texttt{docs/baseline\_pilot\_evaluation\_report.md}). \textsc{rag},
+\textsc{personalized}, \textsc{personalized\_lite}, and \textsc{full\_copilot}
+have \emph{not} been executed or experimentally evaluated -- every claim about
+them in this paper is explicitly labeled as proposed/designed, never as a result.
+See \texttt{NOTES.md} in this directory for unresolved decisions, reference
+verification, and remaining future work.
+\end{minipage}}
+\end{center}
+
+\input{sections/00_abstract}
+
+\tableofcontents
+\newpage
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_research_gaps}
+\input{sections/04_problem_formulation}
+\input{sections/05_architecture}
+\input{sections/06_benchmark_dataset}
+\input{sections/07_retrieval}
+\input{sections/08_methodology}
+\input{sections/09_evaluation}
+\input{sections/10_results}
+\input{sections/10b_case_studies}
+\input{sections/11_discussion}
+\input{sections/12_limitations}
+\input{sections/13_conclusion}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

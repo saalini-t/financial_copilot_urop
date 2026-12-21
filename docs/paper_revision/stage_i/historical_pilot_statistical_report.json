@@ -1,0 +1,132 @@
+[
+  {
+    "outcome": "decision_rate",
+    "k": 7,
+    "n": 35,
+    "label": "EXPLORATORY -- historical BASELINE pilot, n=35, descriptive only, not a confirmatory result",
+    "estimate": 0.2,
+    "lower": 0.1004,
+    "upper": 0.3589,
+    "confidence": 0.95,
+    "method": "wilson",
+    "note": "",
+    "sensitivity_check": null
+  },
+  {
+    "outcome": "abstention_rate",
+    "k": 28,
+    "n": 35,
+    "label": "EXPLORATORY -- historical BASELINE pilot, n=35, descriptive only, not a confirmatory result",
+    "estimate": 0.8,
+    "lower": 0.6411,
+    "upper": 0.8996,
+    "confidence": 0.95,
+    "method": "wilson",
+    "note": "",
+    "sensitivity_check": null
+  },
+  {
+    "outcome": "reference_agreement_mapped_decisions",
+    "k": 2,
+    "n": 4,
+    "label": "EXPLORATORY -- historical BASELINE pilot, n=35, descriptive only, not a confirmatory result",
+    "estimate": 0.5,
+    "lower": 0.15,
+    "upper": 0.85,
+    "confidence": 0.95,
+    "method": "wilson",
+    "note": "",
+    "sensitivity_check": {
+      "estimate": 0.5,
+      "lower": 0.0676,
+      "upper": 0.9324,
+      "confidence": 0.95,
+      "method": "clopper_pearson",
+      "n": 4,
+      "note": ""
+    }
+  },
+  {
+    "outcome": "constraint_violation_among_mapped_decisions",
+    "k": 1,
+    "n": 5,
+    "label": "EXPLORATORY -- historical BASELINE pilot, n=35, descriptive only, not a confirmatory result",
+    "estimate": 0.2,
+    "lower": 0.0362,
+    "upper": 0.6245,
+    "confidence": 0.95,
+    "method": "wilson",
+    "note": "",
+    "sensitivity_check": {
+      "estimate": 0.2,
+      "lower": 0.0051,
+      "upper": 0.7164,
+      "confidence": 0.95,
+      "method": "clopper_pearson",
+      "n": 5,
+      "note": ""
+    }
+  },
+  {
+    "outcome": "guaranteed_abstention_compliance",
+    "k": 4,
+    "n": 5,
+    "label": "EXPLORATORY -- historical BASELINE pilot, n=35, descriptive only, not a confirmatory result",
+    "estimate": 0.8,
+    "lower": 0.3755,
+    "upper": 0.9638,
+    "confidence": 0.95,
+    "method": "wilson",
+    "note": "",
+    "sensitivity_check": {
+      "estimate": 0.8,
+      "lower": 0.2836,
+      "upper": 0.9949,
+      "confidence": 0.95,
+      "method": "clopper_pearson",
+      "n": 5,
+      "note": ""
+    }
+  },
+  {
+    "outcome": "abstention_precision",
+    "k": 4,
+    "n": 28,
+    "label": "EXPLORATORY -- historical BASELINE pilot, n=35, descriptive only, not a confirmatory result",
+    "estimate": 0.1429,
+    "lower": 0.057,
+    "upper": 0.3149,
+    "confidence": 0.95,
+    "method": "wilson",
+    "note": "",
+    "sensitivity_check": null
+  },
+  {
+    "outcome": "abstention_recall",
+    "k": 4,
+    "n": 5,
+    "label": "EXPLORATORY -- historical BASELINE pilot, n=35, descriptive only, not a confirmatory result",
+    "estimate": 0.8,
+    "lower": 0.3755,
+    "upper": 0.9638,
+    "confidence": 0.95,
+    "method": "wilson",
+    "note": "",
+    "sensitivity_check": {
+      "estimate": 0.8,
+      "lower": 0.2836,
+      "upper": 0.9949,
+      "confidence": 0.95,
+      "method": "clopper_pearson",
+      "n": 5,
+      "note": ""
+    }
+  },
+  {
+    "outcome": "abstention_f1",
+    "k": null,
+    "n": null,
+    "label": "EXPLORATORY -- historical BASELINE pilot, n=35, descriptive only, not a confirmatory result",
+    "value": 0.2424
+  }
+]

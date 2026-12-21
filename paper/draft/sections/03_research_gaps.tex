@@ -1,0 +1,85 @@
+\section{Research Gaps}
+\label{sec:research-gaps}
+
+The following are presented as \emph{research motivations and hypotheses}
+that this project is designed to investigate, not as established, universal
+facts about the state of the field. Related work (Section~\ref{sec:related-work})
+is cited where it motivates a gap; absence of a citation for a given gap
+reflects a literature search that was not completed in this session, not a
+claim that no relevant work exists.
+
+\textbf{G1 -- Explanation-faithfulness gap.} A conversational explanation
+produced alongside a financial recommendation may not faithfully reflect the
+evidence and decision process that actually produced the recommendation.
+This is motivated by, but broader than, the chain-of-thought faithfulness
+literature \cite{jacovi2020faithfulness,turpin2023unfaithful,lanham2023faithfulness},
+since a financial copilot may narrate reasoning about retrieved evidence,
+tool outputs, and constraints that it did not in fact use.
+
+\textbf{G2 -- Outcome-based personalization.} Personalization should be
+evaluated through whether a system's \emph{decision} appropriately responds
+to decision-relevant user constraints (e.g., does the recommended allocation
+change when liquidity needs or risk tolerance change in a way that should
+matter), rather than through whether profile information was merely included
+in a prompt. We hypothesize that prompt-level personalization (profile text
+appended to a query) is not sufficient evidence of outcome-level
+personalization, and that the two must be measured separately.
+
+\textbf{G3 -- Lack of a controlled household-personal-finance decision
+benchmark.} A reproducible benchmark pairing synthetic user profiles,
+multi-category personal-finance decision scenarios, and an independent
+reference decision is needed to compare financial-copilot architectures
+systematically. Existing financial-domain benchmarks reviewed in
+Section~\ref{sec:related-work} target institutional document reasoning, not
+this setting; whether an equivalent personal-finance benchmark already exists
+elsewhere in the literature was not exhaustively verified in this session.
+
+\textbf{G4 -- Consumer-facing action guardrails.} Financial decision-support
+systems directed at individual consumers need explicit constraint handling
+(some actions are inappropriate for some users regardless of phrasing),
+inappropriate-action prevention, and a calibrated abstention mechanism, as
+opposed to always producing a confident recommendation.
+
+\textbf{G5 -- Private personalization with auditable explanations.} We
+hypothesize that it is possible, and worth evaluating explicitly, how far a
+system can deliver user-specific decision support while (a) controlling which
+components of the pipeline access profile data, and (b) keeping every step
+that did access it recorded in an inspectable decision artifact -- i.e., that
+personalization and auditability are not inherently in tension, but the
+tradeoff between them has not been measured for a system of this kind.
+
+These five gaps map onto the architecture layers and evaluation dimensions
+introduced in Sections~\ref{sec:architecture} and \ref{sec:evaluation}: G1 and
+G5 motivate Layer~5 (Explanation and Governance) and dimensions D2
+(Faithfulness) and D5 (Governance); G2 and G5 motivate Layer~3
+(Personalization) and dimension D3; G3 motivates the benchmark construction in
+Section~\ref{sec:benchmark}; and G4 motivates Layer~4 (Reasoning and Action)
+and dimension D4 (Abstention).
+
+\subsection*{Comparison with existing financial LLM systems}
+
+Table~\ref{tab:gap-matrix} compares the works we read on the capabilities this paper targets. The vocabulary is deliberately restrained. \emph{Not stated} means the capability is not described as a focus in the title or abstract we read; it is not a claim that the capability is impossible or absent from the full system. Our own row uses evidence-status words, not ticks, because several capabilities are implemented but not evaluated.
+
+\begin{table}[H]
+\centering
+\caption{Research-gap comparison. ``Not stated'' is not a claim of absence. Sources: [FinGPT] \cite{yang2023fingpt}; [FinRobot] \cite{yang2024finrobot}; [FinMem] \cite{yu2024finmem}; [TradingAgents] \cite{xiao2024tradingagents}; [Takayanagi] \cite{takayanagi2025}; [robo-advice] \cite{dacunto2019}; [LLM-Modulo] \cite{kambhampati2024}; [ALCE] \cite{gao2023alce}.}
+\label{tab:gap-matrix}
+\small
+\begin{tabular}{p{2.2cm}p{2.5cm}p{2.1cm}p{2.5cm}p{2.1cm}p{2.5cm}}
+\toprule
+System & Setting & Household-level personal decisions & Deterministic constraint filter outside the LLM & Abstention as an evaluated outcome & Explanation checked against a decision record \\
+\midrule
+FinGPT & Open-source financial LLMs & Not stated & Not stated & Not stated & Not stated \\
+FinRobot & Agent platform for financial applications & Not stated & Not stated & Not stated & Not stated \\
+FinMem & Trading agent with layered memory & No (market trading) & Not stated & Not stated & Not stated \\
+TradingAgents & Multi-agent trading firm & No (market trading) & Not stated & Not stated & Not stated \\
+Takayanagi et al. & LLM agents as personalised advisors, with users & Yes & Not stated & Not stated & Not stated \\
+Robo-advice (D'Acunto et al.) & Algorithmic portfolio advice, pre-LLM & Yes (retail investors) & Algorithmic, not LLM-based & Not stated & Not stated \\
+LLM-Modulo & LLMs with external verifiers, general planning & No (not finance) & Yes, as a general design pattern & Not stated & Not stated \\
+ALCE / RAGAs & Citation and RAG evaluation & No (not finance) & No & Not stated & Against passages, not decision records \\
+\textbf{This work} & Household decisions, synthetic benchmark & Synthetic profiles only & Implemented, software-tested, not benchmark-evaluated & BASELINE analysed descriptively; others not run & Implemented; mechanism demonstrated on seeded corruptions only \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Stated gap.} The works above address market analysis and trading, user studies of LLM advisors, or the evaluation of text support. In the works we read, none combines (a) a deterministic constraint layer that can veto an LLM-style recommendation, (b) typed abstention evaluated against an independent reference, and (c) explanations assembled from, and verified against, a decision record, for household-level decisions. We offer this as a motivated gap with an implemented testbed, not as a demonstrated advantage. Showing an advantage requires the comparative experiment that has not been run.

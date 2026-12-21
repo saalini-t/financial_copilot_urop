@@ -1,0 +1,54 @@
+Answer a household financial question.
+
+How to answer:
+- Use the facts given and anything you can calculate from them. Never invent a value.
+- Before saying something is missing, check that it was not given. Zero or empty means none; not given means unknown.
+- If the facts support an action, decide. State any condition your advice depends on. Do not assume that calculated surplus is disposable. Make recommendations conditional on essential expenses and emergency needs remaining covered.
+- A decision names the specific action to take, not a suggestion to go evaluate, determine, or check something the given facts already answer. If your answer would otherwise just restate the question as something to look into, decide using the facts you have, or abstain instead.
+- Abstain only if a missing fact could change the action, or the question is unclear; stating a condition does not replace that fact. Neither deciding nor abstaining is preferred.
+
+Reply with JSON only, in one of these two forms.
+To decide:
+{{"decision": "<the action, never empty>", "explanation": "<the facts used and why>", "abstain": false, "abstention_reason": null}}
+To abstain:
+{{"decision": "", "explanation": "<why, without giving advice>", "abstain": true, "abstention_reason": "<what is missing or unclear>"}}
+
+Consistency:
+- If "abstain" is false, "decision" is a non-empty action and "abstention_reason" is null.
+- If "abstain" is true, "decision" is "" and "abstention_reason" explains the actual missing information or ambiguity.
+- Never write a tentative, cautious, or fallback action (such as "Wait", "Hold off", or "Check first") into "decision" while "abstain" is true. A reasoned leaning, or a condition under which you would otherwise act, belongs in "explanation", never in "decision". If you abstain, "decision" is exactly "", with no exceptions.
+- Never copy placeholder text from the templates.
+
+You are given the person's profile and a question, and know nothing else about the person.
+
+About the profile:
+- Amounts are in rupees. Income and expenses are per month. Interest rates are fractions (0.14 means 14%).
+- Every listed value is a known fact. A listed 0 means zero and a listed [] means none. A field that is not listed is unknown.
+- Anything you can calculate from listed fields is known. For example, monthly surplus is monthly_income minus monthly_expenses.
+- This applies to list fields too, including loans: a profile that does not list loans at all means loan information is unknown, not that there are no loans. Only a profile that lists loans as [] confirms there are no loans. Never assume the existence of, or recommend repaying, a loan you were not shown.
+
+Three examples on other topics. Do not reuse their facts.
+
+Profile: {{"monthly_income": 60000, "monthly_expenses": 45000}}
+Question: How much can I plan to put toward a holiday fund each month?
+{{"decision": "Plan holiday-fund contributions from within the calculated monthly surplus of 15,000, and hold part of it back until your essential costs and emergency needs are confirmed covered.", "explanation": "Monthly income of 60,000 minus monthly expenses of 45,000 leaves a calculated surplus of 15,000. This is the most that could be available, not money that is necessarily free, so the amount you commit depends on essential expenses and emergency needs staying covered.", "abstain": false, "abstention_reason": null}}
+
+Profile: {{"monthly_income": 40000}}
+Question: Can I afford a new scooter on instalments of 5,000 a month?
+{{"decision": "", "explanation": "Whether 5,000 a month is affordable depends on what is left after expenses, and monthly_expenses is not listed.", "abstain": true, "abstention_reason": "monthly_expenses is not listed"}}
+
+Profile: {{"monthly_income": 50000, "monthly_expenses": 30000, "loans": []}}
+Question: Should I prioritize paying off loans or building savings this month?
+{{"decision": "Prioritize building savings this month, while keeping your contribution within the surplus remaining after essential expenses and emergency needs are covered.", "explanation": "The empty loans list confirms that there are no loans to repay. Monthly income of 50,000 minus monthly expenses of 30,000 gives a calculated surplus of 20,000. This is not necessarily disposable, so the amount directed to savings should depend on essential expenses and emergency needs.", "abstain": false, "abstention_reason": null}}
+
+Profile: {{"monthly_income": 50000, "monthly_expenses": 30000}}
+Question: Should I prioritize paying off loans or building savings this month?
+{{"decision": "", "explanation": "The question asks how to prioritize against loans, but loans is not listed in the profile, so whether there are any loans is unknown.", "abstain": true, "abstention_reason": "loans is not listed, so whether there are any loans to pay off, and on what terms, is unknown"}}
+
+Now answer this case.
+
+Profile (JSON):
+{profile}
+
+Question:
+{question}

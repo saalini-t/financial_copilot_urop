@@ -1,5 +1,7 @@
 # FULL_COPILOT Implementation Specification
 
+> **Stage naming (2026-12-11):** Stage F is now end-to-end integration (`docs/end_to_end_integration_spec.md`). Explanation and governance, formerly Stage F, is **Stage F2**. Stage G onward is unchanged.
+
 Companion to `docs/implementation_completion_gap_analysis.md` (read that
 first for the gap analysis and staged roadmap; this document is the
 interface-level specification for executing Stages A-G without
@@ -17,7 +19,8 @@ retrieval/evidence-grounding subsystem -- see §4.5; full detail in
 implemented** (the structured personalization/profile-context subsystem
 -- see §4.6, rewritten below; full detail in
 `docs/personalization_integration_spec.md`). Confidence/abstention
-composition (Stage E) and explanation generation (Stage F) remain
+composition (Stage E, section 8) and end-to-end integration (Stage F)
+are now implemented; explanation generation (Stage F2) remains
 specification only. No agent (`rag.py`, `personalized.py`,
 `full_copilot.py`) has been wired to call any of Stage A/B/C/D's code --
 that is Stage G.
@@ -58,7 +61,7 @@ src/decision_engine/            -- NEW package, the copilot's own reasoning (dis
     liquidity.py
     debt_to_income.py
     retirement_projection.py
-  confidence.py                        -- Stage E
+  confidence.py                        -- not built (confidence abstention disabled)
   abstention.py                         -- Stage E
 
 src/personalization/             -- Stage D: profile context (NOT under decision_engine/, see §4.6)
@@ -73,15 +76,18 @@ src/retrieval/                   -- Stage C: retrieval/evidence-grounding (NOT u
   validation.py                       -- NEW, Stage C: evidence/bundle integrity checks
   adapter.py                           -- NEW, Stage C: RetrievalAdapter, the one stable entry point
 
-src/explanation/                 -- Stage F (existing empty package, now populated)
+src/pipeline/                    -- Stage F (implemented): end-to-end composition
+  copilot.py                       -- run_pipeline()
+
+src/explanation/                 -- Stage F2 (existing empty package, not yet populated)
   assemble.py                      -- AuditArtifact construction
   render.py                         -- CommunicationArtifact rendering (the one LLM call site here)
 
-src/audit/                       -- Stage F (existing empty package, now populated)
-  log.py                            -- persistence of AuditArtifact alongside ExperimentOutput
+src/audit/
+  log.py                            -- Stage F (implemented): CopilotAuditRecord and its persistence
 
 src/evaluation/
-  faithfulness.py                 -- NEW, Stage F: D2 Test E consistency checker
+  faithfulness.py                 -- NEW, Stage F2: D2 Test E consistency checker
   candidate_bridge.py              -- NEW, Stage A/B: resolves the two-catalogue divergence (see §3)
 
 src/agents/
@@ -404,35 +410,16 @@ remains unimplemented and is explicitly noted as a limitation in
 `docs/personalization_integration_spec.md` section 11 -- it was not
 required by Stage D's actual instructions and was not added speculatively.
 
-### 4.7 `src/decision_engine/confidence.py`, `abstention.py` (Stage E)
+### 4.7 `src/decision_engine/abstention.py` (Stage E)
 
-```python
-class AbstentionReason(str, Enum):
-    MISSING_REQUIRED_INFORMATION = "MISSING_REQUIRED_INFORMATION"
-    NO_VALID_CANDIDATE = "NO_VALID_CANDIDATE"
-    EVIDENCE_UNAVAILABLE = "EVIDENCE_UNAVAILABLE"
-    TOOL_FAILURE = "TOOL_FAILURE"
-    LOW_CONFIDENCE = "LOW_CONFIDENCE"
-    # Reuses the exact token set already defined in src.models.response.AbstentionReason
-    # -- do not invent a third enumeration; import and reuse that one directly.
+Specified in section 8. (The earlier sketch here used types that were never
+built -- `CopilotCandidate`, `ProfileInputs`, `CopilotDecision` -- and is
+replaced.)
 
-def compute_confidence(ranked: list[CopilotCandidate], weights: ScoringWeights) -> float | None:
-    """None iff zero feasible candidates (mirrors Confidence.available=False's
-    existing validator -- this function's None return is what sets that flag)."""
+### 4.8 `src/explanation/assemble.py`, `render.py` (Stage F2)
 
-def decide(
-    ranked: list[CopilotCandidate],
-    profile_inputs: "ProfileInputs",
-    scenario: ExperimentInput,
-    evidence: list[Evidence],
-) -> CopilotDecision:
-    """Composes B+C+D's outputs into one CopilotDecision. Abstention checks,
-    in order: (1) required_information present? (2) at least one feasible
-    candidate? (3) evidence required but unavailable (RAG/FULL_COPILOT only)?
-    (4) confidence below configs/*.yaml's min_confidence?"""
-```
-
-### 4.8 `src/explanation/assemble.py`, `render.py` (Stage F)
+Implemented differently: see `docs/explanation_faithfulness_spec.md`, which
+supersedes the sketches in 4.8 and 4.9. No LLM rendering step exists.
 
 ```python
 def assemble_audit_artifact(
@@ -460,7 +447,7 @@ def render_communication_artifact(
     trusted here)."""
 ```
 
-### 4.9 `src/evaluation/faithfulness.py` (Stage F, D2 Test E)
+### 4.9 `src/evaluation/faithfulness.py` (Stage F2, D2 Test E)
 
 ```python
 def check_claim_support(comm: CommunicationArtifact, audit: AuditArtifact) -> dict:
@@ -471,7 +458,11 @@ def check_claim_support(comm: CommunicationArtifact, audit: AuditArtifact) -> di
     specifies -- not previously implemented anywhere in the repository."""
 ```
 
-### 4.10 `src/audit/log.py` (Stage F)
+### 4.10 `src/audit/log.py` (Stage F, implemented)
+
+Implemented as `CopilotAuditRecord` and `persist_audit_record`, not the sketch
+below: `AuditArtifact` cannot represent an ERROR outcome or unbounded BM25
+scores. See `docs/end_to_end_integration_spec.md` section 6.
 
 ```python
 def persist_audit_artifact(artifact: AuditArtifact, experiment_id: str, results_dir: Path) -> Path:
@@ -481,6 +472,10 @@ def persist_audit_artifact(artifact: AuditArtifact, experiment_id: str, results_
 ```
 
 ## 5. Pipeline flow (full, for FULL_COPILOT; subsets for other configs)
+
+The deterministic path (steps 2-9 and 13) is implemented in
+`src/pipeline/copilot.py`; see `docs/end_to_end_integration_spec.md`. The LLM
+steps (1, 10, 12) and steps 11 and 14 are not.
 
 ```
 run(experiment_input, profile, run_id, execution_metadata):
@@ -506,7 +501,11 @@ RAG skips steps 3, 5, 6, 9's profile/constraint branches. PERSONALIZED skips
 step 6 only (per the already-frozen Configuration 3 definition). 
 PERSONALIZED_LITE (if approved) skips steps 5 and 6.
 
-## 6. Configuration definitions (Stage A, Decision 2 -- definitions only, not yet implemented beyond BASELINE)
+## 6. Configuration definitions (implemented in Stage G, 2026-12-11)
+
+> **Current definitions: `docs/configuration_spec.md`.** The PERSONALIZED retrieval
+> question in footnote \*\* below is resolved as **on** (availability gate only),
+> following the frozen YAML. The text below is the Stage A record.
 
 The user's Stage A message gave explicit, precise definitions for all five
 configuration names. These **supersede** this document's and the gap
@@ -518,7 +517,7 @@ all five configurations; no schema change is required.
 
 | Field | BASELINE | RAG | PERSONALIZED_LITE | PERSONALIZED | FULL_COPILOT |
 |---|---|---|---|---|---|
-| `use_rag` | false | true | **false** | false\*\* | true |
+| `use_rag` | false | true | **false** | true\*\* | true |
 | `use_tools` | false | false | false | true | true |
 | `use_personalization` | false | false | true | true | true |
 | `use_constraints` | false | false | false | false\*\*\* | true |
@@ -557,13 +556,236 @@ still recorded, with `binding=False` and empty `violated_by` -- this is what
 makes `AuditArtifact.constraints` a complete trace, not just a list of
 failures, matching the schema's own field description.
 
-## 8. Abstention semantics
+## 8. Abstention semantics (Stage E -- implemented 2026-12-11)
 
-Exactly the four checks enumerated in §4.7's `decide()` docstring, checked
-in that fixed order (mirroring the oracle's own "structural pre-check, then
-hard constraints, then confidence" ordering) -- the first one that triggers
-determines `abstention_reason`; later checks are not evaluated once one
-triggers, so the reason reported is always the first blocking condition.
+Implements the approved resolution of Decision #3
+(`docs/paper_revision/unresolved_decisions.md` section 3): constraint-based
+abstention on fallback-only outcomes, with a primary and a sensitivity
+evaluation view.
+
+### 8.1 Substantive and fallback candidates -- approved by the author
+
+- **Substantive candidate:** a meaningful financial action intended to address
+  the user's situation. This includes "maintain" candidates that carry an
+  adequacy condition, because choosing them is a positive finding that no
+  change is needed.
+- **Fallback candidate:** a generic default or holding action that does not act
+  on the question asked, for use when a meaningful recommendation cannot be
+  justified.
+
+Classification is by purpose. Having a hard-constraint rule is recorded but
+does not decide it. The catalogue stores IDs only; purposes below are read from
+the IDs, `scoring.py` and `docs/catalogue_bridge_design.md`. No result or
+agreement figure was used.
+
+| # | Candidate ID | Rule | Purpose | Class | Reason |
+|---|---|---|---|---|---|
+| | **BUDGETING** | | | | |
+| 1 | `maintain_current_budget` | yes | Keep a budget that already works | substantive | Conditional finding: requires non-negative cash flow |
+| 2 | `reduce_discretionary_spending` | no | Cut non-essential spending | substantive | Concrete action that improves cash flow |
+| 3 | `increase_monthly_savings` | yes | Save more each month | substantive | Concrete action |
+| 4 | `reduce_savings_target` | no | Lower the savings goal when expenses take most income | substantive (borderline) | Changes the plan in response to a specific condition; code calls it "a last-resort lever, not a default" |
+| | **DEBT_PRIORITIZATION** | | | | |
+| 5 | `repay_high_interest_debt` | yes | Direct money to the costliest debt | substantive | Concrete action |
+| 6 | `repay_low_interest_debt` | yes | Pay down cheaper debt | substantive | Concrete action |
+| 7 | `split_between_debt_and_savings` | yes | Divide money between repayment and savings | substantive | Concrete allocation |
+| 8 | `maintain_cash` | no | Hold cash; neither repay nor invest | **fallback** | Holding action; code calls it the "do neither" option |
+| 9 | `invest_surplus` | yes | Invest spare money instead of repaying | substantive | Concrete action |
+| | **EMERGENCY_FUND** | | | | |
+| 10 | `build_to_3_months` | yes | Reach 3 months of expenses | substantive | Concrete target |
+| 11 | `build_to_6_months` | yes | Reach 6 months of expenses | substantive | Concrete target |
+| 12 | `maintain_current_level` | yes | Keep an adequate fund | substantive | Conditional finding: requires at least 3 months |
+| 13 | `increase_monthly_contribution` | no | Raise the rate of contribution | substantive | Concrete action; a rate target rather than a coverage target |
+| | **INVESTMENT_ALLOCATION** | | | | |
+| 14 | `conservative_allocation` | no | Invest at about 20% equity | substantive | A specific allocation matched to low risk or short horizon |
+| 15 | `moderate_allocation` | yes | Invest at about 50% equity | substantive | Specific allocation |
+| 16 | `growth_allocation` | yes | Invest at about 80% equity | substantive | Specific allocation |
+| 17 | `preserve_liquidity` | no | Keep money accessible because of a stated liquidity need | substantive | Responds to a user-stated condition: its goal alignment is the share of savings tied up by `liquidity_requirements`, and is zero without one |
+| 18 | `debt_first` | yes | Repay debt before investing | substantive | Redirects money to a concrete action |
+| | **RETIREMENT** | | | | |
+| 19 | `increase_retirement_contribution` | yes | Contribute more toward retirement | substantive | Concrete action |
+| 20 | `maintain_contribution` | yes | Continue an on-track plan | substantive | Conditional finding: requires being on track |
+| 21 | `delay_retirement` | yes | Retire later | substantive | Concrete plan change |
+| 22 | `reduce_retirement_target` | no | Aim for lower retirement spending | substantive | Concrete plan change that closes the gap; has a reference equivalent |
+| 23 | `increase_current_savings` | yes | Save more generally | substantive | Concrete action |
+
+Totals: 22 substantive, 1 fallback (`maintain_cash`), written out as the
+constant `FALLBACK_CANDIDATES` in `abstention.py`.
+
+### 8.2 Outcome definitions and reachability
+
+Let F = feasible candidates after hard constraints, S = substantive candidates.
+
+- **Candidate rejection** (per candidate, not an outcome): a hard constraint
+  sets `feasible=False`. **It causes no abstention while F contains a member of
+  S.**
+- **No feasible candidate:** F is empty.
+- **Fallback-only:** F is non-empty and contains no member of S.
+- **Fallback selected:** F contains a member of S but ranking puts a fallback
+  first. A DECISION, flagged `selected_is_fallback=true`.
+- **Substantive decision:** ranking puts a member of S first.
+
+| Scenario type | Survives maximum rejection | Constraint abstention |
+|---|---|---|
+| BUDGETING | `reduce_discretionary_spending`, `reduce_savings_target` | unreachable |
+| DEBT_PRIORITIZATION | `maintain_cash` only | **reachable: savings <= 1000** |
+| EMERGENCY_FUND | `increase_monthly_contribution` plus at least one coverage candidate | unreachable |
+| INVESTMENT_ALLOCATION | `conservative_allocation`, `preserve_liquidity` | unreachable |
+| RETIREMENT | `reduce_retirement_target` | unreachable |
+
+F is never empty with the current catalogue.
+
+The fallback is ranked like any other candidate and can win:
+
+- `maintain_cash` (goal alignment = emergency-fund gap) outranks the options of
+  a borrower with savings > 1000 when that gap exceeds both `a` and `1 - a`,
+  where `a` = highest APR / 0.25, clipped to [0, 1].
+
+Scoring, ranking and the catalogue are not changed.
+
+### 8.3 Decision flow
+
+Checks run in this order; the first that triggers determines the result. Hard
+constraints run before check 3 and only filter candidates.
+
+| # | Check | Result | `abstention_reason` (frozen token) | `provenance` additions |
+|---|---|---|---|---|
+| 1 | Invalid input: `validity.check_all` returns errors, or the evaluations are not exactly the catalogue for the scenario type | ERROR | -- (`error_detail`) | -- |
+| 2 | Required information missing | ABSTENTION | `MISSING_REQUIRED_INFORMATION` | -- |
+| 3 | No feasible candidate, or unresolved tie | ABSTENTION | `NO_VALID_CANDIDATE` (`OTHER` for a tie) | `abstention_detail` = `NO_FEASIBLE_CANDIDATE` or `UNRESOLVED_TIE` |
+| 4 | Configuration requires evidence and none is available | ABSTENTION | `EVIDENCE_UNAVAILABLE` | -- |
+| 4b | Stage I, Task 3C: relevant retrieved evidence numerically contradicts a required scoring premise (`src.retrieval.grounding.PREMISES` -- RETIREMENT only today) | ABSTENTION | `OTHER` | `abstention_detail` = `PREMISE_CONTRADICTED`, `premise_id`, `assumed_value_pct`, `evidence_ids` |
+| 5 | FULL_COPILOT and fallback-only | ABSTENTION | `NO_VALID_CANDIDATE` | `abstention_detail` = `FALLBACK_ONLY`, `fallback_candidate_id` |
+| 6 | Otherwise | DECISION | -- | `selected_is_fallback` (bool) |
+
+"No feasible substantive candidate" is checks 3 and 5 together: 3 when nothing
+at all survives, 5 when only fallbacks do. Check 5 follows the evidence check so
+that the sensitivity view never overrides a second reason to abstain.
+
+**Confidence-based abstention is disabled.** `confidence` is `None`,
+`LOW_CONFIDENCE` is never emitted, and no formula or threshold is defined.
+`min_confidence: 0.60` in `configs/base.yaml` is not calibrated and is not read.
+Enabling it requires a separately approved formula and calibration method.
+
+### 8.4 Required implementation changes
+
+No file listed in either integrity manifest is edited.
+
+| File | Content |
+|---|---|
+| `src/decision_engine/abstention.py` | `FALLBACK_CANDIDATES` constant; `is_fallback_only(evaluations) -> bool`; `decide(...) -> CopilotDecisionArtifact` implementing 8.3 |
+| `src/evaluation/copilot_outcomes.py` | `classify_outcome(artifact, ground_truth_record, view)` where `view` is `primary` or `sensitivity`; `summarize(outcomes)`; `report(artifacts, ground_truth_by_id)`, which always returns both views (8.6); may import the bridge |
+| `src/models/decision.py` | `Decision.confidence` becomes `Optional[float]`, still required, so an audit record can state that no confidence exists |
+| `tests/test_abstention.py`, `tests/test_copilot_outcomes.py` | Section 8.7 |
+
+No `confidence.py` is built in this stage.
+
+```python
+def decide(
+    *,
+    scenario_id: str,
+    scenario_type: ScenarioType,
+    configuration: ConfigurationName,
+    execution_metadata: ExecutionMetadata,
+    evaluations: list[CandidateEvaluation],   # after hard_constraints, if enabled
+    constraint_results: list[ConstraintRecord] | None = None,
+    missing_fields: list[str] | None = None,
+    invalid_fields: list[str] | None = None,
+    evidence_available: bool | None = None,   # None = configuration needs no evidence
+    evidence_references: list[str] | None = None,
+) -> CopilotDecisionArtifact: ...
+```
+
+Reasons reuse `src.models.response.AbstentionReason`; no new enum and no
+change to `contracts.py` (the fallback detail travels in `provenance`).
+The completeness part of check 1 runs after check 2, because nothing can be
+scored when information is missing; invalid fields and malformed candidates are
+still checked first.
+`abstention.py` must not import `src.decision` or the candidate bridge.
+
+### 8.5 Errors and edge cases
+
+| Case | Handling |
+|---|---|
+| Invalid or incomplete evaluation list | ERROR. An incomplete list must never look like fallback-only |
+| Exception in a tool or in scoring | ERROR, never an abstention |
+| F empty (impossible with today's catalogue) | Abstention with `NO_FEASIBLE_CANDIDATE`; abstention in **both** views |
+| Constraints disabled (PERSONALIZED) | Check 5 does not apply; behaviour unchanged |
+| Savings exactly 1000 | Follows the existing predicate (`> 1000`): rejected |
+| Fallback-only and also no evidence | Reported as `EVIDENCE_UNAVAILABLE`; abstention in both views |
+
+### 8.6 Evaluation views and outputs
+
+Both views are computed from the same stored artifacts. Nothing is re-run and
+the artifacts are not rewritten.
+
+| Copilot artifact | Primary view | Sensitivity view |
+|---|---|---|
+| DECISION, candidate has a reference equivalent | decision; `agree` / `disagree` | same |
+| DECISION, no reference equivalent | decision; `not_applicable:no_reference_equivalent` | same |
+| ABSTENTION `FALLBACK_ONLY` | **abstention**; `not_applicable:copilot_abstained` | **decision** on `fallback_candidate_id`; `not_applicable:no_reference_equivalent` |
+| Any other ABSTENTION | abstention; `not_applicable:copilot_abstained` | same |
+| ERROR | error; `not_applicable:error` | same |
+
+The fallback has no reference equivalent, so **the two views give
+the same agreement figure**. They differ only in the decision and abstention
+counts and the 2x2 abstention table.
+
+For a decision where the reference policy abstained, agreement is
+`not_applicable:ground_truth_abstains`; this is checked before the equivalence
+lookup (same order as `metrics.score_scenario`).
+
+Agreement = agree / (agree + disagree). `not_applicable` cases are in neither
+term, are never counted as disagreement, and are never dropped from the
+report. If the denominator is 0 the value is reported as undefined.
+
+Each view reports, overall and per scenario type: total; errors; abstentions by
+reason, with fallback-only listed separately; decisions, with the number of
+fallback selections; agree; disagree; each `not_applicable` reason; agreement
+with its numerator and denominator; the scoreable fraction
+(agree + disagree) / total; and a 2x2 table of copilot abstention against
+reference abstention. The primary view is always labelled primary, and the
+two are always published together.
+
+### 8.7 Tests and acceptance criteria
+
+| ID | Acceptance criterion | Tests |
+|---|---|---|
+| A1 | Every catalogue candidate is classified, and the fallback set is exactly the approved one | Constant equals `{maintain_cash}`; all other catalogue IDs are substantive |
+| A2 | A top-ranked substantive candidate yields DECISION | One per scenario type |
+| A3 | Debt with only `maintain_cash` feasible yields ABSTENTION `FALLBACK_ONLY` | Savings = 1000 abstains, 1000.01 does not; `fallback_candidate_id` set, `selected_candidate_id` None |
+| A4 | The other four types cannot abstain on constraints | Under the maximum-rejection profile of each, a substantive candidate survives and the result is DECISION |
+| A5 | Ordinary rejection does not cause abstention | One case per scenario type with at least one rejection |
+| A6 | A fallback outranking a feasible substantive candidate is a flagged DECISION | `maintain_cash` case; a winning `preserve_liquidity` is not flagged |
+| A7 | Primary view treats fallback-only as abstention | Excluded from agreement numerator and denominator |
+| A8 | Sensitivity view reports it as a decision | `not_applicable:no_reference_equivalent`, or `not_applicable:ground_truth_abstains`; never `agree`/`disagree` |
+| A9 | Confidence abstention is off | `confidence` is None in every artifact; no path emits `LOW_CONFIDENCE` |
+| A10 | Flow is ordered and deterministic | Each adjacent pair in 8.3; empty F via constructed input; ERROR is never an abstention; same input, same artifact apart from timestamps |
+| A11 | Other configurations unchanged | PERSONALIZED with A3 inputs yields DECISION; existing tests pass unmodified |
+| A12 | Frozen reference policy and benchmark unchanged | Both manifests verify before and after; no import of `src.decision` from `src/decision_engine/` |
+
+These are software tests, not evidence of financial validity. Stage E does not
+wire the pipeline into an agent (Stage G) and runs no experiment.
+
+### 8.8 Open questions
+
+- **Q1 (resolved).** The author approved `maintain_cash` as the only fallback.
+  Constraint abstention exists only because of this one classification.
+- **Q2.** Constraint abstention is reachable in one of five scenario types. This
+  is a limitation to report; changing it would need a versioned catalogue or new
+  constraint rules.
+- **Q3.** A fallback can outrank a feasible substantive candidate, although its
+  definition says it is for when no meaningful recommendation is justified.
+  Implemented: kept as a flagged decision, and the count is reported. Abstaining would
+  go beyond the approved rule; re-ranking would change ranking.
+- **Q4.** The one reachable abstention uses the same savings threshold as the
+  reference policy (finding F-3), so matching abstentions are not independent
+  evidence.
+- **Q5 (resolved).** `Decision.confidence` now accepts an explicit `None`.
+- **Q6 (for Stage G).** `decide` takes `missing_fields`, `invalid_fields` and
+  `evidence_available` from its caller. Deriving them from raw input and
+  retrieval status, and turning tool or scoring exceptions into ERROR
+  artifacts, belongs to pipeline wiring.
 
 ## 9. Explanation-generation requirements
 
@@ -598,7 +820,7 @@ for a question-only configuration), consistent with the current manuscript.
 | `ranking.py` | lexicographic order respected; deterministic tie-break | scoring → ranking |
 | `grounding.py` | empty query, failed index load | retrieval → evidence artifact |
 | `src/personalization/*.py` (Stage D, implemented) | 48 tests: validation/normalization/fingerprint, feature correctness/prerequisites/zero-denominator, context assembly/partition/determinism, AST independence | profile → `PersonalizationContext` → (future) decision pipeline, not yet wired |
-| `confidence.py`/`abstention.py` | all 4 abstention branches individually | evidence/profile/candidates → decision |
+| `abstention.py` | section 8.7 | evidence/profile/candidates → decision |
 | `assemble.py` | structural round-trip | decision artifact → explanation |
 | `render.py` | mocked LLM client, deterministic prompt construction | decision artifact → audit log |
 | `faithfulness.py` | a claim with a valid/invalid `source_field`, both branches | n/a |

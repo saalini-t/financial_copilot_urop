@@ -1,0 +1,84 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Generative large language models are increasingly used as consumer-facing
+interfaces for financial information: summarizing account activity, answering
+questions about budgeting or investing, and producing free-text recommendations
+about debt, savings, or retirement planning. Their appeal is largely
+interactional -- natural language in, natural language out -- and this has made
+them attractive substitutes for, or supplements to, traditional financial
+advisory touchpoints, which are often costly or inaccessible to retail users.
+
+This interactional convenience, however, is orthogonal to decision quality.
+A fluent, well-formed recommendation is not thereby a \emph{correct} one, a
+\emph{suitable} one for the specific person asking, or one whose stated
+justification \emph{faithfully} reflects the information and reasoning that
+actually produced it. Prior work on generated rationales has shown that
+plausible-sounding explanations from language models need not correspond to
+the computation that produced the model's output
+\cite{jacovi2020faithfulness,turpin2023unfaithful,lanham2023faithfulness}; in a
+financial-advice setting, an unfaithful explanation is not merely an
+interpretability curiosity but a direct risk, since a user may act on a
+justification that does not describe why the system actually recommended what
+it did. Household financial decisions -- how much to save, whether to prioritize
+debt repayment over investing, how to allocate savings across risk levels, when
+emergency reserves are adequate -- are also inherently \emph{personal}: the same
+question can have different correct answers for two people with different
+incomes, debt loads, risk tolerances, and liquidity needs. A system that is
+fluent but evidence-agnostic, profile-agnostic, and unconstrained by
+domain-appropriate guardrails risks producing advice that is generic at best
+and actively unsuitable at worst, with no mechanism to recognize or disclose
+either failure mode.
+
+This motivates three design requirements that are not automatically satisfied
+by a capable LLM: (1) \textbf{evidence grounding} -- a recommendation's
+substantive claims should be traceable to retrievable source material rather
+than invented; (2) \textbf{user-specific context} -- personalization should be
+evaluated by whether a decision appropriately changes in response to a user's
+actual profile and constraints, not merely by whether profile fields were
+present in a prompt; and (3) \textbf{deterministic constraints and auditability} --
+some financial actions are inappropriate for some users regardless of how a
+language model phrases them, and the system should have a way to refuse, flag,
+or defer such cases (abstention) with the decision process open to inspection,
+rather than opaque.
+
+\subsection*{Research problem and gap}
+
+Three properties are not guaranteed by a capable LLM alone, and each is measurable. \emph{Constraint compliance}: whether the system refuses or defers when a rule makes an action unsuitable for a given household. \emph{Calibrated abstention}: whether it distinguishes missing information from infeasibility. \emph{Explanation faithfulness}: whether the stated reasons agree with the record of what was actually computed. Section~\ref{sec:research-gaps} compares existing financial LLM systems on these properties. Among the works we read, none reports all three as evaluated outcomes for household-level decisions, but our search was limited and this is a statement about what we found, not a proof of absence.
+
+\subsection*{What is, and is not, novel}
+
+The reviewers asked what the unique technical contribution is beyond integrating existing LLM, retrieval and rule-based components. We answer directly. \textbf{None of the individual components is novel}: LLMs, BM25 retrieval, rule-based scoring and the idea of pairing an LLM with an external verifier \cite{kambhampati2024} are established. The contribution is a specific, testable \emph{contract} between them and the instruments built to check it:
+
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Decision-by-artefact.} In the copilot path the LLM never chooses the recommendation. Choice is a deterministic lexicographic selection over a bounded, versioned catalogue after a hard-constraint filter, and every step is written to an audit record (Sections~\ref{sec:architecture} and~\ref{sec:worked-example}).
+    \item \textbf{Explanation as claims, verified mechanically.} Explanations are lists of typed claims rendered from fixed templates; a separate verifier labels each claim supported, contradicted or not verifiable against the audit record, and a completeness check lists required statements that are missing (Section~\ref{sec:explanation}). This differs from asking an LLM to explain itself, and from text-support metrics such as citation evaluation \cite{gao2023alce,es2024ragas}, which compare an answer with passages rather than with a decision record.
+    \item \textbf{Typed abstention with two references.} Abstention carries a reason code, and is evaluated against the reference policy's abstentions and, separately, against what the question discloses (Section~\ref{sec:statistics}).
+    \item \textbf{An independent oracle and an honest account of its limits}, including a sensitivity analysis of its constants and a documented circularity risk (Section~\ref{sec:reference-formulation}).
+\end{enumerate}
+
+Two caveats apply. First, these are contributions of design and measurement: we have \emph{not} shown that the architecture improves any outcome, because the comparative experiment has not been run. Second, the copilot's decision engine and the oracle share a rule family, so agreement between them measures fidelity to a specification, not correctness (Section~\ref{sec:reference-formulation}).
+
+\subsection*{Research questions}
+
+The questions below are what the architecture and benchmark are built to answer. The status of each is given now, so no reader infers an answer that does not exist.
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{RQ1 (layer effects).} How do decision coverage, reference agreement, abstention and constraint violation change across the five configurations? \emph{Status: not answered; only \textsc{baseline} has been run.}
+    \item \textbf{RQ2 (abstention).} Can typed abstention separate missing information from infeasibility? \emph{Status: instrument implemented; \textsc{baseline} analysed descriptively (Section~\ref{sec:results}).}
+    \item \textbf{RQ3 (explanation).} Are explanations derived from audit records verifiably supported, and does the verifier detect seeded unfaithful claims? \emph{Status: mechanism demonstrated on one case; no population-level result.}
+    \item \textbf{RQ4 (grounding).} How well does BM25 retrieve relevant evidence, and are cited claims supported by the retrieved text? \emph{Status: not answered; retrieval has only a five-query manual check.}
+    \item \textbf{RQ5 (benchmark validity).} How sensitive are reference decisions to the policy's constants? \emph{Status: answered for one-at-a-time changes (Section~\ref{sec:reference-formulation}); expert review not done.}
+\end{itemize}
+
+\subsection*{Contributions, ordered by strength of evidence}
+
+\begin{enumerate}[leftmargin=1.5em]
+    \item A reproducible synthetic benchmark (1{,}000 users, 5{,}000 scenarios) with an LLM-free reference policy, a documented sensitivity analysis of its constants and a finding that one adjustment drives two allocation outcomes (\emph{executed analyses}; Sections~\ref{sec:benchmark} and~\ref{sec:reference-formulation}).
+    \item A first, descriptive evaluation of a question-only \textsc{baseline} on 35 scenarios, with intervals, abstention precision and recall over all 35, and unfavourable findings preserved (\emph{executed}; Section~\ref{sec:results}).
+    \item Five implemented configurations, an end-to-end rule-based pipeline with an audit record, and a worked trace (\emph{implemented and software-tested, not benchmark-evaluated}; Sections~\ref{sec:architecture} and~\ref{sec:worked-example}).
+    \item A claim-level explanation-faithfulness verifier (\emph{implemented; mechanism demonstrated only}; Section~\ref{sec:explanation}).
+    \item A pre-specified statistical analysis plan for the comparative study (\emph{proposed}; Section~\ref{sec:statistics}).
+\end{enumerate}
+
+Section~\ref{sec:conclusion} gives a status table with the evidence level of every component, and Section~\ref{sec:reviewer-response} maps each reviewer comment to the change that addresses it, or states that it remains open.

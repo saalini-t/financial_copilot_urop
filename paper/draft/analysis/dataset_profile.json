@@ -1,0 +1,53 @@
+{
+  "n": 1000,
+  "age": {
+    "45-59": 316,
+    "30-44": 420,
+    "18-29": 171,
+    "60+": 93
+  },
+  "monthly_income": {
+    "20k-50k": 458,
+    "<20k": 92,
+    "50k-100k": 365,
+    ">=100k": 85
+  },
+  "expense_to_income": {
+    "0.8-1.0": 300,
+    "0.6-0.8": 411,
+    ">=1.0": 95,
+    "<0.6": 194
+  },
+  "savings_in_months_of_expenses": {
+    "<1 month": 302,
+    ">=6": 232,
+    "1-3": 247,
+    "3-6": 219
+  },
+  "number_of_loans": {
+    "2": 198,
+    "1": 355,
+    "0": 349,
+    "3": 98
+  },
+  "loan_balance_to_annual_income": {
+    ">=3x": 285,
+    "1-3x": 192,
+    "<1x annual income": 174,
+    "no loans": 349
+  },
+  "age60plus_x_lowincome": {
+    "<60|other": 824,
+    "<60|low(<20k)": 83,
+    "60+|low(<20k)": 9,
+    "60+|other": 84
+  },
+  "negative_cash_flow_share": 0.095,
+  "fields_absent_from_schema": [
+    "employment type (salaried/self-employed)",
+    "household size or dependants",
+    "region or urban/rural",
+    "pension or insurance",
+    "irregular income"
+  ]
+}

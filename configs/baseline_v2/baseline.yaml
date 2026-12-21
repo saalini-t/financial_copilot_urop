@@ -1,0 +1,40 @@
+# Active production BASELINE candidate (Stage I, Task 15/16). Not the
+# historical configuration: configs/baseline.yaml is one of the 168 files
+# in docs/paper_revision/integrity/historical_frozen.sha256, whose policy
+# is "Never" -- it stays byte-frozen at qwen2.5:3b/baseline-v1 and keeps
+# serving the already-completed 35-scenario historical pilot and any future
+# replay of it. This file is a separate, unfrozen copy that
+# src/agents/registry.py resolves BASELINE to for new, active experiments
+# (the approved five-configuration benchmark), so the historical pilot
+# never has to be re-run or reinterpreted to unblock the new candidate.
+# See docs/paper_revision/stage_i/task15_production_configuration_wiring.md
+# and docs/paper_revision/stage_i/task16_baseline_decouple.md.
+#
+# Distinct from configs/prompt_v2_2_run/baseline.yaml, which has identical
+# content but is a dev-round archive (the 40-call Qwen2.5:7B evaluation),
+# not the active production config.
+
+config_name: "baseline"
+description: >
+  Configuration 1: no retrieval, no deterministic tools, no personalization engine,
+  no constraint engine, no artifact-based explanation.
+
+modules:
+  use_rag: false
+  use_tools: false
+  use_personalization: false
+  use_constraints: false
+  use_candidate_catalogue: false
+
+explanation_type: "free_form"
+prompt_version: "baseline-v2-2"
+
+# Approved experimental candidate (6/8 on the prompt-development bar,
+# disclosed as DEVELOPMENT_EVALUATION_FAILED -- see Task 11/14).
+model_id: "qwen2.5:7b-instruct"
+
+retrieval:
+  enabled: false
+
+tool_config:
+  enabled: false

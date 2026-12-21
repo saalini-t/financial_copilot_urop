@@ -14,7 +14,7 @@ class Decision(BaseModel):
     selected_candidate: Optional[str] = Field(
         default=None, description="Catalogue candidate_id; None if abstained"
     )
-    confidence: float = Field(ge=0, le=1)
+    confidence: Optional[float] = Field(ge=0, le=1, description="None = not computed; must be stated explicitly")
     abstained: bool
     abstention_reason: Optional[str] = None
     evaluated_candidates: list[CandidateEvaluation] = Field(default_factory=list)

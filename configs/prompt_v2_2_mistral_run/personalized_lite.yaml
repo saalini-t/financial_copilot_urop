@@ -1,0 +1,29 @@
+# Prompt v2.2 variant of configs/personalized_lite.yaml. Differs only in
+# prompt_version and model_id from configs/prompt_v2_2_run/personalized_lite.yaml.
+# PERSONALIZED_LITE -- profile-context ablation (added in Stage G).
+# profile + query -> LLM -> recommendation -> free-form explanation.
+
+config_name: "personalized_lite"
+description: >
+  The user's profile is shown to the model. No retrieval, no deterministic tools,
+  no candidate catalogue, no constraint engine.
+
+modules:
+  use_rag: false
+  use_tools: false
+  use_personalization: true
+  use_constraints: false
+  use_candidate_catalogue: false
+
+explanation_type: "free_form"
+prompt_version: "personalized-lite-v2-2"
+
+# Same model and temperature as baseline.yaml, so the configurations differ in
+# what the model is given, not in which model it is.
+model_id: "mistral:7b-instruct-v0.3-q4_K_M"
+
+retrieval:
+  enabled: false
+
+tool_config:
+  enabled: false

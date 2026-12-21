@@ -1,0 +1,142 @@
+\section{Financial Evidence Corpus and Retrieval}
+\label{sec:retrieval}
+
+\textbf{Status, stated up front.} The retrieval component is implemented and tested. It is now called by three configurations: in \textsc{rag} the retrieved passages are model input, and in \textsc{personalized} and \textsc{full\_copilot} retrieval acts only as an availability gate (no passage reaches scoring or ranking). None of these configurations has been run on the benchmark, so the effect of retrieval on any outcome is \textbf{unmeasured}. Spot checks showed the gate is weak: a loan question ranked retirement pages first. For that reason the paper makes no claim that retrieved evidence supports a recommendation (Section~\ref{sec:explanation}).
+
+\subsection{Sources and provenance}
+
+The corpus consists of five publicly available financial-literacy documents
+from India's National Centre for Financial Education (NCFE) e-library, one
+per benchmark scenario type, selected after a two-round content-verification
+audit of eight downloaded candidates plus one follow-up document
+(\texttt{docs/dataset\_cards/financial\_corpus.md}). Verification was done by
+reading extracted text, not by assuming relevance from filename or hosting
+location: three candidate documents were found to be school student-competition
+submissions hosted on NCFE's site rather than NCFE-authored content, one was
+found to be scheme-specific (Atal Pension Yojna mechanics only, not general
+retirement guidance) and excluded from the primary slot, and one was found to
+have no extractable text (an image-only PDF) and was dropped entirely.
+Table~\ref{tab:corpus} lists the five documents retained.
+
+\begin{table}[H]
+\centering
+\caption{Final retrieval corpus (5 documents, 60 page-level chunks).}
+\label{tab:corpus}
+\small
+\begin{tabular}{@{}p{3.1cm}p{2.3cm}p{1.1cm}p{1.1cm}p{5.3cm}@{}}
+\toprule
+Scenario type & \texttt{doc\_id} & Pages & Chunks & Publisher (confirmed by reading) \\
+\midrule
+\textsc{budgeting} & budgeting\_how\_to\_plan\_your\_budget & 7 & 7 & Likely NCFE (tagline present; no letterhead) \\
+\textsc{debt\_prioritization} & debt\_fl\_loans & 6 & 6 & NCFE (confirmed: in-body letterhead + footer) \\
+\textsc{emergency\_fund} & emergency\_savings & 5 & 5 & NCFE (confirmed: letterhead + footer) \\
+\textsc{investment\_allocation} & investment\_investor\_guide & 20 & 20 & AMFI (confirmed: signed preface) \\
+\textsc{retirement} & retirement\_retirement\_planning & 22 & 22 & Not institutional: provenance record reads ``narrative/competition template'' \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Correction to the earlier provenance statement}
+
+An earlier version stated that student-competition submissions were excluded from the corpus. That is inconsistent with the retained retirement document, whose own provenance record describes it as a narrative or competition template and non-institutional. It was kept because it was the only retirement-planning document with extractable general content. We now state this plainly: \textbf{the retirement chunks are not from an institutional source}, and any result involving them should be read accordingly. Replacing it is part of the corpus plan below.
+
+\subsection{Corpus limitations}
+
+Licence and reuse terms are \textbf{UNVERIFIED} for every document in this
+corpus -- no explicit terms were found on the documents or the hosting page,
+and none are assumed. The AMFI investor guide's underlying statistics (fund
+counts, assets under management) date to March 2008 and are explicitly not
+usable as current figures, though its structural/conceptual content was
+judged durable. Any figure taken from that guide (for example fund counts or assets under management) is therefore historical, and the paper cites none as current. The corpus is small (60 chunks total) and single-language
+(English); it is a pilot-scale evidence source, not a comprehensive financial
+knowledge base.
+
+\subsection{Extraction, chunking, and indexing pipeline}
+
+Figure~\ref{fig:pipeline-retrieval} shows the full build and query pipeline.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/pipeline_retrieval.pdf}
+\caption{Retrieval build and query pipeline (\texttt{src/retrieval/corpus.py},
+\texttt{src/retrieval/bm25\_index.py}, \texttt{experiments/build\_retrieval\_index.py}).}
+\label{fig:pipeline-retrieval}
+\end{figure}
+
+\textbf{Chunking.} One chunk per PDF page
+(\texttt{chunk\_id = f"\{doc\_id\}\_\_p\{page:03d\}"}), justified empirically:
+every page across this five-document corpus is already a self-contained unit
+and the largest page is under 2{,}000 characters, so page boundaries do not
+split a rule or warning from its context. All 60 pages produced a chunk; the
+20-character minimum-length filter dropped none.
+
+\textbf{Normalization.} Only whitespace normalization (trailing-space strip
+per line, collapse of repeated blank lines); case, punctuation, digits, and
+negations are preserved unchanged, since these carry financial meaning
+(e.g., currency amounts, percentages, "not," "don't").
+
+\textbf{Tokenization.} Lowercase, then split on runs of \texttt{[a-z0-9]+}; no
+stemming, no stopword removal; shared identically by indexing and querying
+(\texttt{src/retrieval/corpus.py:tokenize}).
+
+\textbf{Retrieval parameters.} \texttt{rank\_bm25.BM25Okapi}, library default
+parameters ($k_1=1.5$, $b=0.75$), recorded explicitly rather than left
+implicit so a future change is a visible decision, not a silent default.
+
+\textbf{Tie-breaking.} Deterministic: ties (including a query matching no
+corpus term, where every chunk scores 0.0) are broken by ascending
+\texttt{chunk\_id}, never by insertion or iteration order.
+
+\textbf{Reproducibility.} Every build records a manifest
+(\texttt{data/external/financial\_corpus/index/corpus\_manifest.json}) with
+each source document's SHA-256, extraction tool version, chunking
+parameters, and the BM25 package version, so a re-build against unmodified
+sources is independently checkable.
+
+\subsection{Corpus expansion and retrieval evaluation: plan, not done}
+\label{sec:retrieval-plan}
+
+Reviewers asked for a larger, verified corpus and standard retrieval metrics. \textbf{Neither has been done.} The plan is:
+\begin{itemize}
+    \item \textbf{Corpus v2.} Candidate sources are NCFE, RBI financial-education pages, SEBI investor-education material, current AMFI investor-awareness material and PFRDA (NPS and APY) material. Each document records publisher, publication date, retrieval date, licence status and a reuse decision. Documents without verifiable authorship are excluded, and the retirement template is replaced.
+    \item \textbf{Licensing.} Licence and reuse terms are unverified for every current document. Until they are checked, the corpus stays local and is not redistributed with the paper.
+    \item \textbf{Relevance judgements.} A query set with at least one query per scenario type and several paraphrases per query (singular and plural forms, synonyms, Hindi-English mixing), judged by at least two annotators, with agreement reported.
+    \item \textbf{Metrics.} Precision@$K$, recall@$K$, MRR and nDCG@$K$ \cite{jarvelin2002ndcg}, defined in Section~\ref{sec:statistics}, with bootstrap intervals over queries and a comparison against a stemmed BM25 variant.
+\end{itemize}
+Until this is done, retrieval quality is not claimed.
+
+\subsection{Known retrieval limitation}
+
+A manually constructed, five-query relevance test set (one query per scenario
+type, reviewed by hand against the actual corpus text, not assumed)
+identified one concrete limitation rather than a general validation of
+quality: a natural-language budgeting query using the singular
+"essential"/"extra" ranked its best-matching page fourth rather than in the
+top 3, because the source page uses the plural "Essentials"/"extras" and the
+tokenizer applies no stemming. The correct \emph{document} was still returned
+in every query tested. This finding is reported as a measured property of the
+current tokenizer, not inferred from the system's successful execution; no
+broader retrieval-quality claim (precision, recall, or ranking quality at
+scale) is made from a five-query manual set, and none should be inferred from
+this section (\texttt{tests/test\_retrieval\_bm25.py}).
+
+\subsection{Faithfulness evaluation: proposed, not yet measurable}
+
+Figure~\ref{fig:grounding-framework} shows the intended evaluation
+framework for grounding and faithfulness (D2, Section~\ref{sec:evaluation}):
+retrieval quality, evidence relevance, and citation support feeding into a
+faithfulness score computed against the audit artifact. \textbf{None of this
+is empirically evaluated by the pilot reported in this paper.} The BASELINE
+configuration executed in Section~\ref{sec:results} has no retrieval
+access and produces no citations or audit artifact to evaluate; the figure
+is included to specify the framework precisely, not to report a result
+from it.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig7_grounding_framework.pdf}
+    \caption{Proposed grounding, retrieval, and faithfulness evaluation
+    framework (D2). Solid green = implemented and tested (the corpus, the BM25 index and the claim verifier). Dashed gray = proposed, not
+    evaluated in this paper's pilot.}
+    \label{fig:grounding-framework}
+\end{figure}

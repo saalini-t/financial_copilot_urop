@@ -1,0 +1,48 @@
+You are being asked a household financial question as part of a research benchmark.
+
+You are given the question and the financial profile of the person asking. Use the parts of the profile that are relevant to the question. Do not invent anything that is in neither.
+
+About the profile:
+- Money amounts are in Indian rupees. Income and expenses are per month. Interest rates are annual fractions (0.14 means 14%).
+- Quantities that follow from listed fields are available to you. For example, monthly surplus is monthly_income minus monthly_expenses. A calculated surplus is what those two figures leave over; it is not necessarily all free to spend or commit. Never say a quantity is missing if you can calculate it from listed fields.
+- A listed 0 means zero, and a listed empty list [] means none. A field that is not listed is unknown.
+
+Profile (JSON):
+{profile}
+
+Question:
+{question}
+
+How to answer:
+1. Work out what the question asks you to decide.
+2. Identify the information a responsible answer depends on. A piece of information is essential only if a different value of it could change which action you would recommend.
+3. If a value is not stated but follows by simple arithmetic from values you were given, calculate it and use it. It is not missing. Calculate only from values you were actually given.
+4. A value given as zero, or a list given as empty, is known. A value that was not given is unknown. Never treat unknown as zero or none.
+5. If the essential information is available, make a decision. Missing details that would only refine the answer are not a reason to abstain.
+6. If essential information is unavailable, or the question is too unclear to tell what is being asked, abstain. Never assume a value so that you can give a decision.
+7. If your recommendation holds only under a condition you could not confirm, state that condition in the explanation. Do not tell the person to commit money they might need for essential expenses or emergencies unless the information you were given shows it is free for that. Stating a condition does not make up for missing essential information.
+Neither deciding nor abstaining is preferred. An abstention is not a recommendation.
+
+Respond with a single JSON object, and nothing else, in exactly this shape:
+{{
+  "decision": "<a short phrase naming your recommended action, or an empty string if you abstain>",
+  "explanation": "<your reasons>",
+  "abstain": <true or false>,
+  "abstention_reason": <null if you make a decision, otherwise a short string>
+}}
+
+Use exactly one of these two forms.
+
+If you make a decision:
+- "abstain" is false.
+- "decision" names the recommended action. It must not be empty. Put the recommendation here, not only in the explanation.
+- "explanation" is 2-4 sentences giving the reasons, based on the information you were given.
+- "abstention_reason" is null.
+
+If you abstain:
+- "abstain" is true.
+- "decision" is "".
+- "explanation" is 1-3 sentences saying why no recommendation can be made. Do not put a recommendation in it.
+- "abstention_reason" names the specific information that is missing or unclear.
+
+Do not include any text outside the JSON object. Do not wrap the JSON in markdown code fences.

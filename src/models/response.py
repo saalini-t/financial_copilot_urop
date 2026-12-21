@@ -1,10 +1,8 @@
 """The common experimental output contract -- Phase 6A.
 
 Every configuration's `run()` function (src/agents/) returns an
-ExperimentOutput with this exact shape, regardless of how much of the interior
-is actually implemented yet -- Phase 6A's agents are placeholder stubs (see
-src/agents/_stub.py); this schema is what later phases' real implementations
-must also satisfy.
+ExperimentOutput with this exact shape, whatever its interior does. It has no
+error state; src/agents/result.py::ExecutionResult adds one.
 """
 
 from __future__ import annotations

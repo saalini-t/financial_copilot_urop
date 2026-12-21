@@ -1,0 +1,55 @@
+\section{System Architecture and Implementation Status}
+\label{sec:architecture}
+
+The architecture has five layers. Figure~\ref{fig:architecture} shows every component with its implementation status. An earlier version of this paper described layers 2--5 as designed but not built. That is no longer accurate: all five configurations are now implemented and covered by automated tests. What has \emph{not} changed is the evaluation status. Only the \textsc{baseline} configuration has been run on benchmark scenarios. ``Software-tested'' in this paper means that automated tests pass. It does not mean that decisions are financially sound.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/r_fig1_architecture.pdf}
+    \caption{Five-layer architecture with implementation status. Blue: executed on benchmark scenarios (the \textsc{baseline} pilot only). Green: implemented and software-tested, not evaluated on the benchmark. Purple: the reference-policy oracle, used only for evaluation and never called by any configuration. Status is also written in each box.}
+    \label{fig:architecture}
+\end{figure}
+
+\subsection*{L1 -- Generative substrate (executed for \textsc{baseline}; implemented for two more)}
+
+A locally served \texttt{qwen2.5:3b} model (Ollama, temperature 0) behind a context-window controller: the prompt is counted with the model's own tokenizer, an oversize prompt is an error rather than being silently truncated, and responses are constrained to a JSON schema with a separate semantic check for empty decisions, placeholder text and contradictory fields. This layer serves \textsc{baseline}, \textsc{rag} and \textsc{personalized\_lite}. It is never asked to compute a number a tool could compute.
+
+\subsection*{L2 -- Grounding (implemented; evidence role differs by configuration)}
+
+A deterministic BM25 index over a five-document, 60-chunk corpus (Section~\ref{sec:retrieval}). Its role differs by configuration, and this matters for interpretation. In \textsc{rag} the retrieved passages are placed in the model's prompt, so they are model input with an effect that has not been measured. In \textsc{personalized} and \textsc{full\_copilot} retrieval is an \emph{availability gate only}: the decision requires that retrieval succeeded, but the passages never reach scoring, constraints or ranking. We verified in code and tests that replacing the retrieved text does not change the decision. The gate is weak: in spot checks a loan question ranked retirement pages first, and an off-topic query still returned a successful status. Retrieval therefore does \emph{not} ground any recommendation in the current system. Making evidence change decisions would need a reviewed map from rules to passages and a relevance test, and is future work.
+
+\subsection*{L3 -- Personalisation (implemented)}
+
+Profile validation, a typed distinction between missing, null, zero, empty and invalid values, and ten derived features (for example net cash flow and emergency-fund months). In \textsc{personalized\_lite} the profile is shown to the model in the prompt. In \textsc{personalized} and \textsc{full\_copilot} the profile drives deterministic scoring. These two uses are different mechanisms, which is why the configurations are not a one-factor ladder.
+
+\subsection*{L4 -- Reasoning and action (implemented)}
+
+Candidate generation from a frozen, versioned catalogue; four-component scoring; hard-constraint filtering (\textsc{full\_copilot} only); lexicographic ranking; and typed abstention. This engine (\texttt{src/decision\_engine/}) is separate from the reference policy (\texttt{src/decision/}), which stays an independent evaluator. The two are written to the same specification family, so agreement between them is expected and is not independent evidence (Section~\ref{sec:reference-formulation}).
+
+\subsection*{L5 -- Explanation and governance (implemented)}
+
+Every rule-based decision, abstention or error writes an audit record: validated inputs, derived features with their inputs, all candidate scores, every rule checked and which were binding, retrieval status, the catalogue version and a fingerprint of the decision code. A structured explanation is generated from that record and checked by a separate verifier (Section~\ref{sec:explanation}).
+
+\subsection*{The five configurations}
+
+Figure~\ref{fig:configuration-matrix} gives the configuration matrix as it stands. \textsc{personalized\_lite}, undefined in the original submission, is now defined: the profile is placed in the model's prompt with no tools, catalogue or constraints.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/r_fig3_configuration_matrix.pdf}
+    \caption{Configuration matrix. All five configurations are implemented. Only \textsc{baseline} has been run on benchmark scenarios. The set is not a one-factor ladder: changing from \textsc{personalized\_lite} to \textsc{personalized} replaces the model with rules as decision-maker.}
+    \label{fig:configuration-matrix}
+\end{figure}
+
+Three pairwise comparisons are intended, and each is limited: \textsc{baseline} against \textsc{rag} differs by the passages in the prompt; \textsc{baseline} against \textsc{personalized\_lite} differs by the profile in the prompt; \textsc{personalized} against \textsc{full\_copilot} differs by hard constraints and the abstention and explanation that depend on them. Other pairs differ in several ways at once and support no single-factor claim.
+
+\subsection*{Boundary between generative and deterministic responsibility}
+
+In the copilot path the language model has no role: scoring, constraints, ranking, abstention and explanation assembly are deterministic code. In the model-based path the model produces free text constrained only by a schema. This boundary is related to reason-then-act patterns \cite{yao2023react} and to pairing an LLM with external verifiers \cite{kambhampati2024}. It is stricter in one respect, since the deterministic steps are never themselves model calls. Figure~\ref{fig:pipeline} shows both paths and the evaluation-only components that neither can call.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/r_fig2_pipeline.pdf}
+    \caption{Data flow of the two execution paths. Path A (rule-based) takes the raw question and profile through validation, profile context, the retrieval availability gate, scoring, hard constraints, and ranking with typed abstention, then writes an audit record from which the explanation is generated and verified. Path B (model-based) builds a prompt, calls the model with a JSON schema, validates the output and records a decision, abstention or error. The reference policy and other evaluation components are never called by either path.}
+    \label{fig:pipeline}
+\end{figure}

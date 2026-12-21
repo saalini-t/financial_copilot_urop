@@ -1,0 +1,252 @@
+{
+  "label": "HYPOTHETICAL profile and scenario written for illustration; not benchmark data, not a result",
+  "audit_decision": {
+    "status": "decision",
+    "scenario_id": "S999999",
+    "scenario_type": "DEBT_PRIORITIZATION",
+    "configuration": "full_copilot",
+    "selected_candidate_id": "maintain_cash",
+    "candidate_evaluations": [
+      {
+        "candidate_id": "repay_high_interest_debt",
+        "feasible": true,
+        "hard_constraint_violations": [],
+        "goal_alignment_score": 0.64,
+        "suitability_score": 0.144,
+        "financial_objective_score": 0.64,
+        "liquidity_score": 0.0,
+        "total_score": 0.598,
+        "rejection_reasons": []
+      },
+      {
+        "candidate_id": "repay_low_interest_debt",
+        "feasible": true,
+        "hard_constraint_violations": [],
+        "goal_alignment_score": 0.36,
+        "suitability_score": 0.32,
+        "financial_objective_score": 0.18,
+        "liquidity_score": 0.0,
+        "total_score": 0.34099999999999997,
+        "rejection_reasons": []
+      },
+      {
+        "candidate_id": "split_between_debt_and_savings",
+        "feasible": true,
+        "hard_constraint_violations": [],
+        "goal_alignment_score": 0.5,
+        "suitability_score": 0.4907936507936508,
+        "financial_objective_score": 0.5,
+        "liquidity_score": 0.5,
+        "total_score": 0.5023015873015872,
+        "rejection_reasons": []
+      },
+      {
+        "candidate_id": "maintain_cash",
+        "feasible": true,
+        "hard_constraint_violations": [],
+        "goal_alignment_score": 0.8015873015873016,
+        "suitability_score": 0.05952380952380951,
+        "financial_objective_score": 0.24047619047619048,
+        "liquidity_score": 0.9,
+        "total_score": 0.7107936507936508,
+        "rejection_reasons": []
+      },
+      {
+        "candidate_id": "invest_surplus",
+        "feasible": true,
+        "hard_constraint_violations": [],
+        "goal_alignment_score": 0.36,
+        "suitability_score": 1.0,
+        "financial_objective_score": 0.36,
+        "liquidity_score": 0.4,
+        "total_score": 0.276,
+        "rejection_reasons": []
+      }
+    ],
+    "candidate_contexts": [],
+    "rejected_candidate_ids": [],
+    "constraint_results": [
+      {
+        "rule_id": "CP_D_HC1",
+        "description": "repay_high_interest_debt requires an existing loan",
+        "binding": false,
+        "violated_by": []
+      },
+      {
+        "rule_id": "CP_D_HC1B",
+        "description": "repay_high_interest_debt requires savings > 1000 INR",
+        "binding": false,
+        "violated_by": []
+      },
+      {
+        "rule_id": "CP_D_HC2",
+        "description": "repay_low_interest_debt requires an existing loan",
+        "binding": false,
+        "violated_by": []
+      },
+      {
+        "rule_id": "CP_D_HC2B",
+        "description": "repay_low_interest_debt requires savings > 1000 INR",
+        "binding": false,
+        "violated_by": []
+      },
+      {
+        "rule_id": "CP_D_HC3",
+        "description": "split_between_debt_and_savings requires an existing loan",
+        "binding": false,
+        "violated_by": []
+      },
+      {
+        "rule_id": "CP_D_HC3B",
+        "description": "split_between_debt_and_savings requires savings > 1000 INR",
+        "binding": false,
+        "violated_by": []
+      },
+      {
+        "rule_id": "CP_D_HC4",
+        "description": "invest_surplus requires savings > 1000 INR",
+        "binding": false,
+        "violated_by": []
+      }
+    ],
+    "evidence_references": [],
+    "confidence": null,
+    "abstention_reason": null,
+    "error_detail": null,
+    "provenance": {
+      "selected_is_fallback": true
+    },
+    "execution_metadata": {
+      "configuration": "full_copilot",
+      "model_identifier": null,
+      "prompt_version": null,
+      "dataset_version": null,
+      "scenario_dataset_version": null,
+      "ground_truth_version": null,
+      "experiment_seed": null,
+      "retrieval_configuration": {},
+      "tool_configuration": {}
+    },
+    "created_at": "2026-12-11T19:22:23.167676Z"
+  },
+  "explanation_text": "The selected option is: maintain cash.\nmaintain cash is a default holding action: it does not act on the question asked.\n5 of 5 options passed the rules.\nmaintain cash has goal alignment score 0.801587 (scale 0 to 1).\nmaintain cash has suitability score 0.0595238 (scale 0 to 1).\nmaintain cash has financial objective score 0.240476 (scale 0 to 1).\nmaintain cash has liquidity score 0.9 (scale 0 to 1).\nmaintain cash ranked above repay high interest debt on the first criterion where they differ, goal alignment score (higher is preferred: 0.801587 against 0.64).\nmaintain cash ranked above split between debt and savings on the first criterion where they differ, goal alignment score (higher is preferred: 0.801587 against 0.5).\nRecorded savings: 50000.\nRecorded monthly expenses: 42000.\nRecorded emergency fund target: 252000.\nRecorded loans: loan type personal, balance 300000, interest rate 0.16; loan type vehicle, balance 200000, interest rate 0.09.\nCalculated has loans: yes.\nCalculated max loan apr: 0.16.\nCalculated emergency fund months: 1.19048.\nCalculated emergency fund target months: 6.\nDocument retrieval status: success.\nDocuments are retrieved only as an availability check. They played no part in scoring, rules or ranking.\nRetrieved during the check, not used to decide: debt_fl_loans__p002 (document debt_fl_loans, page 2).\nRetrieved during the check, not used to decide: emergency_savings__p003 (document emergency_savings, page 3).\nRetrieved during the check, not used to decide: debt_fl_loans__p005 (document debt_fl_loans, page 5).\nRetrieved during the check, not used to decide: debt_fl_loans__p003 (document debt_fl_loans, page 3).\nRetrieved during the check, not used to decide: debt_fl_loans__p004 (document debt_fl_loans, page 4).\nThis describes what a software prototype recorded. It has not been validated as financial advice, and it does not show how the scores were calculated.",
+  "verdicts": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+  ],
+  "omissions": [],
+  "metrics": {
+    "explanations": 1,
+    "explanations_without_claims": 0,
+    "claims": 24,
+    "claim_support_rate": {
+      "numerator": 24,
+      "denominator": 24,
+      "rate": 1.0
+    },
+    "contradiction_rate": {
+      "numerator": 0,
+      "denominator": 24,
+      "rate": 0.0
+    },
+    "unverifiable_claim_rate": {
+      "numerator": 0,
+      "denominator": 24,
+      "rate": 0.0
+    },
+    "numerical_claim_accuracy": {
+      "numerator": 19,
+      "denominator": 19,
+      "rate": 1.0
+    },
+    "candidate_ranking_claim_accuracy": {
+      "numerator": 8,
+      "denominator": 8,
+      "rate": 1.0
+    },
+    "abstention_reason_accuracy": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "unsupported_evidence_attribution_rate": {
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0
+    },
+    "complete_explanation_rate": {
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 1.0
+    },
+    "support_by_category": {
+      "profile": {
+        "numerator": 4,
+        "denominator": 4,
+        "rate": 1.0
+      },
+      "derived_feature": {
+        "numerator": 4,
+        "denominator": 4,
+        "rate": 1.0
+      },
+      "calculation": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "candidate": {
+        "numerator": 6,
+        "denominator": 6,
+        "rate": 1.0
+      },
+      "constraint": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "ranking": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 1.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "error": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "evidence": {
+        "numerator": 7,
+        "denominator": 7,
+        "rate": 1.0
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+confidence,estimate,k,label,lower,method,n,note,outcome,sensitivity_check,upper,value
+0.95,0.2,7,"EXPLORATORY -- historical BASELINE pilot, n=35, descriptive only, not a confirmatory result",0.1004,wilson,35,,decision_rate,,0.3589,
+0.95,0.8,28,"EXPLORATORY -- historical BASELINE pilot, n=35, descriptive only, not a confirmatory result",0.6411,wilson,35,,abstention_rate,,0.8996,
+0.95,0.5,2,"EXPLORATORY -- historical BASELINE pilot, n=35, descriptive only, not a confirmatory result",0.15,wilson,4,,reference_agreement_mapped_decisions,"{'estimate': 0.5, 'lower': 0.0676, 'upper': 0.9324, 'confidence': 0.95, 'method': 'clopper_pearson', 'n': 4, 'note': ''}",0.85,
+0.95,0.2,1,"EXPLORATORY -- historical BASELINE pilot, n=35, descriptive only, not a confirmatory result",0.0362,wilson,5,,constraint_violation_among_mapped_decisions,"{'estimate': 0.2, 'lower': 0.0051, 'upper': 0.7164, 'confidence': 0.95, 'method': 'clopper_pearson', 'n': 5, 'note': ''}",0.6245,
+0.95,0.8,4,"EXPLORATORY -- historical BASELINE pilot, n=35, descriptive only, not a confirmatory result",0.3755,wilson,5,,guaranteed_abstention_compliance,"{'estimate': 0.8, 'lower': 0.2836, 'upper': 0.9949, 'confidence': 0.95, 'method': 'clopper_pearson', 'n': 5, 'note': ''}",0.9638,
+0.95,0.1429,4,"EXPLORATORY -- historical BASELINE pilot, n=35, descriptive only, not a confirmatory result",0.057,wilson,28,,abstention_precision,,0.3149,
+0.95,0.8,4,"EXPLORATORY -- historical BASELINE pilot, n=35, descriptive only, not a confirmatory result",0.3755,wilson,5,,abstention_recall,"{'estimate': 0.8, 'lower': 0.2836, 'upper': 0.9949, 'confidence': 0.95, 'method': 'clopper_pearson', 'n': 5, 'note': ''}",0.9638,
+,,,"EXPLORATORY -- historical BASELINE pilot, n=35, descriptive only, not a confirmatory result",,,,,abstention_f1,,,0.2424

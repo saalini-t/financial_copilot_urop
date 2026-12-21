@@ -1,0 +1,30 @@
+# Prompt v2.2 variant of configs/rag.yaml. Differs only in prompt_version
+# and model_id from configs/prompt_v2_2_run/rag.yaml.
+# Configuration 2 -- RAG.
+# query -> retrieval -> LLM -> recommendation -> evidence/citation explanation.
+
+config_name: "rag"
+description: >
+  Configuration 2: retrieval-grounded recommendation with citation-based explanation.
+  Still no deterministic tools, personalization, or constraint engine.
+
+modules:
+  use_rag: true
+  use_tools: false
+  use_personalization: false
+  use_constraints: false
+  use_candidate_catalogue: false
+
+explanation_type: "citation_based"
+prompt_version: "rag-v2-2"
+
+# Same model as baseline.yaml, so RAG differs only by the retrieved passages.
+model_id: "mistral:7b-instruct-v0.3-q4_K_M"
+
+retrieval:
+  enabled: true
+  top_k: 5
+  index_version: "unversioned"
+
+tool_config:
+  enabled: false

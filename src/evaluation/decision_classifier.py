@@ -1,5 +1,7 @@
-"""A fixed, rule-based, measurement-only classifier mapping BASELINE's
-free-form `decision` text onto the deterministic ground-truth engine's
+"""A fixed, rule-based, measurement-only classifier mapping a free-form
+`decision` text -- from any of the three free-text configurations
+(BASELINE, RAG, PERSONALIZED_LITE; see src.evaluation.metrics.
+FREE_TEXT_CONFIGURATIONS) -- onto the deterministic ground-truth engine's
 bounded candidate catalogue (src/decision/candidate_catalogue.py).
 
 Why this exists: BASELINE's prompt (src/agents/prompts/baseline_v1.txt) asks
@@ -9,7 +11,12 @@ docs/experiment_design.md: "Configurations 1-2 need their free-form output
 mapped onto a catalogue ID by one fixed, measurement-only classifier before
 D1 accuracy can be scored at all -- that classifier is not part of the
 system under test." This module is that classifier, built now because it
-did not exist before this evaluation stage.
+did not exist before this evaluation stage. `classify()` takes only
+`(scenario_type, decision_text)`, with no configuration-specific branch, so
+it applies unchanged to PERSONALIZED_LITE's free text as well (Stage I,
+Task 7B) -- PERSONALIZED_LITE's prompt was not among the two configurations
+docs/experiment_design.md originally anticipated, but its `decision` field
+is the same free-text shape, so the same classifier is appropriate.
 
 It is keyword/substring matching only -- deliberately simple, fully
 auditable by reading this file, and NOT a model of financial reasoning. It

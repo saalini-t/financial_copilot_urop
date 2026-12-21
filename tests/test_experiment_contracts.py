@@ -1,10 +1,9 @@
 """Tests for the Phase 6A frozen experimental interface and configuration contracts.
 
-rag/personalized/full_copilot are still placeholder stubs (src/agents/_stub.py).
-baseline (Phase 5) now calls a real local Ollama model by default -- every test
-in this file is kept offline via the autouse `_mock_baseline_llm` fixture below,
-which patches baseline's LLM client construction point before each test runs,
-so this file never depends on a running Ollama service. The point of this suite
+baseline, rag and personalized_lite call a local Ollama model by default -- every
+test in this file is kept offline via the autouse `_offline` fixture below, which
+replaces the model client and the retriever before each test runs, so this file
+never depends on a running Ollama service or the local corpus. The point of this suite
 is still to verify the CONTRACT: same input schema, same output schema,
 preserved identifiers, no mutation, and the structural fairness guarantee that
 baseline/rag cannot receive a profile -- not to test baseline's real inference
@@ -17,7 +16,7 @@ from pathlib import Path
 
 import pytest
 
-from src.agents import baseline, full_copilot, personalized, rag
+from src.agents import baseline, full_copilot, personalized, personalized_lite, rag
 from src.agents._llm_client import LLMResponse
 from src.config import ExperimentConfig, load_config
 from src.models.experiment import (
@@ -30,12 +29,17 @@ from src.models.experiment import (
 from src.models.response import AbstentionReason, Confidence, ExperimentOutput
 from src.models.scenario import Scenario, ScenarioType
 from src.models.user import FinancialLiteracy, RiskTolerance, User
+from tests.test_pipeline_integration import FakeRetriever
 
 CONFIGS_DIR = Path(__file__).resolve().parent.parent / "configs"
-LADDER_FILES = ["baseline.yaml", "rag.yaml", "personalized.yaml", "full_copilot.yaml"]
+LADDER_FILES = ["baseline.yaml", "rag.yaml", "personalized_lite.yaml", "personalized.yaml", "full_copilot.yaml"]
 
 NO_PROFILE_AGENTS = {"baseline": baseline, "rag": rag}
-PROFILE_AGENTS = {"personalized": personalized, "full_copilot": full_copilot}
+PROFILE_AGENTS = {
+    "personalized_lite": personalized_lite,
+    "personalized": personalized,
+    "full_copilot": full_copilot,
+}
 
 
 class _FakeOllamaLLMClient:
@@ -46,6 +50,9 @@ class _FakeOllamaLLMClient:
     def __init__(self, *args, **kwargs):
         pass
 
+    def count_tokens(self, prompt):
+        return len(prompt.split())
+
     def generate(self, prompt, temperature=0.0):
         return LLMResponse(
             raw_text='{"decision": "Increase savings", "explanation": "Mocked for offline contract tests.", '
@@ -55,11 +62,14 @@ class _FakeOllamaLLMClient:
 
 
 @pytest.fixture(autouse=True)
-def _mock_baseline_llm(monkeypatch):
+def _offline(monkeypatch):
     """File-scoped (defined here, not in a shared conftest.py) so only tests
     in this file are affected -- tests/test_baseline_llm_smoke.py never
     imports this fixture and so uses the real client, by design."""
     monkeypatch.setattr("src.agents.baseline.OllamaLLMClient", _FakeOllamaLLMClient)
+    monkeypatch.setattr("src.agents._llm_agent.BoundedOllamaClient", _FakeOllamaLLMClient)
+    monkeypatch.setattr("src.agents.rag.RetrievalAdapter", FakeRetriever)
+    monkeypatch.setattr("src.agents._engine.RetrievalAdapter", FakeRetriever)
 
 
 @pytest.fixture
@@ -97,7 +107,7 @@ def _execution_metadata(configuration: ConfigurationName) -> ExecutionMetadata:
     return ExecutionMetadata(
         configuration=configuration,
         model_identifier="mock-llm",
-        prompt_version="test-v1",
+        prompt_version=f"{configuration.value.replace('_', '-')}-v1",
         dataset_version="v1.0",
         scenario_dataset_version="v1.0",
         ground_truth_version="1.0.0",
@@ -109,6 +119,9 @@ def _run_all_configurations(experiment_input: ExperimentInput, user: User) -> di
     outputs = {}
     outputs["baseline"] = baseline.run(experiment_input, run_id="r1", execution_metadata=_execution_metadata(ConfigurationName.BASELINE))
     outputs["rag"] = rag.run(experiment_input, run_id="r1", execution_metadata=_execution_metadata(ConfigurationName.RAG))
+    outputs["personalized_lite"] = personalized_lite.run(
+        experiment_input, profile=user, run_id="r1", execution_metadata=_execution_metadata(ConfigurationName.PERSONALIZED_LITE)
+    )
     outputs["personalized"] = personalized.run(
         experiment_input, profile=user, run_id="r1", execution_metadata=_execution_metadata(ConfigurationName.PERSONALIZED)
     )
@@ -132,7 +145,7 @@ def test_build_experiment_input_is_identical_regardless_of_target_configuration(
 def test_every_agent_run_accepts_the_common_experiment_input(scenario, user):
     experiment_input = build_experiment_input(scenario)
     outputs = _run_all_configurations(experiment_input, user)
-    assert len(outputs) == 4
+    assert len(outputs) == 5
 
 
 # 2. all configurations satisfy the same output contract ---------------------------
@@ -192,14 +205,14 @@ def test_baseline_rejects_a_profile_argument_if_one_is_attempted(scenario, user)
 
 # 6. personalized/full configurations can access explicitly permitted profile fields --
 
-def test_personalized_and_full_copilot_require_an_explicit_profile_parameter():
+def test_profile_configurations_require_an_explicit_profile_parameter():
     for name, module in PROFILE_AGENTS.items():
         params = inspect.signature(module.run, eval_str=True).parameters
         assert "profile" in params, f"{name}.run() must accept a profile parameter"
         assert params["profile"].annotation is User, name
 
 
-def test_personalized_and_full_copilot_actually_receive_the_given_profile(scenario, user):
+def test_profile_configurations_actually_receive_the_given_profile(scenario, user):
     experiment_input = build_experiment_input(scenario)
     for name, module in PROFILE_AGENTS.items():
         output = module.run(
@@ -223,11 +236,10 @@ def test_every_artifact_has_the_required_fields(scenario, user):
 
 
 def test_artifacts_contain_no_chain_of_thought_marker(scenario, user):
-    """A cheap but real guard: nothing in the stub output claims to carry
-    reasoning -- the explanation is explicit that no reasoning was performed."""
+    """A cheap but real guard: no explanation claims to carry a reasoning transcript."""
     experiment_input = build_experiment_input(scenario)
     for name, output in _run_all_configurations(experiment_input, user).items():
-        assert "chain" not in output.explanation.lower() or "no reasoning" in output.explanation.lower()
+        assert "chain of thought" not in output.explanation.lower(), name
 
 
 # 8. abstention reasons are valid ----------------------------------------------------
@@ -247,7 +259,7 @@ def test_experiment_output_rejects_inconsistent_abstention_state(scenario, user)
         experiment_input, profile=user, run_id="r1", execution_metadata=_execution_metadata(ConfigurationName.FULL_COPILOT)
     )
     payload = valid.model_dump()
-    payload["abstention"] = False  # but abstention_reason is still set -> must fail validation
+    payload["abstention"] = not payload["abstention"]  # now disagrees with abstention_reason
     with pytest.raises(Exception):
         ExperimentOutput.model_validate(payload)
 
@@ -282,6 +294,7 @@ def test_execution_metadata_configuration_matches_the_agent(scenario, user):
     outputs = _run_all_configurations(experiment_input, user)
     assert outputs["baseline"].execution_metadata.configuration == ConfigurationName.BASELINE
     assert outputs["rag"].execution_metadata.configuration == ConfigurationName.RAG
+    assert outputs["personalized_lite"].execution_metadata.configuration == ConfigurationName.PERSONALIZED_LITE
     assert outputs["personalized"].execution_metadata.configuration == ConfigurationName.PERSONALIZED
     assert outputs["full_copilot"].execution_metadata.configuration == ConfigurationName.FULL_COPILOT
 

@@ -30,10 +30,12 @@ from simulations.generate_scenarios import generate_scenarios
 from simulations.generate_users import build_dataset as build_users_dataset
 from simulations.generate_users import generate_users
 from src.agents._llm_client import LLMResponse
+from src.agents.registry import DEFINITIONS
 from src.config import load_config
 from src.models.experiment import ConfigurationName, build_experiment_input
 from src.models.response import ExperimentOutput
 from src.utils import load_json, save_json
+from tests.test_pipeline_integration import FakeRetriever
 
 CONFIGS_DIR = Path(__file__).resolve().parent.parent / "configs"
 ALL_CONFIGS = list(ConfigurationName)
@@ -46,6 +48,9 @@ class _FakeOllamaLLMClient:
     def __init__(self, *args, **kwargs):
         pass
 
+    def count_tokens(self, prompt):
+        return len(prompt.split())
+
     def generate(self, prompt, temperature=0.0):
         return LLMResponse(
             raw_text='{"decision": "Increase savings", "explanation": "Mocked for offline runner tests.", '
@@ -55,8 +60,11 @@ class _FakeOllamaLLMClient:
 
 
 @pytest.fixture(autouse=True)
-def _mock_baseline_llm(monkeypatch):
+def _offline(monkeypatch):
     monkeypatch.setattr("src.agents.baseline.OllamaLLMClient", _FakeOllamaLLMClient)
+    monkeypatch.setattr("src.agents._llm_agent.BoundedOllamaClient", _FakeOllamaLLMClient)
+    monkeypatch.setattr("src.agents.rag.RetrievalAdapter", FakeRetriever)
+    monkeypatch.setattr("src.agents._engine.RetrievalAdapter", FakeRetriever)
 
 
 # ---------------------------------------------------------------------------
@@ -196,7 +204,7 @@ def test_all_four_configurations_receive_the_same_scenario(fixture_paths, fixtur
     results_dir = tmp_path / "results"
     for configuration in ALL_CONFIGS:
         output = _run_one(configuration, scenario_id, fixture_paths, fixture_manifest, results_dir)
-        assert output.artifacts[0].input.get("question") == expected_question, configuration
+        assert output["input"]["question"] == expected_question, configuration
 
 
 # 4. input construction is identical --------------------------------------------------
@@ -239,8 +247,9 @@ def test_experiment_ids_are_deterministic_across_repeated_runs(fixture_paths, fi
     scenario_id = fixture_manifest["scenario_ids"][0]
     first = _run_one(ConfigurationName.BASELINE, scenario_id, fixture_paths, fixture_manifest, tmp_path / "r1")
     second = _run_one(ConfigurationName.BASELINE, scenario_id, fixture_paths, fixture_manifest, tmp_path / "r2")
-    assert first.experiment_id == second.experiment_id
-    assert first.model_dump() == second.model_dump()
+    assert first["experiment_id"] == second["experiment_id"]
+    first.pop("duration_seconds"), second.pop("duration_seconds")
+    assert first == second
 
 
 # 7. result paths are configuration-specific ---------------------------------------------
@@ -257,7 +266,7 @@ def test_persisted_results_land_in_the_correct_configuration_directory(fixture_p
     results_dir = tmp_path / "results"
     for configuration in ALL_CONFIGS:
         output = _run_one(configuration, scenario_id, fixture_paths, fixture_manifest, results_dir)
-        expected = results_dir / configuration.value / f"{output.experiment_id}.json"
+        expected = results_dir / configuration.value / f"{output['experiment_id']}.json"
         assert expected.exists()
         persisted = load_json(expected)
         assert persisted["configuration"] == configuration.value
@@ -284,7 +293,7 @@ def test_baseline_and_rag_results_carry_no_profile_provenance(fixture_paths, fix
     results_dir = tmp_path / "results"
     for configuration in (ConfigurationName.BASELINE, ConfigurationName.RAG):
         output = _run_one(configuration, scenario_id, fixture_paths, fixture_manifest, results_dir)
-        assert "profile_user_id" not in output.artifacts[0].provenance, configuration
+        assert "profile_user_id" not in output["experiment_output"]["artifacts"][0]["provenance"], configuration
 
 
 # 10. personalized/full profile access -----------------------------------------------------
@@ -296,9 +305,12 @@ def test_personalized_and_full_copilot_results_carry_the_correct_profile_provena
     scenario_id = fixture_manifest["scenario_ids"][0]
     expected_user_id = load_scenarios(scenarios_path)[scenario_id].user_id
     results_dir = tmp_path / "results"
-    for configuration in (ConfigurationName.PERSONALIZED, ConfigurationName.FULL_COPILOT):
+    for configuration in (
+        ConfigurationName.PERSONALIZED_LITE, ConfigurationName.PERSONALIZED, ConfigurationName.FULL_COPILOT
+    ):
         output = _run_one(configuration, scenario_id, fixture_paths, fixture_manifest, results_dir)
-        assert output.artifacts[0].provenance.get("profile_user_id") == expected_user_id, configuration
+        provenance = output["experiment_output"]["artifacts"][0]["provenance"]
+        assert provenance.get("profile_user_id") == expected_user_id, configuration
 
 
 def test_run_scenario_raises_for_unknown_user_reference(fixture_paths, fixture_manifest):
@@ -319,14 +331,16 @@ def test_execution_metadata_is_complete_for_every_configuration(fixture_paths, f
     results_dir = tmp_path / "results"
     for configuration in ALL_CONFIGS:
         output = _run_one(configuration, scenario_id, fixture_paths, fixture_manifest, results_dir)
-        meta = output.execution_metadata
-        assert meta.configuration == configuration
-        assert meta.model_identifier
-        assert meta.prompt_version
-        assert meta.dataset_version == fixture_manifest["dataset_version"]
-        assert meta.scenario_dataset_version == fixture_manifest["scenario_dataset_version"]
-        assert meta.ground_truth_version == fixture_manifest["ground_truth_version"]
-        assert meta.experiment_seed == fixture_manifest["random_seed"]
+        meta = output["execution_metadata"]
+        assert meta["configuration"] == configuration.value
+        # The rule-based configurations call no model, so none is recorded.
+        uses_model = DEFINITIONS[configuration].uses_model
+        assert bool(meta["model_identifier"]) is uses_model
+        assert bool(meta["prompt_version"]) is uses_model
+        assert meta["dataset_version"] == fixture_manifest["dataset_version"]
+        assert meta["scenario_dataset_version"] == fixture_manifest["scenario_dataset_version"]
+        assert meta["ground_truth_version"] == fixture_manifest["ground_truth_version"]
+        assert meta["experiment_seed"] == fixture_manifest["random_seed"]
 
 
 # 12. single-scenario execution -----------------------------------------------------------------
@@ -344,7 +358,7 @@ def test_run_scenarios_executes_exactly_one_scenario_when_given_one_id(fixture_p
         results_dir=tmp_path / "results",
     )
     assert len(outputs) == 1
-    assert outputs[0].scenario_id == scenario_id
+    assert outputs[0]["input"]["scenario_id"] == scenario_id
 
 
 def test_run_scenarios_rejects_an_empty_scenario_list(fixture_paths, fixture_manifest, tmp_path):

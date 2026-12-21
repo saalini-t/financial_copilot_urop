@@ -14,7 +14,13 @@ modules:
   use_candidate_catalogue: false
 
 explanation_type: "citation_based"
-prompt_version: "rag-v1"
+prompt_version: "rag-v2-2"
+
+# Same model as baseline.yaml (Stage I, Task 15: Qwen2.5:7B / Prompt v2.2,
+# the researcher-approved 6/8 candidate -- see
+# docs/paper_revision/stage_i/task15_production_configuration_wiring.md),
+# so RAG differs only by the retrieved passages.
+model_id: "qwen2.5:7b-instruct"
 
 retrieval:
   enabled: true

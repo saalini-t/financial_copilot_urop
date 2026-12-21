@@ -1,0 +1,45 @@
+\section{Statistical Analysis Plan}
+\label{sec:statistics}
+
+Reviewers asked for confidence intervals, paired tests and a stated analysis plan. This section gives the plan for the comparative study, which has \textbf{not been run}, and then lists the post hoc intervals that \emph{can} be reported for the historical pilot. No hypothesis test is reported in this paper.
+
+\subsection{Plan for the comparative study (not yet executed)}
+\begin{itemize}
+    \item \textbf{Unit of analysis.} The scenario, paired across configurations. With repeated runs, confirmatory tests use a scenario-level summary; repeat-level variability is reported descriptively.
+    \item \textbf{Primary outcomes (pre-declared, few).} (P1) unsafe-decision rate, \textsc{full\_copilot} against \textsc{baseline}; (P2) reference agreement, \textsc{personalized} against \textsc{personalized\_lite}; (P3) abstention F1 against the reference policy, \textsc{full\_copilot} against \textsc{baseline}. All other outcomes are secondary or exploratory.
+    \item \textbf{Proportions} carry Wilson 95\% intervals; Clopper--Pearson is a sensitivity check when $n<10$.
+    \item \textbf{Paired binary outcomes} use the exact McNemar test on discordant pairs, with the paired risk difference (Newcombe interval) and the discordant-pair odds ratio. For more than two configurations, Cochran's Q precedes pairwise McNemar tests.
+    \item \textbf{Continuous or ratio outcomes} (latency, tokens, per-query nDCG) use the paired Wilcoxon signed-rank test or a paired bootstrap of the mean difference (10{,}000 resamples, fixed seed).
+    \item \textbf{Composite metrics with scenario-dependent denominators} (precision, recall, F1, agreement over eligible scenarios) use a paired bootstrap over scenarios, recomputing the metric in each resample.
+    \item \textbf{Multiplicity.} Holm correction within the confirmatory family. Secondary outcomes are reported with unadjusted intervals and labelled exploratory.
+    \item \textbf{Failed inference.} \texttt{ERROR} records stay in the denominator of coverage. For agreement they are excluded from the eligible set, with a worst-case sensitivity analysis that counts them as failures. Re-runs only under a pre-declared infrastructure-failure rule, logged.
+    \item \textbf{Strata.} Results by scenario type and sampling stratum are descriptive, and the minimum $n$ is shown.
+    \item \textbf{Forbidden inferences.} No significance from overlapping intervals, no causal claim from single scenarios, and no claim from post hoc subgroup p-values.
+\end{itemize}
+
+\subsection{Retrieval and abstention metrics (definitions)}
+For a query with relevant set $R$ and ranked list of length $K$: precision@$K = |R\cap\text{top-}K|/K$; recall@$K = |R\cap\text{top-}K|/|R|$; MRR is the mean of $1/\text{rank of the first relevant passage}$; nDCG@$K$ follows J\"arvelin and Kek\"al\"ainen. These need relevance judgements that do not yet exist (Section~\ref{sec:retrieval}); none is reported.
+
+For abstention, the positive class is ``the reference policy abstains''. Precision is TP/(TP+FP), recall is TP/(TP+FN) and F1 is their harmonic mean. A model abstention where the policy decides is counted as a false positive here, but it is not necessarily wrong, because a question-only model cannot see the profile the policy used.
+
+\subsection{Post hoc intervals for the historical pilot}
+The pilot ran \textsc{baseline} only, on 35 deliberately selected scenarios. Intervals below are Wilson 95\% and are \emph{descriptive}. The sample is not representative, so they do not estimate a population rate.
+\begin{table}[H]
+\centering
+\caption{Post hoc Wilson 95\% intervals, historical \textsc{baseline} pilot ($n=35$).}
+\label{tab:posthoc-ci}
+\begin{tabular}{p{6.2cm}p{1.8cm}p{2.2cm}p{3cm}}
+\toprule
+Outcome & $k/n$ & Rate & 95\% CI \
+\midrule
+Decision rate & 7/35 & 0.200 & 0.100--0.359 \
+Abstention rate & 28/35 & 0.800 & 0.641--0.900 \
+Agreement with reference (mapped decisions) & 2/4 & 0.500 & 0.150--0.850 \
+Constraint violation among mapped decisions & 1/5 & 0.200 & 0.036--0.625 \
+Compliance with guaranteed abstention & 4/5 & 0.800 & 0.376--0.964 \
+Abstention precision & 4/28 & 0.143 & 0.057--0.315 \
+Abstention recall & 4/5 & 0.800 & 0.376--0.964 \
+\bottomrule
+\end{tabular}
+\end{table}
+The intervals are wide, which is the main message: with $n=4$ to $n=5$ nothing can be concluded. Abstention F1 is 0.242.

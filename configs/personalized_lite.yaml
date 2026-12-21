@@ -1,0 +1,29 @@
+# PERSONALIZED_LITE -- profile-context ablation (added in Stage G).
+# profile + query -> LLM -> recommendation -> free-form explanation.
+
+config_name: "personalized_lite"
+description: >
+  The user's profile is shown to the model. No retrieval, no deterministic tools,
+  no candidate catalogue, no constraint engine.
+
+modules:
+  use_rag: false
+  use_tools: false
+  use_personalization: true
+  use_constraints: false
+  use_candidate_catalogue: false
+
+explanation_type: "free_form"
+prompt_version: "personalized-lite-v2-2"
+
+# Same model and temperature as baseline.yaml (Stage I, Task 15: Qwen2.5:7B /
+# Prompt v2.2, the researcher-approved 6/8 candidate -- see
+# docs/paper_revision/stage_i/task15_production_configuration_wiring.md), so
+# the configurations differ in what the model is given, not in which model it is.
+model_id: "qwen2.5:7b-instruct"
+
+retrieval:
+  enabled: false
+
+tool_config:
+  enabled: false

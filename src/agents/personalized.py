@@ -1,24 +1,30 @@
-"""Configuration 3 -- Personalized.
+"""Configuration 3 -- Personalized: profile, retrieval availability check,
+deterministic tools, candidate catalogue, scoring and ranking. No hard
+constraints and therefore no fallback-only abstention. No model call.
 
-Allowed inputs: the scenario's question (via ExperimentInput) plus the
-referenced user's own profile, passed explicitly as `profile` -- never looked
-up or inferred internally from anything other than this parameter. Per
-docs/experiment_design.md's already-frozen Configuration 3 definition,
-retrieval and deterministic tools stay active (`configs/personalized.yaml`
-carries the reasoning for why "no RAG/tools unless explicitly required by the
-experiment design" resolves to "keep them" here); the full
-constraint/guardrail pipeline (hard constraints, deterministic
-confidence/abstention) stays off -- that's FULL_COPILOT-only.
-
-No personalization logic is implemented yet -- Phase 6A freezes the contract only.
+Retrieval is on, as frozen in configs/personalized.yaml, and is an availability
+gate only (docs/configuration_spec.md section 3).
 """
 
 from __future__ import annotations
 
-from src.agents._stub import build_stub_output
+from src.agents._engine import execute_engine
+from src.agents.result import ExecutionResult
 from src.models.experiment import ConfigurationName, ExecutionMetadata, ExperimentInput
 from src.models.response import ExperimentOutput
 from src.models.user import User
+
+CONFIGURATION = ConfigurationName.PERSONALIZED
+
+
+def execute(
+    experiment_input: ExperimentInput,
+    profile: User,
+    run_id: str,
+    execution_metadata: ExecutionMetadata,
+    retriever=None,
+) -> ExecutionResult:
+    return execute_engine(CONFIGURATION, experiment_input, profile, run_id, execution_metadata, retriever)
 
 
 def run(
@@ -26,5 +32,6 @@ def run(
     profile: User,
     run_id: str,
     execution_metadata: ExecutionMetadata,
+    retriever=None,
 ) -> ExperimentOutput:
-    return build_stub_output(experiment_input, ConfigurationName.PERSONALIZED, run_id, execution_metadata, profile=profile)
+    return execute(experiment_input, profile, run_id, execution_metadata, retriever).output

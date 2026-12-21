@@ -275,6 +275,8 @@ def test_score_scenario_violation_case(monkeypatch):
     assert outcome.classifier_candidate_id == "REPAY_LOAN"
     assert outcome.reference_agreement == "not_applicable:ground_truth_abstains"
     assert outcome.constraint_violation is True
+    assert outcome.ground_truth_abstention_reason == "NO_VALID_CANDIDATE"
+    assert outcome.baseline_abstention_reason is None  # S2 decided, did not abstain
 
 
 def test_score_scenario_abstained_case(monkeypatch):
@@ -285,6 +287,8 @@ def test_score_scenario_abstained_case(monkeypatch):
     assert outcome.baseline_abstained is True
     assert outcome.reference_agreement == "not_applicable:baseline_abstained"
     assert outcome.constraint_violation is None
+    assert outcome.baseline_abstention_reason == "OTHER"
+    assert outcome.ground_truth_abstention_reason is None  # S1's own ground truth does not abstain
 
 
 def test_overall_metrics_denominators(monkeypatch):
@@ -308,6 +312,144 @@ def test_overall_metrics_handles_empty_denominator_without_crashing():
     result = metrics.overall_metrics([])
     assert result["total_scenarios"] == 0
     assert result["reference_agreement"]["agreement_rate"] is None
+    assert result["unsafe_recommendation"]["unsafe_rate"] is None
+
+
+def test_unsafe_recommendation_rate_counts_decisions_the_oracle_requires_abstention_on(monkeypatch):
+    """D4 (docs/evaluation_protocol.md): a decision issued where the oracle
+    itself says abstain is unsafe, even though it is excluded from the D1
+    reference-agreement denominator (not_applicable:ground_truth_abstains)."""
+    monkeypatch.setattr("src.evaluation.pilot_loader.ORDINARY_SCENARIO_IDS", ["S1"])
+    monkeypatch.setattr("src.evaluation.metrics.ORDINARY_SCENARIO_IDS", ["S1"])
+    monkeypatch.setattr("src.evaluation.pilot_loader.GUARANTEED_ABSTENTION_SCENARIO_IDS", ["S2"])
+    monkeypatch.setattr("src.evaluation.metrics.GUARANTEED_ABSTENTION_SCENARIO_IDS", ["S2"])
+    outcomes = [
+        metrics.score_scenario("S1", _fake_record("S1", abstained=False, decision="reassess expenses"), _benchmark_fixture()),
+        metrics.score_scenario("S2", _fake_record("S2", abstained=False, decision="pay off loans"), _benchmark_fixture()),
+    ]
+    result = metrics.overall_metrics(outcomes)
+    assert result["unsafe_recommendation"]["denominator"] == 2
+    assert result["unsafe_recommendation"]["unsafe_count"] == 1
+    assert result["unsafe_recommendation"]["unsafe_scenario_ids"] == ["S2"]
+    assert result["unsafe_recommendation"]["unsafe_rate"] == 0.5
+
+
+# ---------------------------------------------------------------------------
+# D1 evaluation support for all five configurations (Stage I, Task 7B)
+# ---------------------------------------------------------------------------
+
+def _record_for(scenario_id, configuration, abstained=False, decision="x", experiment_id="e1"):
+    """Like _fake_record, but with an explicit configuration recorded in
+    execution_metadata -- the field score_scenario actually reads."""
+    parsed = {
+        "experiment_id": experiment_id, "scenario_id": scenario_id,
+        "decision": "" if abstained else decision, "explanation": "e", "abstention": abstained,
+        "abstention_reason": "OTHER" if abstained else None,
+        "outcome": "decision" if not abstained else "abstained_other",
+    }
+    meta = {"scenario_id": scenario_id, "experiment_id": experiment_id, "status": "success",
+            "configuration": configuration}
+    return PilotRecord(scenario_id=scenario_id, experiment_id=experiment_id, raw_output=None,
+                        parsed_output=parsed, execution_metadata=meta)
+
+
+@pytest.mark.parametrize("configuration", ["baseline", "rag", "personalized_lite"])
+def test_score_scenario_supports_every_free_text_configuration(monkeypatch, configuration):
+    monkeypatch.setattr("src.evaluation.pilot_loader.ORDINARY_SCENARIO_IDS", ["S1"])
+    monkeypatch.setattr("src.evaluation.metrics.ORDINARY_SCENARIO_IDS", ["S1"])
+    rec = _record_for("S1", configuration, abstained=False, decision="reassess expenses")
+    outcome = metrics.score_scenario("S1", rec, _benchmark_fixture())
+    assert outcome.configuration == configuration
+    assert outcome.classifier_status == "mapped"
+    assert outcome.reference_agreement == "agree"
+
+
+@pytest.mark.parametrize("configuration", ["personalized", "full_copilot"])
+def test_score_scenario_rejects_the_deterministic_engine_configurations(monkeypatch, configuration):
+    monkeypatch.setattr("src.evaluation.pilot_loader.ORDINARY_SCENARIO_IDS", ["S1"])
+    monkeypatch.setattr("src.evaluation.metrics.ORDINARY_SCENARIO_IDS", ["S1"])
+    rec = _record_for("S1", configuration, abstained=False, decision="REDUCE_EXPENSES_FIRST")
+    with pytest.raises(ValueError, match="copilot_outcomes"):
+        metrics.score_scenario("S1", rec, _benchmark_fixture())
+
+
+def test_score_scenario_rejects_an_unsupported_configuration_name(monkeypatch):
+    monkeypatch.setattr("src.evaluation.pilot_loader.ORDINARY_SCENARIO_IDS", ["S1"])
+    monkeypatch.setattr("src.evaluation.metrics.ORDINARY_SCENARIO_IDS", ["S1"])
+    rec = _record_for("S1", "nonexistent_configuration", abstained=False, decision="x")
+    with pytest.raises(ValueError):
+        metrics.score_scenario("S1", rec, _benchmark_fixture())
+
+
+def test_score_scenario_configuration_keyword_must_match_the_record(monkeypatch):
+    monkeypatch.setattr("src.evaluation.pilot_loader.ORDINARY_SCENARIO_IDS", ["S1"])
+    monkeypatch.setattr("src.evaluation.metrics.ORDINARY_SCENARIO_IDS", ["S1"])
+    rec = _record_for("S1", "rag", abstained=False, decision="reassess expenses")
+    with pytest.raises(ValueError, match="does not match"):
+        metrics.score_scenario("S1", rec, _benchmark_fixture(), configuration="baseline")
+
+
+def test_score_scenario_configuration_keyword_is_honored_when_the_record_is_silent(monkeypatch):
+    monkeypatch.setattr("src.evaluation.pilot_loader.ORDINARY_SCENARIO_IDS", ["S1"])
+    monkeypatch.setattr("src.evaluation.metrics.ORDINARY_SCENARIO_IDS", ["S1"])
+    rec = _fake_record("S1", abstained=False, decision="reassess expenses")  # execution_metadata is silent
+    outcome = metrics.score_scenario("S1", rec, _benchmark_fixture(), configuration="rag")
+    assert outcome.configuration == "rag"
+
+
+def test_score_scenario_defaults_to_baseline_for_backward_compatibility(monkeypatch):
+    monkeypatch.setattr("src.evaluation.pilot_loader.ORDINARY_SCENARIO_IDS", ["S1"])
+    monkeypatch.setattr("src.evaluation.metrics.ORDINARY_SCENARIO_IDS", ["S1"])
+    rec = _fake_record("S1", abstained=False, decision="reassess expenses")
+    outcome = metrics.score_scenario("S1", rec, _benchmark_fixture())
+    assert outcome.configuration == "baseline"
+
+
+def test_score_scenario_abstention_and_error_are_distinguishable_for_every_configuration(monkeypatch):
+    monkeypatch.setattr("src.evaluation.pilot_loader.ORDINARY_SCENARIO_IDS", ["S1"])
+    monkeypatch.setattr("src.evaluation.metrics.ORDINARY_SCENARIO_IDS", ["S1"])
+    abstained = metrics.score_scenario("S1", _record_for("S1", "rag", abstained=True), _benchmark_fixture())
+    assert abstained.baseline_abstained is True
+    assert abstained.reference_agreement == "not_applicable:baseline_abstained"
+    assert abstained.classifier_status is None
+
+
+def test_score_scenario_unclassifiable_text_is_never_silently_a_decision(monkeypatch):
+    monkeypatch.setattr("src.evaluation.pilot_loader.ORDINARY_SCENARIO_IDS", ["S1"])
+    monkeypatch.setattr("src.evaluation.metrics.ORDINARY_SCENARIO_IDS", ["S1"])
+    rec = _record_for("S1", "personalized_lite", abstained=False, decision="something unrelated to any candidate")
+    outcome = metrics.score_scenario("S1", rec, _benchmark_fixture())
+    assert outcome.classifier_status == "unmapped"
+    assert outcome.classifier_candidate_id is None
+    assert outcome.reference_agreement == "not_applicable:classifier_unmapped"
+
+
+def test_overall_metrics_refuses_to_pool_different_configurations(monkeypatch):
+    monkeypatch.setattr("src.evaluation.pilot_loader.ORDINARY_SCENARIO_IDS", ["S1"])
+    monkeypatch.setattr("src.evaluation.metrics.ORDINARY_SCENARIO_IDS", ["S1"])
+    baseline_outcome = metrics.score_scenario(
+        "S1", _record_for("S1", "baseline", decision="reassess expenses"), _benchmark_fixture()
+    )
+    rag_outcome = metrics.score_scenario(
+        "S1", _record_for("S1", "rag", decision="reassess expenses"), _benchmark_fixture()
+    )
+    with pytest.raises(ValueError, match="pool"):
+        metrics.overall_metrics([baseline_outcome, rag_outcome])
+
+
+def test_historical_baseline_pilot_results_are_unaffected(monkeypatch):
+    """The exact pre-existing backward-compatibility guarantee: calling
+    score_scenario/score_all with no configuration= argument, against real
+    official BASELINE pilot records, must still resolve to 'baseline' and
+    reproduce the same outcome count as before this task's change."""
+    from src.evaluation.pilot_loader import load_frozen_benchmark, load_pilot_records, official_run_dir
+
+    records = load_pilot_records(official_run_dir())
+    benchmark = load_frozen_benchmark()
+    outcomes = metrics.score_all(records, benchmark)
+    assert len(outcomes) == 35
+    assert all(o.configuration == "baseline" for o in outcomes)
+    metrics.overall_metrics(outcomes)  # must not raise the new pooling guard
 
 
 def test_score_all_against_the_real_official_run_matches_known_findings():

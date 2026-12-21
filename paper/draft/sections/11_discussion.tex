@@ -1,0 +1,92 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection*{What the baseline pilot reveals}
+
+The pilot's single clearest signal is that a question-only baseline, given
+no profile and no retrieval, abstains far more often than it answers (80\%
+overall, Section~\ref{sec:results}). Read uncharitably, this could suggest
+the model is simply unhelpful; read against the actual question texts
+(Section~\ref{sec:case-studies}), a substantial share of that abstention
+rate reflects the scenario templates themselves being under-specified by
+design (\texttt{docs/data\_dictionary.md} documents this deliberately --
+some templates quote the user's real figures, others ask the same question
+with none stated). A question-only configuration cannot distinguish "this
+is genuinely unanswerable from the text given" from "this would be
+answerable if I had the profile" -- it can only react to what it was
+handed. The pilot does not adjudicate which of these two readings dominates
+across the 28 abstentions; it only establishes, with evidence, that at
+least some of them (Case Study C) are accurate about what information the
+question omits.
+
+\subsection*{Reference agreement and what it does not mean}
+
+D1's 50\% agreement rate (2 of 4 eligible cases) is almost too small a
+sample to discuss statistically, and we do not attempt to. What is more
+interesting than the rate itself is \emph{why} the denominator is 4 and not
+7: one decision was excluded because the oracle itself abstains there (a
+correctness comparison against "abstain" is not well-defined), and two were
+excluded because the measurement-only classifier could not confidently map
+free text onto a single catalogue action. That measurement gap -- not the
+model's reasoning -- is responsible for most of the missing data here, and
+it is a direct consequence of \textsc{baseline} never being asked to answer
+in catalogue terms (Section~\ref{sec:d1-classifier}). Any future
+configuration that constrains its own output to the catalogue (as
+\textsc{full\_copilot} is designed to) would remove this measurement gap
+entirely, which is itself a reason to expect D1's eligible denominator,
+not only its value, to change once other configurations exist.
+
+\subsection*{The constraint violation and the retirement result}
+
+Case Study B's constraint violation is, on its own evidence, not a story
+about an unreliable model -- it is root-caused to one question template
+never disclosing a field the reference policy's hard constraints depend
+on. This matters more for governance than for model evaluation: it shows
+that \emph{a prompt alone cannot be relied on to produce the information a
+deterministic constraint check needs}, which is exactly the architectural
+argument for keeping constraint evaluation in Layer~4 rather than inside
+the generative substrate (Section~\ref{sec:architecture}). Separately, zero
+decisions across all six \textsc{retirement} scenarios (Section~\ref{sec:results})
+is a finding we do not have an evidence-based explanation for yet --
+unlike Case Study B, we did not trace this to a specific template property,
+and we decline to speculate beyond noting it as a category worth a closer,
+dedicated look (flagged in \texttt{paper/draft/NOTES.md} for Part~3/future
+work) rather than inventing an explanation this single pilot cannot support.
+
+\subsection*{Limitations of a question-only baseline}
+
+Every finding in this section is a property of \emph{isolation}, not of the
+language model's general capability: \textsc{baseline} cannot access a
+profile, retrieved evidence, or deterministic tools by construction
+(Section~\ref{sec:methodology}), so neither its abstentions nor its
+decisions can be read as a ceiling or floor on what a grounded, personalized,
+or constrained configuration would do with the same questions. This is the
+central reason this paper does not, and cannot yet, validate the full
+proposed architecture (Section~\ref{sec:architecture}): validating it
+requires running \textsc{rag}, \textsc{personalized}, and
+\textsc{full\_copilot} against the same scenarios and comparing, which has
+not been done. \textbf{We do not claim, and this pilot cannot show, that
+retrieval or personalization would improve on these results.} That is the
+research question (Section~\ref{sec:introduction}) this pilot takes one
+step toward answering, not an answer to it.
+
+\subsection*{Implications for the next experimental stage}
+
+Three concrete, evidence-grounded implications follow for subsequent work.
+First, \textsc{personalized\_lite}'s scope must be resolved and committed
+to a design document before it can be evaluated at all
+(Section~\ref{sec:methodology}) -- this pilot's D1 methodology shows
+exactly the kind of ambiguity (an unconstrained output format) that makes
+evaluation harder after the fact, and the same mistake should not be
+repeated for a configuration that is still undefined. Second, any future
+pilot of \textsc{full\_copilot} should specifically examine whether its
+candidate-catalogue-constrained output removes the classifier-ambiguous and
+classifier-unmapped categories observed here, since that would be direct
+evidence the architecture closes a measurement gap this pilot exposed
+structurally, not just a change in headline accuracy. Third, the guaranteed-
+abstention violation (Case Study B) suggests a specific, checkable
+hypothesis for future question-template design or audit: templates should
+be checked against the hard-constraint inputs of the scenario type they
+belong to, not only against the \texttt{required\_information} list already
+recorded -- a concrete, actionable methodological improvement this pilot's
+evidence directly motivates.
