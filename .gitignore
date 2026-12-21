@@ -37,3 +37,12 @@ data/processed/*
 # only; provenance and restrictions are documented separately in
 # docs/dataset_cards/, which IS tracked.
 data/external/
+
+# Research write-up (stage_i task reports, manuscript draft, progress PDF) --
+# not needed to run the code, kept local only. dataset_cards/ is the one
+# exception: it is licensing/provenance documentation for data/external/
+# above, so it stays tracked.
+docs/*
+!docs/dataset_cards/
+paper/
+reports/
